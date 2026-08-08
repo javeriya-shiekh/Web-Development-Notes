@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>alert() - JavaScript Browser Dialog</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --code-bg: #0b1120;
+      --border: #334155;
+      --good: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #020617 100%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 32px 0 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .note {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      color: var(--muted);
+    }
+
+    code, pre code {
+      font-family: "Fira Code", "Consolas", "Monaco", monospace;
+      font-size: 0.95rem;
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--good);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: #cbd5e1;
+      white-space: pre;
+    }
+
+    ul {
+      margin: 12px 0 16px 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    strong { color: #fff; }
+
+    /* Dialog demo styling */
+    dialog {
+      border: none;
+      border-radius: 12px;
+      padding: 24px;
+      background: var(--card-bg);
+      color: var(--text);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      max-width: 420px;
+    }
+    dialog::backdrop {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+    }
+    dialog button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    dialog button:hover {
+      opacity: 0.9;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 20px 14px; }
+      .container { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.2rem; }
+      pre { padding: 14px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 10px; }
+      .container { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      p, li { font-size: 0.95rem; }
+      pre { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>alert()</h1>
+      <p class="note">The native browser popup dialog with a message and OK button.</p>
+    </header>
+
+    <section>
+      <p><code>alert()</code> shows a popup dialog box with a message and an <strong>OK</strong> button. It pauses script execution until the user dismisses it.</p>
+      <ul>
+        <li><strong>Browser only:</strong> Works in browsers. Not in Node.js or other non-browser JS environments.</li>
+        <li><strong>Blocks execution:</strong> Code after <code>alert()</code> won't run until the user clicks OK.</li>
+        <li><strong>String only:</strong> Only takes a string, or something convertible to one. No buttons, styling, or input options.</li>
+        <li><strong>Outside the DOM:</strong> <code>alert()</code>, <code>prompt()</code>, and <code>confirm()</code> are native browser dialogs rendered outside the DOM, so CSS can't touch them. No styling, no custom HTML, not even font changes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>✨ Styled Alternatives</h2>
+      <p>To get a styled alert, you build a custom one instead:</p>
+
+      <h3>1. Easiest: the &lt;dialog&gt; element</h3>
+      <pre><code>&lt;dialog id="myAlert"&gt;
+  &lt;p&gt;Custom styled message&lt;/p&gt;
+  &lt;button onclick="this.closest('dialog').close()"&gt;OK&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+document.getElementById('myAlert').showModal();
+&lt;/script&gt;
+
+&lt;style&gt;
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+dialog::backdrop {
+  background: rgba(0,0,0,0.5);
+}
+&lt;/style&gt;</code></pre>
+      <p>This gets you free backdrop dimming, focus trapping, and centering. No JS library needed.</p>
+
+      <h3>2. Fully custom</h3>
+      <p>Build a <code>div</code> overlay + modal box positioned with <code>position: fixed</code>, toggle visibility with a class, style however you like. More code, but works in older browsers and gives total design freedom.</p>
+
+      <h3>3. Fastest: Library</h3>
+      <p>A library like <strong>SweetAlert2</strong> - prestyled, themeable, drop-in replacement for <code>alert()</code>/<code>confirm()</code>.</p>
+    </section>
+
+    <section>
+      <h2>⚠️ Usage Notes</h2>
+      <p><strong>Rarely used in production:</strong> Mostly for quick debugging or simple demos, since it's disruptive and can't be styled.</p>
+      <p><strong>For real apps:</strong> Most developers use custom modal UI instead, since <code>alert</code> can't be styled and blocks the whole page.</p>
+    </section>
+
+    <section>
+      <h2>🔢 How alert() handles arguments</h2>
+      <p><code>alert()</code> only accepts a string, so if you pass a number or other types, JavaScript automatically converts it to a string first.</p>
+      
+      <pre><code>alert(42);          // shows "42"
+alert(3.142);       // shows "3.142"
+alert(true);        // shows "true"
+alert(null);        // shows "null"
+alert(undefined);   // shows "undefined"</code></pre>
+
+      <p>It also works with expressions:</p>
+      <pre><code>alert(5 + 3);           // shows "8"
+alert("age: " + 25)     // shows "Age: 25"</code></pre>
+
+      <p><strong>Gotcha:</strong> Objects and arrays convert in less obvious ways:</p>
+      <pre><code>alert([1, 2, 3]);           // shows "1, 2, 3"
+alert({name: "Javii"});     // shows "[object Object]"</code></pre>
+
+      <p>Arrays join their elements with commas. Plain objects just show [object Object] unless you use <code>JSON.stringify()</code> first:</p>
+      <pre><code>alert(JSON.stringify({name: "Javii"}));     // shows {"name":"Javii"}</code></pre>
+    </section>
+
+    <section>
+      <h2>📋 Arguments</h2>
+      <p><code>alert()</code> takes a single argument: the message to display.</p>
+      <ul>
+        <li>It only uses the first argument. Extra ones are ignored.</li>
+      </ul>
+      <pre><code>alert("Hi", "This is ignored", 123);        // only shows "Hi"</code></pre>
+
+      <h3>No argument at all still works:</h3>
+      <pre><code>alert();        // shows an empty dialog</code></pre>
+    </section>
+
+  </div>
+</body>
+</html>

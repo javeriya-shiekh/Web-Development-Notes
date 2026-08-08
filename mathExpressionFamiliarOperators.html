@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Expressions in JavaScript</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --check: #16a34a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 16px 0 10px;
+      color: var(--accent-2);
+    }
+
+    p { margin-bottom: 12px; }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .check-item::before {
+      content: "✓";
+      color: var(--check);
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+
+    table th, table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+    }
+
+    table th {
+      background: var(--code-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.25rem; }
+      table { font-size: 0.88rem; }
+      pre { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .section { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.15rem; }
+      p, li { font-size: 0.95rem; }
+      table th, table td { padding: 8px; }
+      pre { font-size: 0.85rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Using Math Expressions in JavaScript</h1>
+      <p class="subtitle">Wherever you can use a number, you can also use a math expression</p>
+    </header>
+
+    <section class="section">
+      <h2>Assigning Numbers & Math Expressions to Variables</h2>
+      
+      <div class="check-item"><strong>Assigning a literal number:</strong></div>
+      <pre><code>var popularNumber = 4;</code></pre>
+
+      <div class="check-item"><strong>Assigning a math expression:</strong></div>
+      <pre><code>var popularNumber = 2 + 2; // popularNumber is 4</code></pre>
+
+      <div class="check-item"><strong>Using math expressions in alert boxes:</strong></div>
+      <pre><code>alert(2 + 2); // Displays "4"</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Basic Arithmetic Operations in JavaScript</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>+</code></td>
+            <td>Addition</td>
+            <td><code>var sum = 10 + 5;</code></td>
+            <td><code>sum = 15</code></td>
+          </tr>
+          <tr>
+            <td><code>-</code></td>
+            <td>Subtraction</td>
+            <td><code>var difference = 20 - 8;</code></td>
+            <td><code>difference = 12</code></td>
+          </tr>
+          <tr>
+            <td><code>*</code></td>
+            <td>Multiplication</td>
+            <td><code>var product = 3 * 12;</code></td>
+            <td><code>product = 36</code></td>
+          </tr>
+          <tr>
+            <td><code>/</code></td>
+            <td>Division</td>
+            <td><code>var quotient = 25 / 5;</code></td>
+            <td><code>quotient = 5</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="check-item"><strong>Example:</strong></div>
+      <pre><code>var num = 10;
+var popularNumber = num + 200; // popularNumber = 210</code></pre>
+
+      <div class="check-item"><strong>Using only variables:</strong></div>
+      <pre><code>var num = 10;
+var anotherNum = 1;
+var popularNumber = num + anotherNum; // popularNumber = 11</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>What is the % (Modulus) Operator?</h2>
+      <p>The <strong>modulus operator (%)</strong> returns the remainder when dividing one number by another.</p>
+
+      <div class="check-item"><strong>Example:</strong></div>
+      <pre><code>var whatsLeftOver = 10 % 3; // Result: 1 (because 10 ÷ 3 = 3 remainder 1)</code></pre>
+
+      <div class="check-item"><strong>If a number divides evenly, the remainder is 0:</strong></div>
+      <pre><code>var whatsLeftOver = 9 % 3; // Result: 0 (because 9 ÷ 3 = 3 remainder 0)</code></pre>
+
+      <h3>This is useful for checking if a number is even or odd:</h3>
+      <pre><code>var number = 15;
+if (number % 2 === 0) {
+  console.log("Even number");
+} else {
+  console.log("Odd number");
+}
+// Output: "Odd number"</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Quick Summary</h2>
+      <div class="check-item">Math expressions can be used <strong>anywhere a number can be used</strong>.</div>
+      <div class="check-item"><strong>Basic arithmetic operators:</strong> +, -, *, /.</div>
+      <div class="check-item"><code>%</code> (modulus) <strong>returns the remainder</strong> after division.</div>
+      <div class="check-item"><strong>Numbers & variables can be mixed</strong> in expressions.</div>
+    </section>
+
+  </div>
+</body>
+</html>

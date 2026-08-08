@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Precedence in JavaScript</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --check: #16a34a;
+      --highlight: #fef3c7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 16px 0 10px;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    p { margin-bottom: 12px; }
+
+    ol {
+      margin: 12px 0 12px 24px;
+    }
+    ol li {
+      margin-bottom: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .check-item::before {
+      content: "✓";
+      color: var(--check);
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+      color: var(--accent);
+    }
+
+    .example-box {
+      background: var(--highlight);
+      border-left: 4px solid var(--accent-2);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-style: italic;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.2rem; }
+      pre { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .section { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.15rem; }
+      p, li { font-size: 0.95rem; }
+      pre { font-size: 0.85rem; padding: 12px; }
+      ol { margin-left: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📌 Understanding Operator Precedence in JavaScript</h1>
+      <p class="intro">When writing mathematical expressions in JavaScript, the order in which operations are performed <strong>follows standard algebraic precedence rules</strong>.</p>
+    </header>
+
+    <section class="section">
+      <h2>📊 Operator Precedence (Default Order)</h2>
+      <ol>
+        <li><strong>Parentheses ()</strong> → Highest priority</li>
+        <li><strong>Multiplication *, Division /, and Modulus %</strong> → Performed before addition and subtraction</li>
+        <li><strong>Addition + and Subtraction -</strong> → Performed last</li>
+      </ol>
+
+      <h3>✓ Example Without Parentheses:</h3>
+      <pre><code>var totalCost = 1 + 3 * 4;
+console.log(totalCost); // Output: 13 
+// Multiplication happens first: 3 * 4 = 12, then 1 + 12 = 13</code></pre>
+
+      <h3>✓ Example With Parentheses to Change Order:</h3>
+      <pre><code>var totalCost = (1 + 3) * 4;
+console.log(totalCost); // Output: 16 
+// Addition happens first: 1 + 3 = 4, then 4 * 4 = 16</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>📌 Using Parentheses to Control Order</h2>
+      <p>Parentheses <strong>override</strong> the default precedence, making your intention <strong>explicit</strong>.</p>
+
+      <div class="example-box">
+        <strong>Example 1: Multiplication Before Addition</strong>
+        <pre><code>var result = (2 * 4) * 4 + 2;
+console.log(result); // Output: 34 
+// 2*4 = 8 → 8*4 = 32 → 32+2 = 34</code></pre>
+      </div>
+
+      <div class="example-box">
+        <strong>Example 2: Changing Precedence with Parentheses</strong>
+        <pre><code>var result = (2 * 4) * (4 + 2);
+console.log(result); // Output: 48 
+// 2*4 = 8 → 4+2 = 6 → 8*6 = 48</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📌 Why Use Parentheses?</h2>
+      <div class="check-item"><strong>Avoid confusion</strong> – Clearly indicate which operations should be executed first.</div>
+      <div class="check-item"><strong>Improve readability</strong> – Easier for you and others to understand the code later.</div>
+      <div class="check-item"><strong>Prevent logic errors</strong> – Avoid unintended calculation mistakes.</div>
+    </section>
+
+    <section class="section">
+      <h2>💡 Quick Summary</h2>
+      <div class="check-item"><strong>Multiplication (*) and Division (/)</strong> happen before <strong>Addition (+) and Subtraction (-)</strong></div>
+      <div class="check-item"><strong>Use parentheses ()</strong> to control the order explicitly</div>
+      <div class="check-item"><strong>More parentheses = clearer code!</strong></div>
+    </section>
+
+  </div>
+</body>
+</html>

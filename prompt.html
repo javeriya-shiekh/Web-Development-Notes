@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9 - Understanding the prompt() Function in JavaScript</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --check: #16a34a;
+      --warning: #f59e0b;
+      --btn: #2563eb;
+      --btn-hover: #1d4ed8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 16px 0 10px;
+      color: var(--accent-2);
+    }
+
+    p { margin-bottom: 12px; }
+
+    ul { margin: 12px 0 12px 20px; }
+    ul li { margin-bottom: 8px; }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .check-item::before {
+      content: "✓";
+      color: var(--check);
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    table th, table td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+    table th {
+      background: var(--code-bg);
+      color: var(--accent);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+      color: var(--accent);
+    }
+
+    .note {
+      background: #fef3c7;
+      border-left: 4px solid var(--warning);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    /* Try it section */
+    .try-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .try-box input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--btn);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: var(--btn-hover);
+    }
+    .result {
+      background: var(--code-bg);
+      border: 1px dashed var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      font-family: "Fira Code", monospace;
+      min-height: 40px;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.2rem; }
+      pre { font-size: 0.9rem; }
+      table { font-size: 0.85rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .section { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.15rem; }
+      p, li { font-size: 0.95rem; }
+      pre { font-size: 0.85rem; padding: 12px; }
+      .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📌 Understanding the prompt() Function in JavaScript</h1>
+      <p>A prompt box is a built-in JavaScript function that asks the user for input and <strong>stores their response as a string</strong>.</p>
+    </header>
+
+    <section class="section">
+      <h2>◆ Basic Syntax of prompt()</h2>
+      <pre><code>var spec = prompt("Your species?", "human");</code></pre>
+      <div class="check-item">The <strong>first argument</strong> is the <strong>message</strong> displayed in the prompt box.</div>
+      <div class="check-item">The <strong>second argument</strong> is the <strong>default response</strong> shown in the input field.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Handling User Input</h2>
+      <p>The <strong>user's response is always a string</strong>, even if they enter a number.</p>
+      <pre><code>var numberOfCats = prompt("How many cats?");
+var tooManyCats = Number(numberOfCats) + 1;
+alert(tooManyCats);</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>◆ Difference: parseInt() vs parseFloat() vs Number()</h2>
+      
+      <h3>1. Quick Summary Table</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Use for</th>
+            <th>Stops at invalid char</th>
+            <th>Handles decimals</th>
+            <th>Empty string ""</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>parseInt()</code></td>
+            <td>Whole numbers</td>
+            <td>Yes</td>
+            <td>Cuts off decimals</td>
+            <td><code>NaN</code></td>
+          </tr>
+          <tr>
+            <td><code>parseFloat()</code></td>
+            <td>Decimals</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td><code>NaN</code></td>
+          </tr>
+          <tr>
+            <td><code>Number()</code></td>
+            <td>Strict conversion</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td><code>0</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. Try it Live 🚀</h3>
+      <p>Type anything and see how each function converts it:</p>
+      <div class="try-box">
+        <input type="text" id="userInput" placeholder="Try: 42, 42.75, 42px, hello, or leave empty">
+        <div class="btn-group">
+          <button class="btn" onclick="testParseInt()">Test parseInt()</button>
+          <button class="btn" onclick="testParseFloat()">Test parseFloat()</button>
+          <button class="btn" onclick="testNumber()">Test Number()</button>
+        </div>
+        <div class="result" id="output">Result will appear here...</div>
+      </div>
+      <div class="note">💡 Try inputs like: <code>42</code>, <code>42.75</code>, <code>42px</code>, <code>""</code></div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Handling Empty Input and Cancel Button</h2>
+      <pre><code>if (response === null) {
+  alert("User canceled the prompt.");
+} else if (response === "") {
+  alert("You entered an empty string.");
+}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>💡 Quick Summary</h2>
+      <div class="check-item"><code>prompt()</code> stores input as a <strong>string</strong>.</div>
+      <div class="check-item">Convert with <code>Number()</code>, <code>parseInt()</code>, or <code>parseFloat()</code>.</div>
+      <div class="check-item"><code>Number()</code> is safest for strict validation from <code>prompt()</code>.</div>
+    </section>
+
+  </div>
+
+  <script>
+    function showResult(funcName, result) {
+      document.getElementById("output").innerHTML = 
+        `<strong>${funcName}("${document.getElementById("userInput").value}")</strong> = ${result}`;
+    }
+
+    function testParseInt() {
+      let val = document.getElementById("userInput").value;
+      showResult("parseInt", parseInt(val));
+    }
+
+    function testParseFloat() {
+      let val = document.getElementById("userInput").value;
+      showResult("parseFloat", parseFloat(val));
+    }
+
+    function testNumber() {
+      let val = document.getElementById("userInput").value;
+      showResult("Number", Number(val));
+    }
+  </script>
+</body>
+</html>

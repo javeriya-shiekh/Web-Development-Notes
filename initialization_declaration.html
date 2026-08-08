@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Declaration vs Initialization</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --text: #1f2937;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --code-bg: #1e1e2e;
+            --code-text: #cdd6f4;
+            --accent: #f43f5e;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .intro {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Responsive Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: monospace;
+            background-color: #fee2e2;
+            color: var(--accent);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mobile Devices Media Query */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+                border-radius: 8px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            /* Unstack table or force specific look for tight mobile screens */
+            table {
+                display: block;
+            }
+            
+            thead {
+                display: none; /* Hide headers on tiny screens for stacked card view */
+            }
+
+            tr {
+                display: block;
+                border-bottom: 2px solid var(--border);
+                padding: 1rem 0;
+            }
+
+            td {
+                display: block;
+                border: none;
+                padding: 0.25rem 0;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: block;
+                color: var(--primary);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Declaration vs Initialization</h1>
+    
+    <p class="intro">The core difference is that <span class="highlight">declaration</span> informs the program that a variable exists along with its name and data type, while <span class="highlight">initialization</span> assigns its very first value. Think of declaration as reserving or naming a storage container, and initialization as putting something inside it.</p>
+
+    <h2>Side-by-Side Comparison</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Declaration</th>
+                    <th>Initialization</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Feature"><strong>Primary Purpose</strong></td>
+                    <td data-label="Declaration">Introduces a variable name and its data type to the compiler or interpreter.</td>
+                    <td data-label="Initialization">Assigns the initial value to the newly created variable.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature"><strong>Memory Impact</strong></td>
+                    <td data-label="Declaration">Reserves the identity and type structure, but may not allocate physical data space yet.</td>
+                    <td data-label="Initialization">Allocates/fills the memory block with a defined data value.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature"><strong>Execution Order</strong></td>
+                    <td data-label="Declaration">Must always happen first before a variable can hold an intended value.</td>
+                    <td data-label="Initialization">Happens at the same time as declaration or later in the code.</td>
+                </tr>
+                <tr>
+                    <td data-label="Feature"><strong>Default State</strong></td>
+                    <td data-label="Declaration">Variable contains either <code>undefined</code>, <code>null</code>, or random "garbage" data.</td>
+                    <td data-label="Initialization">Variable safely contains your specified, predictable value.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Code Examples</h2>
+    
+    <h3>1. Separated Steps</h3>
+<pre><code>// JavaScript Example
+let userAge;       // Declaration: "An 'userAge' variable exists"
+userAge = 25;      // Initialization: "Its first value is 25"</code></pre>
+
+<pre><code>// C++ Example
+int score;         // Declaration: "Reserve an integer named 'score'"
+score = 100;       // Initialization: "Fill it with the number 100"</code></pre>
+
+    <h3>2. Combined Steps (Inline Initialization)</h3>
+    <p>Most programmers prefer to declare and initialize at the same time to write cleaner, safer code.</p>
+<pre><code>// Java Example
+double price = 19.99; // Declared as a double and initialized immediately </code></pre>
+
+    <h2>Why the Distinction Matters</h2>
+    <ul>
+        <li><strong>Avoiding Bugs:</strong> Reading a variable that is declared but not initialized can cause severe errors. In languages like C++, it reads whatever random "garbage value" was left over in memory. In JavaScript, it returns <code>undefined</code>.</li>
+        <li><strong>Strict Rules (<code>const</code>):</strong> Constants require you to declare and initialize them on the <strong>exact same line</strong>. For example, <code>const PI = 3.14;</code> is valid, but separating them will crash your program.</li>
+    </ul>
+</div>
+
+</body>
+</html>

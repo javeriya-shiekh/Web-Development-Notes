@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Variable Naming Rules</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #e0e0e0;
+      --code-bg: #f6f8fa;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --accent: #2563eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 32px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .container { padding: 10px; }
+    
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 18px 0 10px;
+    }
+
+    p { margin-bottom: 12px; color: var(--text); }
+    
+    .rule-list { list-style: none; margin: 14px 0 18px 0; }
+    .rule-list li { margin-bottom: 10px; font-weight: 500; }
+    
+    ul.bullets { margin: 12px 0 12px 20px; }
+    ul.bullets li { margin-bottom: 8px; }
+
+    code, .code-block {
+      font-family: "Fira Code", "Consolas", "Monaco", monospace;
+      font-size: 0.95rem;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      border-left: 3px solid var(--border);
+      padding: 14px 16px;
+      margin: 12px 0 18px 0;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .good { color: var(--good); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    .icon { font-size: 1.2rem; }
+    b { font-weight: 600; }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 20px 16px; }
+      h2 { font-size: 1.25rem; }
+      .code-block { font-size: 0.9rem; padding: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      h2 { font-size: 1.15rem; }
+      h3 { font-size: 1rem; }
+      p, .rule-list li, ul.bullets li { font-size: 0.95rem; }
+      .code-block { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section>
+      <h2><span class="icon">📌</span> Rules for Naming a Variable</h2>
+      <p>You've already learned three important rules:</p>
+      <ul class="rule-list">
+        <li>1️⃣ <b>No quotation marks</b> around variable names.</li>
+        <li>2️⃣ <b>Cannot be a number or start with a number.</b></li>
+        <li>3️⃣ <b>Cannot be a JavaScript keyword</b> (like <code>var</code>, <code>alert</code>, <code>let</code>, <code>const</code>).</li>
+      </ul>
+      <p>Now, let's go over the rest of the rules!</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2><span class="icon">⛔</span> Things You <b>CANNOT</b> Do</h2>
+      
+      <h3>✖ No spaces in variable names.</h3>
+      <div class="code-block">var user name = "John"; // <span class="bad">✖ INVALID</span> (spaces not allowed)</div>
+
+      <h3>✖ No special characters except $ and _.</h3>
+      <div class="code-block">var user@name = "John"; // <span class="bad">✖ INVALID</span>
+var user-name = "John"; // <span class="bad">✖ INVALID</span></div>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2><span class="icon">✅</span> Things You <b>CAN</b> Do</h2>
+
+      <h3>✔ Use letters, numbers, underscores (_), and dollar signs ($).</h3>
+      <div class="code-block">var userName = "Alice";  // <span class="good">✔ VALID</span>
+var user_name = "Alice"; // <span class="good">✔ VALID</span>
+var user$Name = "Alice"; // <span class="good">✔ VALID</span>
+var user123 = "Alice";   // <span class="good">✔ VALID</span></div>
+
+      <h3>✔ You CAN use keywords as PART of a variable name.</h3>
+      <div class="code-block">var userAlert = "Hello!"; // <span class="good">✔ VALID</span> (contains "alert", but not just "alert")
+var myVar = 100;       // <span class="good">✔ VALID</span> (contains "var", but not just "var")</div>
+
+      <h3>✔ Capital letters are allowed, BUT be careful!</h3>
+      <p>JavaScript is <b>case-sensitive</b>:</p>
+      <div class="code-block">var rose = "Floribundas";
+console.log(Rose); // <span class="bad">✖ ERROR!</span> JavaScript treats "rose" and "Rose" as different variables</div>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2><span class="icon">🐫</span> What is camelCase?</h2>
+      <p>A variable name <b>starts in lowercase</b>, and <b>each new word starts with a capital letter</b>.</p>
+      
+      <h3>✔ camelCase Examples:</h3>
+      <div class="code-block">var userResponse;
+var userResponseTime;
+var userResponseTimeLimit;
+var response;</div>
+
+      <h3>✔ Why use camelCase?</h3>
+      <ul class="bullets">
+        <li><b>More readable</b> than all lowercase <code>(userresponsetime)</code>.</li>
+        <li><b>No spaces</b>, unlike <code>user_response_time</code>.</li>
+        <li><b>Less typing</b> than <code>UserResponseTime</code>.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2><span class="icon">📝</span> Why Use Descriptive Variable Names?</h2>
+      <p>Writing <b>clear</b> variable names makes your code easier to understand!</p>
+
+      <h3>✔ Good Example:</h3>
+      <div class="code-block">var userName = "Alice";
+var favoriteBreed = "Golden Retriever";</div>
+
+      <h3>✖ Bad Example:</h3>
+      <div class="code-block">var x = "Alice";
+var favBrd = "Golden Retriever";</div>
+
+      <h3>🚀 Balance readability and conciseness!</h3>
+      <p>A variable like:</p>
+      <div class="code-block">var bestSupportingActressInADramaOrComedy = "Meryl Streep";</div>
+      <p>is <b>too long!</b> Instead, shorten it to:</p>
+      <div class="code-block">var bestActress = "Meryl Streep";</div>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2><span class="icon">📌</span> Quick Summary</h2>
+      <ul class="rule-list">
+        <li>✔ Use <b>letters, numbers, _ and $</b>.</li>
+        <li>✔ <b>No spaces or special characters</b>.</li>
+        <li>✔ <b>Case-sensitive</b> (so <code>userName ≠ UserName</code>).</li>
+        <li>✔ Use <b>camelCase</b> <code>(userResponseTime)</code>.</li>
+        <li>✔ Make names <b>descriptive but not too long</b>.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>

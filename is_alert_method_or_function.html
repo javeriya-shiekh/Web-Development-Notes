@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>alert() - Function or Method?</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --border: #1f2937;
+      --code-bg: #030712;
+      --ok: #4ade80;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(139,92,246,0.15), transparent 60%),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 48px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    ul {
+      list-style: none;
+      margin: 16px 0;
+      padding-left: 0;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+      font-weight: bold;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", "Monaco", monospace;
+      background: var(--code-bg);
+      color: var(--ok);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.95rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: #d1d5db;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      background: rgba(139, 92, 246, 0.08);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      color: var(--muted);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 28px 16px; }
+      .card { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      pre { padding: 14px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 20px 12px; }
+      .card { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      .subtitle { font-size: 0.95rem; }
+      p, li { font-size: 0.95rem; }
+      code, pre code { font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>alert(): Function or Method?</h1>
+      <p class="subtitle">The short answer: both, depending on context</p>
+    </header>
+
+    <section class="card">
+      <p><code>alert()</code> is both, depending on how you look at it — here's the distinction:</p>
+      <ul>
+        <li><strong>It's a function</strong> in the sense that it's a callable block of code that takes an argument and does something.</li>
+        <li><strong>It's a method</strong> because it technically belongs to an object — the <code>window</code> object. Every global function in browser JavaScript is actually a property of <code>window</code>. So <code>alert("hi")</code> is really shorthand for <code>window.alert("hi")</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Proof in the console</h2>
+      <p>You can prove this directly in DevTools:</p>
+      <pre><code>alert === window.alert  // true
+typeof alert            // "function"</code></pre>
+
+      <div class="note">
+        So the accurate way to say it: <code>alert</code> is a method of the <code>window</code> object, but since <code>window</code> is the global object in browsers, you get to call it like a plain function without the <code>window.</code> prefix.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Same for other globals</h2>
+      <p>Same story with <code>console.log</code>, <code>setTimeout</code>, <code>prompt</code>, <code>confirm</code> — all technically <code>window</code> methods, all usable "bare."</p>
+    </section>
+  </div>
+</body>
+</html>

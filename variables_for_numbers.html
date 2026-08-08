@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript: Numbers, Strings & Variables</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.7;
+        color: #1f2937;
+        background: #f8fafc;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 950px;
+        margin: 0 auto;
+        background: white;
+        padding: 45px;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1d4ed8;
+        margin-bottom: 35px;
+        font-size: 2.1rem;
+    }
+
+    h2 {
+        color: #1d4ed8;
+        font-size: 1.35rem;
+        margin-top: 35px;
+        margin-bottom: 14px;
+        border-left: 4px solid #3b82f6;
+        padding-left: 12px;
+    }
+
+    h3 {
+        color: #475569;
+        font-size: 1.1rem;
+        margin: 12px 0;
+        font-style: italic;
+    }
+
+    p {
+        margin-bottom: 12px;
+        font-size: 1rem;
+    }
+
+    strong {
+        font-weight: 700;
+        color: #000;
+    }
+
+    code {
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        color: #4338ca;
+        font-size: 0.95rem;
+    }
+
+    pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 18px;
+        border-radius: 10px;
+        overflow-x: auto;
+        margin: 16px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    ul {
+        margin-left: 22px;
+        margin-bottom: 15px;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    .note {
+        background: #fefce8;
+        border-left: 4px solid #facc15;
+        padding: 14px 18px;
+        margin: 16px 0;
+        border-radius: 6px;
+    }
+
+    .success {
+        color: #15803d;
+        font-weight: 600;
+    }
+
+    .error {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .key-takeaways {
+        background: #eff6ff;
+        border: 2px solid #bfdbfe;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 30px;
+    }
+
+    .key-takeaways li {
+        margin-bottom: 10px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #e5e7eb;
+        margin: 35px 0;
+    }
+
+    /* MEDIA QUERIES */
+    /* Tablet */
+    @media (max-width: 768px) {
+        .container {
+            padding: 28px;
+        }
+        h1 {
+            font-size: 1.7rem;
+        }
+        h2 {
+            font-size: 1.2rem;
+        }
+        body {
+            padding: 15px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+        .container {
+            padding: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1 {
+            font-size: 1.5rem;
+        }
+        h2 {
+            font-size: 1.1rem;
+        }
+        pre {
+            font-size: 0.85rem;
+            padding: 14px;
+        }
+        body {
+            padding: 10px;
+            background: white;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript: Variables, Numbers & Strings</h1>
+
+        <h2>1. Variables Can Store Numbers Too!</h2>
+        <p>Just like variables can store <strong>text (strings)</strong>, they can also store <strong>numbers</strong>.</p>
+        
+        <h3>Example:</h3>
+        <pre><code>var weight = 150;</code></pre>
+        <ul>
+            <li>Here, <code>weight</code> is a variable.</li>
+            <li>It <strong>stores</strong> the number 150.</li>
+            <li>Now, every time you use <code>weight</code>, JavaScript knows it means <strong>150</strong>.</li>
+        </ul>
+
+        <h3>You Can Use Variables in Math</h3>
+        <p>If you add 25 to <code>weight</code>:</p>
+        <pre><code>weight + 25;</code></pre>
+        <p>JavaScript understands it as:</p>
+        <pre><code>150 + 25; // Result: 175</code></pre>
+        <p>So, <strong>JavaScript can do math with numbers stored in variables!</strong></p>
+
+        <hr>
+
+        <h2>2. Numbers vs. Strings</h2>
+        <p>In JavaScript:</p>
+        <ul>
+            <li><strong>Numbers</strong> are written <strong>without quotes</strong> (e.g., <code>150</code>).</li>
+            <li><strong>Strings</strong> are written <strong>inside quotes</strong> (e.g., <code>"150"</code>).</li>
+        </ul>
+        <h3>Example:</h3>
+        <pre><code>var numberValue = 150;  // Number
+var stringValue = "150"; // String (Text)</code></pre>
+        <div class="note">
+            <strong>👉 Even though both look the same, they are different!</strong><br>
+            <strong>JavaScript can do math on numbers but NOT on strings.</strong>
+        </div>
+
+        <hr>
+
+        <h2>3. Mixing Variables and Numbers in Math</h2>
+        <p>JavaScript allows you to mix <strong>variables</strong> and <strong>numbers</strong> in math expressions.</p>
+        <h3>Example:</h3>
+        <pre><code>var originalNum = 23;
+var numToBeAdded = 7;
+var newNum = originalNum + numToBeAdded; // 23 + 7 = 30</code></pre>
+        <ul>
+            <li><code>originalNum</code> is 23.</li>
+            <li>JavaScript adds 7 to 23.</li>
+            <li><strong>Result:</strong> <code>newNum</code> becomes 30.</li>
+        </ul>
+        <div class="note">
+            <strong>👉 It doesn’t matter if you use actual numbers or variables, as long as they are numbers.</strong>
+        </div>
+
+        <hr>
+
+        <h2>4. Updating a Variable with a New Value</h2>
+        <p>A variable can <strong>change</strong> based on its own value.</p>
+        <h3>Example:</h3>
+        <pre><code>var originalNum = 90;
+originalNum = originalNum + 10; // Now originalNum is 100</code></pre>
+        <ul>
+            <li>At first, <code>originalNum</code> is 90.</li>
+            <li>Then we <strong>add 10</strong> to it (90 + 10).</li>
+            <li>Now, <code>originalNum</code> <strong>stores 100</strong> instead.</li>
+        </ul>
+
+        <hr>
+
+        <h2>5. What Happens If You Treat a Number as a String?</h2>
+        <p>If you <strong>put a number inside quotes</strong>, JavaScript <strong>treats it as text</strong>, not a number.</p>
+        <h3>Example:</h3>
+        <pre><code>var originalNum = "23"; // This is a string, NOT a number!
+var newNum = originalNum + 7;</code></pre>
+        <div class="note">
+            <strong>👉 JavaScript does not add 23 + 7. Instead, it joins them together as text:</strong>
+        </div>
+        <pre><code>"23" + 7 // Result: "237" (NOT 30)</code></pre>
+        <p>So, <strong>be careful!</strong> If you need to do math, make sure numbers are <strong>not inside quotes</strong>.</p>
+
+        <hr>
+
+        <h2>6. Variables Can Change Type</h2>
+        <p>JavaScript <strong>doesn’t care</strong> whether a variable stores a number or a string. You can <strong>change</strong> it anytime.</p>
+        <h3>Example:</h3>
+        <pre><code>var myValue = 23;     // myValue is a number
+myValue = "Hello";    // Now myValue is a string!</code></pre>
+        <p>JavaScript <strong>allows</strong> this, but <strong>it can cause errors</strong> if you're not careful.</p>
+
+        <hr>
+
+        <h2>7. Variable Naming Rules</h2>
+        <p>JavaScript has <strong>rules</strong> for variable names:</p>
+        
+        <p class="success">✓ Good variable names:</p>
+        <pre><code>var firstName = "John";
+var userAge = 25;
+var totalAmount = 100;</code></pre>
+
+        <p class="error">✗ Bad variable names (not allowed):</p>
+        <pre><code>var 1stPresident = "Washington"; // ✗ Cannot start with a number!
+var @price = 50;                 // ✗ Cannot use special characters!</code></pre>
+
+        <p class="success">✓ Allowed:</p>
+        <pre><code>var prezWhoCame1st = "Washington"; // ✓ Allowed because number is not at the start.</code></pre>
+
+        <hr>
+
+        <h2>8. JavaScript Automatically Converts Numbers to Strings in Alerts</h2>
+        <p>If you display a <strong>number</strong> using <code>alert()</code>, JavaScript <strong>automatically converts</strong> it to a string.</p>
+        <h3>Example 1:</h3>
+        <pre><code>alert(144); // Displays: "144" (even though it's a number)</code></pre>
+        <h3>Example 2:</h3>
+        <pre><code>var caseQty = 144;
+alert(caseQty); // Displays: "144"</code></pre>
+        <div class="note">
+            <strong>👉 Even though <code>caseQty</code> is a number, JavaScript treats it as text when displaying it.</strong>
+        </div>
+
+        <hr>
+
+        <div class="key-takeaways">
+            <h2>📌 Key Takeaways</h2>
+            <ul>
+                <li>1. Variables can store both numbers and strings.</li>
+                <li>2. Numbers do not have quotes; strings do.</li>
+                <li>3. JavaScript can do math on numbers, but not on strings.</li>
+                <li>4. If you add a string and a number, JavaScript joins them instead of adding.</li>
+                <li>5. Variable names cannot start with numbers.</li>
+                <li>6. JavaScript automatically converts numbers to strings in alerts.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

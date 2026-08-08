@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native Browser Dialogs vs DOM</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --highlight: #fef9c3;
+      --border: #e2e8f0;
+      --code: #0f172a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .wrapper {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .highlight {
+      background: var(--highlight);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+      background: #f1f5f9;
+      color: var(--code);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .key-point {
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      background: #eef2ff;
+      border-radius: 8px;
+      margin: 18px 0;
+      color: var(--muted);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .card { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      p { font-size: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .card { padding: 16px; border-radius: 10px; }
+      h1 { font-size: 1.4rem; }
+      .subtitle { font-size: 0.95rem; }
+      p { font-size: 0.95rem; }
+      code { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Native Browser Dialogs</h1>
+      <p class="subtitle">Why you can't style <code>alert()</code> with CSS</p>
+    </header>
+
+    <div class="card">
+      <p>Native browser dialogs means the browser itself draws the box, not your webpage.</p>
+      <p>When you call <code>alert("Hi")</code>, the browser like Chrome, Firefox, etc pauses your page and pops up a window using its own built-in UI.</p>
+      <p>It looks slightly different in every browser because each one designs its own version.</p>
+    </div>
+
+    <div class="card">
+      <h2>Rendered outside the DOM</h2>
+      <p>The <span class="highlight">DOM</span> is the tree of HTML elements that makes up your page — <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>, etc. Everything you can inspect in DevTools, style with CSS, or select with <code>document.querySelector()</code> lives in that tree.</p>
+      
+      <div class="key-point">
+        An <code>alert()</code> box is not one of those elements. If you open DevTools while an alert is showing, you won't find it in the Elements panel at all — it doesn't exist as HTML.
+      </div>
+
+      <p>It's drawn by the browser at a level above your page, kind of like how your operating system draws its own "Are you sure you want to quit?" dialog. An app can trigger it, but the app doesn't control its pixels.</p>
+      <p>That's why <span class="highlight">CSS can't reach it</span>: CSS only styles things in the DOM. No element, no styling hook.</p>
+    </div>
+
+    <div class="card">
+      <h2>By contrast: &lt;dialog&gt;</h2>
+      <p>Something like <code>&lt;dialog&gt;</code> from my earlier example is a real HTML element sitting in your DOM. You can inspect it, select it, and style it freely, even though the browser gives it some special built-in behavior like the backdrop.</p>
+    </div>
+  </div>
+</body>
+</html>
