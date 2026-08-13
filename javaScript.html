@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Concepts Explanations</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #1a202c;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            list-style: none;
+        }
+
+        .nav-link {
+            display: block;
+            background-color: var(--card-bg);
+            padding: 18px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-left-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>JavaScript Concepts Explanations:</h1>
+        
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a class="nav-link" href="./alert.html">alert()</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./variables.html">Variables</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./mathExpressionFamiliarOperators.html">Math Expression Familiar Operators</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./mathExpressionUnfamiliarOperators.html">Math Expression Unfamiliar Operators</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./mathExpressionsEliminating.html">Math Expressions Eliminating</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./concatenating_text_strings.html">Concatenating Text Strings</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./prompt.html">prompt</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./if_statements.html">if Statement</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./comparison_operators.html">Comparison Operators</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./if_else_elseIf.html">if, else and else_if statements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./testing_sets_of_conditions.html">Testing Sets of Conditions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./if_statements_nested.html">if statements nested</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./arrays.html">Arrays</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./arrays_adding&removingElements.html">Arrays: Adding and Removing Elements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./arrays_removing_inserting_extracting_elements.html">Arrays: Removing, Inserting and Extracting Elements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./for_loop.html">for loop</a>
+           </li>
+
+           <li class="nav-item">
+                <a class="nav-link" href="./innerText.html">innerText</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="./comments.html">Comments in JavaScript</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link" href="./theDOM.html">DOM Concepts</a>
+            </li>
+            <br><br><br>
+            <li class="nav-item">
+                <a class="nav-link" href="./alert.html">alert()</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link" href="./how_to_print_output.html">How to Print Output</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./varVSletVSconst.html">var VS const VS let</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./forloop.html">For Loop</a>
+            </li>  
+            <li class="nav-item">
+                <a class="nav-link" href="./properties.html">Properties</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./method_vs_property.html">Method vs Property</a>
+                </li>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./target_all_elements_by_tag_name.html">Target All Elements By Tag Name</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./target_some_elements_by_tag_name.html">Target Some Elements By Tag Name</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./js_CoreVsBrowserVsNodejs.html">JavaScript: Core VS Browser VS Node.js</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./windowObject.html">Window Object</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./objectBasics.html">Object Basics</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./object.html">Object</a>
+            </li>
+                        <li class="nav-item">
+                <a class="nav-link" href="./json.html">JSON</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="./node-js.html">Node.js</a>
+            </li>
+        </ul>
+    </main>
+
+</body>
+</html>

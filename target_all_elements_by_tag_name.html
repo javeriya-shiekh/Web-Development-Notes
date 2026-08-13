@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target All Elements by Tag Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.7;
+            background: #fafafa;
+            color: #2c2c2c;
+            padding: 30px 20px;
+        }
+
+       .wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+       .chapter-num {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #007ACC;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+       .example-text {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #007ACC;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        code {
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+            color: #c7254e;
+        }
+
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+       .keyword {
+            color: #c678dd;
+        }
+
+       .method {
+            color: #61afef;
+        }
+
+       .string {
+            color: #98c379;
+        }
+
+       .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+       .highlight {
+            background: #fff3cd;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border: 1px solid #ffe69c;
+        }
+
+       .page-num {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+       .btn {
+            display: inline-block;
+            background: #007ACC;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+       .btn:hover {
+            background: #005a9e;
+        }
+
+       .demo-paragraphs p {
+            text-align: left;
+            background: #e7f3ff;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+        }
+
+        /* CSS Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+           .wrapper {
+                padding: 25px 20px;
+            }
+
+           .chapter-num {
+                font-size: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            p {
+                font-size: 1rem;
+                text-align: left;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+           .wrapper {
+                padding: 20px 15px;
+                border-radius: 0;
+            }
+
+           .chapter-num {
+                font-size: 1.3rem;
+            }
+
+            h1 {
+                font-size: 1.15rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+                padding: 12px;
+            }
+
+           .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            body {
+                padding: 40px;
+            }
+
+           .wrapper {
+                padding: 50px 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="chapter-num">56</div>
+        <h1>Target all elements by tag name</h1>
+
+        <p>Suppose you want to give your users the option of doubling the size of the text in all the paragraphs of the document. To accomplish this, you could give each paragraph an id. When the user clicks the <strong>Double Text Size</strong> button, a function would cycle through all the paragraph ids and make the change. The function could upsize the font either by assigning a new class to each paragraph, with the class specifying a larger font size, or it could assign the new style property directly, like this:</p>
+
+        <pre><code>getElementById(the_id).style.fontSize = "2em";</code></pre>
+
+        <p>An easier way to accomplish the same thing is to have the function say, "Find all the paragraphs in the document and increase their size."</p>
+
+        <p>This statement finds all the paragraphs and assigns them to a variable:</p>
+
+        <pre><code><span class="keyword">var</span> par = document.<span class="method">getElementsByTagName</span>(<span class="string">"p"</span>);</code></pre>
+
+        <p>The variable, <code>par</code>, now holds an array-like collection of all the paragraphs in the document. Suppose, to keep things simple, that the body of the document comprises just three paragraphs.</p>
+
+        <div class="example-text">
+            <code>&lt;p&gt;This bed is too small.&lt;/p&gt;</code><br>
+            <code>&lt;p&gt;This bed is too big.&lt;/p&gt;</code><br>
+            <code>&lt;p&gt;This bed is just right.&lt;/p&gt;</code>
+        </div>
+
+        <p><code>par[0]</code> is the first paragraph. <code>par[1]</code> is the second paragraph. <code>par[2]</code> is the third paragraph. <code>par.length</code> is 3, the number of items in the collection.</p>
+
+        <p>If you write...</p>
+
+        <pre><code><span class="keyword">var</span> textInMiddleParagraph = par[1].innerHTML;</code></pre>
+
+        <p>...the variable <code>textInMiddleParagraph</code> is assigned "This bed is too big."</p>
+
+        <p>If you write...</p>
+
+        <pre><code>par[1].innerHTML = <span class="string">"This SUV is too big."</span>;</code></pre>
+
+        <p>...the paragraph text changes to "This SUV is too big."</p>
+
+        <p>Here's a loop that assigns a font family to all the paragraphs.</p>
+
+        <pre><code><span class="keyword">for</span> (<span class="keyword">var</span> i = 0; i &lt; par.length; i++) {
+  par[i].style.fontFamily = <span class="string">"Verdana, Geneva, sans-serif"</span>;
+}</code></pre>
+
+        <div class="highlight">
+            <p><strong>Live Demo:</strong> Click the button to double all paragraph font sizes using <code>getElementsByTagName</code></p>
+            <button class="btn" onclick="doubleTextSize()">Double Text Size</button>
+            <div class="demo-paragraphs" id="demo">
+                <p>This bed is too small.</p>
+                <p>This bed is too big.</p>
+                <p>This bed is just right.</p>
+            </div>
+        </div>
+
+        <div class="page-num">174</div>
+
+        <p>This statement makes a collection of all the images in the document and assigns it to the variable <code>pics</code>.</p>
+
+        <pre><code><span class="keyword">var</span> pics = document.<span class="method">getElementsByTagName</span>(<span class="string">"img"</span>);</code></pre>
+
+        <p>This statement makes a collection of all the divs in the document and assigns it to the variable <code>divs</code>.</p>
+
+        <pre><code><span class="keyword">var</span> divs = document.<span class="method">getElementsByTagName</span>(<span class="string">"div"</span>);</code></pre>
+
+        <p>This statement makes a collection of all the unordered lists in the document and assigns it to the variable <code>ulists</code>.</p>
+
+        <pre><code><span class="keyword">var</span> ulists = document.<span class="method">getElementsByTagName</span>(<span class="string">"ul"</span>);</code></pre>
+    </div>
+
+    <script>
+        function doubleTextSize() {
+            var pars = document.querySelectorAll('#demo p');
+            for (var i = 0; i < pars.length; i++) {
+                var currentSize = window.getComputedStyle(pars[i]).fontSize;
+                var newSize = parseFloat(currentSize) * 2;
+                pars[i].style.fontSize = newSize + 'px';
+            }
+        }
+    </script>
+</body>
+</html>

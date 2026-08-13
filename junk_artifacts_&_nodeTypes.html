@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>61 - The DOM: Junk artifacts and nodeType</title>
+    <style>
+        /* === RESET + BASE - Mobile First === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text: #1d1d1f;
+            --bg: #ffffff;
+            --border: #d2d2d7;
+            --code-bg: #f5f5f7;
+            --accent: #007aff;
+            --highlight: #ff375f;
+            --junk: #ff9500;
+            --element: #34c759;
+            --code-keyword: #af52de;
+            --code-var: #1d1d1f;
+            --code-method: #ff3b30;
+            --code-string: #08872b;
+            --code-number: #1c00cf;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 16px 12px;
+        }
+
+       .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* === TYPOGRAPHY - MOBILE FIRST === */
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+       .chapter-num {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 24px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        strong { font-weight: 700; }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 2px 4px;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        pre {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 16px 0;
+            line-height: 1.5;
+            white-space: pre;
+            position: relative;
+        }
+
+       .code-line {
+            display: block;
+            margin: 2px 0;
+        }
+
+       .code-keyword { color: var(--code-keyword); font-weight: 600; }
+       .code-var { color: var(--code-var); }
+       .code-method { color: var(--code-method); }
+       .code-string { color: var(--code-string); }
+       .code-number { color: var(--code-number); }
+       .code-comment { color: #6e6e73; font-style: italic; }
+       .code-highlight { background: #fff3cd; padding: 0 2px; border-radius: 2px; }
+       .code-junk { background: #ffe5e5; border: 1px solid var(--junk); }
+
+        /* === EXPLANATION BOXES === */
+       .highlight-box {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+       .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid var(--junk);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+        }
+
+       .note-box {
+            background: #e3f2fd;
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+        }
+
+       .method-list {
+            margin: 16px 0;
+            padding-left: 20px;
+        }
+
+       .method-list li {
+            margin-bottom: 12px;
+        }
+
+        /* === DOM TREE VISUAL === */
+       .dom-tree-demo {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+            background: #fafafa;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+
+       .tree-title {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+       .tree-node {
+            margin: 3px 0;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+
+       .tree-element { color: var(--element); font-weight: 600; }
+       .tree-text { color: var(--text); }
+       .tree-junk { 
+            background: #ffe5e5; 
+            border: 1px dashed var(--junk); 
+            color: var(--junk);
+            font-weight: 600;
+        }
+       .tree-content { color: var(--accent); margin-left: 20px; }
+
+       .indent-1 { margin-left: 15px; }
+       .indent-2 { margin-left: 30px; }
+       .indent-3 { margin-left: 45px; }
+
+        /* === INTERACTIVE DEMO === */
+       .interactive-demo {
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+            background: #f0f8ff;
+        }
+
+       .demo-title {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+       .humpty-div {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+       .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+
+       .btn {
+            font-family: -apple-system, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: white;
+            background: var(--accent);
+        }
+
+       .btn:hover { transform: scale(1.05); }
+       .btn:active { transform: scale(0.98); }
+       .btn-danger { background: var(--highlight); }
+
+       .result {
+            text-align: center;
+            font-family: -apple-system, sans-serif;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 24px;
+            font-weight: 600;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+        }
+
+       .page-num {
+            text-align: center;
+            margin-top: 32px;
+            color: #6e6e73;
+            font-size: 13px;
+        }
+
+        /* === TABLET 640px+ === */
+        @media screen and (min-width: 640px) {
+            body { padding: 24px 20px; font-size: 16px; }
+            h1 { font-size: 32px; }
+           .chapter-num { font-size: 24px; }
+            pre { font-size: 13px; }
+           .dom-tree-demo { font-size: 13px; padding: 20px; }
+           .btn { font-size: 14px; padding: 10px 16px; }
+           .indent-1 { margin-left: 20px; }
+           .indent-2 { margin-left: 40px; }
+           .indent-3 { margin-left: 60px; }
+        }
+
+        /* === TABLET 768px+ === */
+        @media screen and (min-width: 768px) {
+            body { padding: 40px 32px; font-size: 17px; }
+            h1 { font-size: 36px; }
+            h2 { font-size: 24px; }
+            pre { font-size: 14px; }
+           .dom-tree-demo { font-size: 14px; }
+           .humpty-div { font-size: 14px; }
+        }
+
+        /* === DESKTOP 1024px+ === */
+        @media screen and (min-width: 1024px) {
+            body { padding: 60px 40px; }
+            p { text-align: justify; }
+           .two-col {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="chapter-num">61</div>
+        <h1>The DOM:<br>Junk artifacts and nodeType</h1>
+
+        <p>Some browsers, most notably Firefox, but also others, have a dirty little secret. When your HTML code is laid out with line breaks and tabs as it normally is, these browsers treat each one of these breaks and tabs as an empty text node. And if there are any spaces between the beginning of a line and the edge of the code block, they are lumped in with the other empty text.</p>
+
+        <div class="highlight-box">
+            <p><strong>The bottom line:</strong> When you designate a node, you can't be sure that a browser with this quirk will target the same node as a browser without the quirk.</p>
+        </div>
+
+        <p>Here's a simplified web page.</p>
+
+        <pre>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Simple document&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;p&gt;There's not much to this.&lt;/p&gt;
+      &lt;p&gt;Nor to this.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <p>Now here's the same code again, with each junk node highlighted.</p>
+
+        <pre><span class="code-junk">&lt;html&gt;</span>
+<span class="code-junk"> &lt;head&gt;</span>
+<span class="code-junk"> &lt;title&gt;Simple document&lt;/title&gt;</span>
+<span class="code-junk"> &lt;/head&gt;</span>
+<span class="code-junk"> &lt;body&gt;</span>
+<span class="code-junk"> &lt;div&gt;</span>
+<span class="code-junk"> &lt;p&gt;There's not much to this.&lt;/p&gt;</span>
+<span class="code-junk"> &lt;p&gt;Nor to this.&lt;/p&gt;</span>
+<span class="code-junk"> &lt;/div&gt;</span>
+<span class="code-junk"> &lt;/body&gt;</span>
+<span class="code-junk">&lt;/html&gt;</span></pre>
+
+        <p>Every highlighted carriage return, tab, or bunch of spaces between an opening bracket and a closing bracket is treated by the quirky browsers as a text node. If your code is written as above, and you ask for the first child of <code>&lt;body&gt;</code>, the browser won't understand you to mean the <code>&lt;div&gt;</code>. It will think you're talking about an empty text node representing the carriage return, the tabs, and the spaces following <code>&lt;body&gt;</code>.</p>
+
+        <div class="dom-tree-demo">
+            <div class="tree-title">The circled text nodes are just whitespace</div>
+            <div class="tree-node tree-element">#document</div>
+            <div class="tree-node tree-element indent-1">HTML</div>
+            <div class="tree-node tree-element indent-2">HEAD</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-element indent-3">TITLE</div>
+            <div class="tree-node tree-text indent-3">#text</div>
+            <div class="tree-node tree-content indent-3">Simple document</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-junk indent-2">#text</div>
+            <div class="tree-node tree-element indent-2">BODY</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-element indent-3">DIV</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-element indent-3">p</div>
+            <div class="tree-node tree-text indent-3">#text</div>
+            <div class="tree-node tree-content indent-3">There's not much to this.</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-element indent-3">p</div>
+            <div class="tree-node tree-text indent-3">#text</div>
+            <div class="tree-node tree-content indent-3">Nor to this.</div>
+            <div class="tree-node tree-junk indent-3">#text</div>
+            <div class="tree-node tree-junk indent-2">#text</div>
+        </div>
+
+        <p>These extra text nodes create noise that makes it hard for your DOM-reading code to find the signal. In one browser, the first child of the body node might be a div. In another browser, the first child of the body might be an empty text node.</p>
+
+        <h2>Solutions to Junk Nodes</h2>
+
+        <h3>1. The "Comically Desperate" Markup Approach</h3>
+        <p>The Mozilla Developer Network suggests a workaround that's almost comically desperate but does solve the problem without any extra effort from JavaScript. You format the markup like this.</p>
+
+        <pre>&lt;html
+  &gt;&lt;head
+    &gt;&lt;title
+      &gt;Simple document
+    &lt;/title
+  &gt;&lt;/head
+  &gt;&lt;body
+    &gt;&lt;div
+      &gt;&lt;p
+        &gt;There's not much to this.
+      &lt;/p
+      &gt;&lt;p
+        &gt;Nor to this.
+      &lt;/p
+    &gt;&lt;/div
+  &gt;&lt;/body
+&gt;&lt;/html&gt;</pre>
+
+        <p>This markup takes advantage of the fact that any carriage returns, tabs, and spaces that are enclosed in the <code>&lt;</code> and the <code>&gt;</code> of a tag are ignored by the browser. To the browser, <code>&lt; p &gt;</code> is the same as <code>&lt;p&gt;</code>. And...</p>
+
+        <pre>&lt;
+div
+&gt;</pre>
+        <p>...is the same as <code>&lt;div&gt;</code>.</p>
+
+        <p>When whitespace is inside the brackets, the browser doesn't count it as a text node. So if you "hide" all carriage returns, tabs, and spaces inside the brackets as the code above does, there's no junk in the DOM. Any noise that would keep your JavaScript from reading the signal is removed.</p>
+
+        <h3>2. Use a Minifier</h3>
+        <p>You can also clean out junk in the DOM by using a minifier program like the one at <a href="http://www.willpeavy.com/minifier/" target="_blank">http://www.willpeavy.com/minifier/</a>. You will, of course, want to preserve the original, non-minified version of the file so you can revise the page in the future without going crazy.</p>
+
+        <pre>&lt;html&gt;&lt;head&gt;&lt;title&gt;Simple document&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;&lt;p&gt;There's not much to this.&lt;/p&gt;&lt;p&gt;Nor to this.&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre>
+
+        <h3>3. Use nodeType to Filter Junk</h3>
+        <p>Another approach is to format your HTML conventionally and let your JavaScript sniff out the junk nodes. JavaScript can check a node to see what type it is—element, text, comment, and so on. For example, this statement checks the node type of a targeted node and assigns it to the variable <code>nType</code>.</p>
+
+        <pre><span class="code-line"><span class="code-keyword">var</span> <span class="code-var">nType</span> = targetNode.<span class="code-method">nodeType</span>;</span></pre>
+
+        <div class="note-box">
+            <p><strong>nodeType values:</strong><br>
+            If the node is an element like <code>&lt;div&gt;</code> or <code>&lt;p&gt;</code>, the number is <strong>1</strong>.<br>
+            If it's a text node, the number is <strong>3</strong>.</p>
+        </div>
+
+        <p>Suppose you want to replace the text content of the second paragraph in a particular div with the string "All his men." Here's the markup, with the text we're going to change highlighted.</p>
+
+        <pre>&lt;div id="humpty"&gt;
+  &lt;p&gt;All the king's horses.&lt;/p&gt;
+  &lt;p&gt;<span class="code-highlight">All the dude's crew.</span>&lt;/p&gt;
+  &lt;p&gt;All the town's orthopedists.&lt;/p&gt;
+&lt;/div&gt;</pre>
+
+        <p>This is the code.</p>
+
+        <pre><span class="code-line"><span class="code-number">1</span> <span class="code-keyword">var</span> <span class="code-var">d</span> = document.<span class="code-method">getElementById</span>(<span class="code-string">"humpty"</span>);</span>
+<span class="code-line"><span class="code-number">2</span> <span class="code-keyword">var</span> <span class="code-var">pCounter</span> = <span class="code-number">0</span>;</span>
+<span class="code-line"><span class="code-number">3</span> <span class="code-keyword">for</span> (<span class="code-keyword">var</span> <span class="code-var">i</span> = <span class="code-number">0</span>; i &lt; d.<span class="code-method">childNodes</span>.<span class="code-method">length</span>; i++) {</span>
+<span class="code-line"><span class="code-number">4</span> <span class="code-keyword">if</span> (d.<span class="code-method">childNodes</span>[i].<span class="code-method">nodeType</span> === <span class="code-number">1</span>) {</span>
+<span class="code-line"><span class="code-number">5</span> pCounter++;</span>
+<span class="code-line"><span class="code-number">6</span> }</span>
+<span class="code-line"><span class="code-number">7</span> <span class="code-keyword">if</span> (pCounter === <span class="code-number">2</span>) {</span>
+<span class="code-line"><span class="code-number">8</span> d.<span class="code-method">childNodes</span>[i].<span class="code-method">innerHTML</span> = <span class="code-string">"All his men."</span>;</span>
+<span class="code-line"><span class="code-number">9</span> <span class="code-keyword">break</span>;</span>
+<span class="code-line"><span class="code-number">10</span> }</span>
+<span class="code-line"><span class="code-number">11</span> }</span></pre>
+
+        <div class="highlight-box">
+            <h3>Here's the breakdown:</h3>
+            <ol class="method-list">
+                <li><strong>Line 1:</strong> Assigns the div to the variable <code>d</code></li>
+                <li><strong>Line 2:</strong> Counts the number of paragraphs</li>
+                <li><strong>Line 3:</strong> Goes through the children of the div looking for the next element node, i.e. Type 1, which we assume is a paragraph</li>
+                <li><strong>Lines 4-6:</strong> Adds 1 to the counter. We're looking for the second paragraph.</li>
+                <li><strong>Lines 7-9:</strong> When the counter hits 2, we've reached the targeted paragraph. Change the text</li>
+            </ol>
+        </div>
+
+        <p>Of course, if you know you might want your JavaScript to change that second paragraph, it would be a lot easier to assign it an id, and go straight to it, like this.</p>
+
+        <pre><span class="code-line">document.<span class="code-method">getElementById</span>(<span class="code-string">"p2"</span>).<span class="code-method">innerHTML</span> = <span class="code-string">"All his men."</span>;</span></pre>
+
+        <div class="warning-box">
+            <p>You can see why the <code>getElementById</code> method is more popular with coders than tracing the DOM hierarchy. But there are some things you can't do without working your way through the parent-child relationships of the DOM, as you'll learn in subsequent chapters.</p>
+        </div>
+</body>
+</html>

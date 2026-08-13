@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Window.alert()</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --accent-color: #0066cc;
+            --border-color: #e0e0e0;
+            --table-header: #f8f9fa;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --text-color: #e0e0e0;
+                --card-bg: #1e1e1e;
+                --accent-color: #4da3ff;
+                --border-color: #333333;
+                --table-header: #2a2a2a;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 30px;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: var(--table-header);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header);
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid var(--border-color);
+                margin-bottom: 15px;
+                border-radius: 6px;
+                background: var(--table-header);
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid var(--border-color);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            td::before {
+                position: absolute;
+                left: 12px;
+                width: 45%;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+            }
+
+            /* Add labels for mobile table layout */
+            td:nth-of-type(1)::before { content: "Environment"; }
+            td:nth-of-type(2)::before { content: "Does alert() exist?"; }
+            td:nth-of-type(3)::before { content: "Why?"; }
+            
+            td:nth-of-type(1), td:nth-of-type(2) {
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Understanding <code>Window.alert()</code></h1>
+    <p>The statement means that the <strong><code>alert()</code> function is provided by the web browser environment</strong>, not by the core JavaScript language itself.</p>
+
+    <h2>1. Core ECMAScript vs. Web APIs</h2>
+    <ul>
+        <li><strong><a href="./ECMAScript.html">ECMAScript</a></strong> is the official <a href="./standard_specification.html">standard specification</a> that defines the core rules, syntax, and built-in components of JavaScript. Features like loops (<code>for</code>, <code>while</code>), array methods (<code>.map()</code>, <code>.filter()</code>), data types (<code>String</code>, <code>Number</code>), and objects (<code>Math</code>, <code>JSON</code>) are core ECMAScript features. They exist wherever JavaScript runs.</li>
+        <li><strong><a href="./web_API.html">Web APIs</a></strong> are extra tools built into <strong>web browsers</strong> to give JavaScript code a way to interact with the outside world (like the screen, network, or hardware). Because <code>alert()</code> forces the web browser to pop up a visual system dialog, it is classified as a Web API.</li>
+    </ul>
+
+    <h2>2. The Window Interface</h2>
+    <p>In a browser, everything runs inside a global environment represented by the <code>Window</code> object. Because <code>alert()</code> belongs to the <code>Window</code> interface, calling <code>alert("Hello")</code> is actually a shorthand for writing <code>window.alert("Hello")</code>. The browser automatically checks the global <code>window</code> object if you do not type it explicitly.</p>
+
+    <h2>3. Practical Impact: Why this matters</h2>
+    <p>Because <code>alert()</code> is an environment-specific Web API and not part of core ECMAScript, <strong>it will not work in JavaScript environments outside of a web browser</strong>.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Environment</th>
+                <th>Does <code>alert()</code> exist?</th>
+                <th>Why?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Web Browsers</strong><br>(Chrome, Safari, Firefox)</td>
+                <td><strong>Yes</strong></td>
+                <td>The browser implements the <code>Window</code> interface and the Web API.</td>
+            </tr>
+            <tr>
+                <td><strong>Node.js</strong><br>(Backend JavaScript)</td>
+                <td><strong>No</strong></td>
+                <td>Node.js has no windows, tabs, or graphical interface, so it does not provide a <code>Window</code> object or an <code>alert()</code> function.</td>
+            </tr>
+            <tr>
+                <td><strong>Web Workers</strong><br>(Background browser threads)</td>
+                <td><strong>No</strong></td>
+                <td>Even inside a browser, background worker threads lack a <code>Window</code> context and cannot create UI pop-ups.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>If you attempt to run code containing <code>alert()</code> in a backend server context like Node.js, your application will crash with a <code>ReferenceError: alert is not defined</code> error.</p>
+</div>
+
+</body>
+</html>

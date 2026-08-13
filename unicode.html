@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Unicode?</title>
+    <style>
+        /* Base Variables for Theming */
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --primary-color: #0066cc;
+            --accent-color: #e9ecef;
+            --code-color: #d63384;
+            --border-radius: 8px;
+        }
+
+        /* Global Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin: 30px 0 15px 0;
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layout for Examples */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .grid-item {
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid var(--accent-color);
+        }
+
+        .character {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .code-point {
+            font-family: monospace;
+            color: var(--code-color);
+            font-weight: bold;
+        }
+
+        /* Lists */
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                border-radius: 4px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            p, li {
+                font-size: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .character {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>What is Unicode?</h1>
+        <p><strong>Unicode</strong> is a universal international standard that <strong>assigns a unique number (called a code point) to every text character, digit, symbol, and emoji</strong> used across the world's digital systems. Maintained by the non-profit Unicode Consortium, it ensures that text displays correctly everywhere without turning into unreadable gibberish.</p>
+
+        <h2>How Unicode Works</h2>
+        <p>Computers only understand numbers (0s and 1s). Unicode acts as a massive global lookup directory, translating human characters into standardized hexadecimal ID numbers written in the format <code>U+XXXX</code>:</p>
+
+        <div class="grid">
+            <div class="grid-item">
+                <span class="character">A</span>
+                <span class="code-point">U+0041</span>
+                <p style="font-size: 0.85rem; margin: 5px 0 0 0; color: #666;">English Letter</p>
+            </div>
+            <div class="grid-item">
+                <span class="character">Ω</span>
+                <span class="code-point">U+03A9</span>
+                <p style="font-size: 0.85rem; margin: 5px 0 0 0; color: #666;">Greek Letter</p>
+            </div>
+            <div class="grid-item">
+                <span class="character">你</span>
+                <span class="code-point">U+4F60</span>
+                <p style="font-size: 0.85rem; margin: 5px 0 0 0; color: #666;">Chinese Character</p>
+            </div>
+            <div class="grid-item">
+                <span class="character">😀</span>
+                <span class="code-point">U+1F600</span>
+                <p style="font-size: 0.85rem; margin: 5px 0 0 0; color: #666;">Emoji</p>
+            </div>
+        </div>
+
+        <h2>Why Unicode Matters</h2>
+        <p>Before Unicode was introduced in 1991, different systems used conflicting regional rules (like ASCII or ISO standards) to translate text. If an American computer sent a document to a Japanese computer, the characters would break because they didn't share the same number catalog. Unicode solved this by housing a capacity of over <strong>1.1 million distinct code points</strong>, mapping almost every language script in human history.</p>
+
+        <h2>The Difference: Unicode vs. UTF-8</h2>
+        <ul>
+            <li><strong>Unicode</strong> is the conceptual <strong>map or phonebook</strong> that says: <em>"The character 'A' corresponds to the index position 65"</em>.</li>
+            <li><strong>UTF-8</strong> is the actual <strong>transmission method</strong> that tells your computer hardware how many bytes of digital memory to use when storing that number. UTF-8 is the most widely adopted format on the internet because it uses variable memory sizes (1 to 4 bytes) to save space.</li>
+        </ul>
+    </div>
+
+</body>
+</html>

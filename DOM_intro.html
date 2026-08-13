@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The DOM | Organization Chart Model</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --text: #1d1d1f;
+            --bg: #ffffff;
+            --border: #d2d2d7;
+            --code-bg: #f5f5f7;
+            --node-doc: #ffd60a;
+            --node-html: #34c759;
+            --node-head-body: #bf5af2;
+            --node-element: #ff375f;
+            --node-text: #5ac8fa;
+            --node-text-2: #ff9f0a;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 20px 16px;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* === TYPOGRAPHY FROM YOUR BOOK === */
+        h1 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .chapter-num {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 2px 4px;
+            font-size: 15px;
+        }
+
+        pre {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 16px;
+            margin: 20px 0;
+            border-left: 3px solid var(--border);
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+        /* === INTERACTIVE ORG CHART === */
+        .org-chart {
+            margin: 32px 0;
+            padding: 20px 0;
+        }
+
+        .node {
+            text-align: center;
+            padding: 8px 12px;
+            margin: 0 auto 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            width: fit-content;
+            min-width: 80px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .node:hover {
+            transform: scale(1.05);
+            cursor: default;
+        }
+
+        /* Node colors matching your book */
+        .node-doc { background: var(--node-doc); color: #000; }
+        .node-html { background: var(--node-html); color: #000; }
+        .node-hb { background: var(--node-head-body); color: #fff; }
+        .node-el { background: var(--node-element); color: #fff; }
+        .node-txt { background: var(--node-text); color: #000; }
+        .node-txt-2 { background: var(--node-text-2); color: #000; }
+
+        /* Chart lines */
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .level::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 1px;
+            height: 20px;
+            background: var(--text);
+        }
+
+        .level-2::before { display: none; }
+
+        .children {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .children::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            right: 25%;
+            height: 1px;
+            background: var(--text);
+        }
+
+        .children .node::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 1px;
+            height: 20px;
+            background: var(--text);
+        }
+
+        .page-num {
+            text-align: center;
+            margin-top: 40px;
+            color: #6e6e73;
+        }
+
+        /* === TABLET 768px+ === */
+        @media screen and (min-width: 768px) {
+            body { padding: 40px 32px; font-size: 17px; }
+            h1 { font-size: 40px; }
+            .chapter-num { font-size: 28px; }
+            .node { font-size: 15px; padding: 10px 16px; }
+            .level { gap: 40px; }
+        }
+
+        /* === DESKTOP 1024px+ === */
+        @media screen and (min-width: 1024px) {
+            body { padding: 60px 40px; }
+            .node:hover::after {
+                content: attr(data-info);
+                position: absolute;
+                bottom: 120%;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #1d1d1f;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 6px;
+                font-size: 13px;
+                white-space: nowrap;
+                z-index: 10;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="chapter-num">01</div>
+        <h1>The DOM</h1>
+
+        <p>In previous chapters you learned two different ways to target components of your web page so you could read or set them. You learned to <code>getElementById</code>, and you learned to <code>getElementsByTagName</code>. These are often the best methods for targeting things, but they have limitations. The first, <code>getElementById</code>, gives you access only to those components that have been assigned an id. The second, <code>getElementsByTagName</code>, is good for wholesale changes, but is a bit cumbersome for fine surgical work. Both approaches can change things on your web page, but neither is able to deal with all the things on the page, to create new things, to move existing things, or to delete them.</p>
+
+        <p>Fortunately, both of these approaches are only two of many methods for working with the <strong>Document Object Model, the DOM</strong>. The DOM is an organization chart, created automatically by the browser when your web page loads, for the whole web page. All the things on your web page—the tags, the text blocks, the images, the links, the tables, the style attributes, and more—have spots on this organization chart. This means that your JavaScript code can get its hands on anything on your web page, anything at all, just by saying where that thing is on the chart. What's more, your JavaScript can add things, move things, or delete things by manipulating the chart. If you wanted to (you wouldn't), you could almost create an entire web page from scratch using JavaScript's DOM methods.</p>
+
+        <p>Here's a simplified web page. I've indented the different levels in the hierarchy. The three top levels of the DOM are always the same for a standard web page. The document is the first level. Under the document is the second level, the html. And under the html are the co-equal third levels, the head and the body. Under each of these are more levels.</p>
+
+        <pre>1st level: document
+2nd level: &lt;html&gt;
+3rd level:   &lt;head&gt;
+4th level:     &lt;title&gt;
+5th level:       Simple document
+               &lt;/title&gt;
+             &lt;/head&gt;
+3rd level:   &lt;body&gt;
+4th level:     &lt;p&gt;
+5th level:       There's not much to this.
+               &lt;/p&gt;
+             &lt;/body&gt;
+           &lt;/html&gt;</pre>
+
+        <p>Here's the same thing, shown as an organization chart. Note that this is an idealized chart, cleaned of junk artifacts that most browsers insert in the DOM. I'll show you how to clean out these artifacts in later chapters.</p>
+
+        <!-- CHART 1: Simple Document -->
+        <div class="org-chart">
+            <div class="level level-2">
+                <div class="node node-doc" data-info="Document Node - Top Level">document</div>
+            </div>
+            <div class="level">
+                <div class="node node-html" data-info="Element Node: <html>">html</div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-hb" data-info="Element Node: <head>">head</div>
+                    <div class="node node-hb" data-info="Element Node: <body>">body</div>
+                </div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-el" data-info="Element Node: <title>">title</div>
+                    <div class="node node-el" data-info="Element Node: <p>">p</div>
+                </div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-txt" data-info="Text Node">Simple document</div>
+                    <div class="node node-txt" data-info="Text Node">There's not much to this.</div>
+                </div>
+            </div>
+        </div>
+
+        <p>As you can see, every single thing on the web page is included, even the title text and the paragraph text. Let's make it a little more complicated by adding a div and a second paragraph. Here it is in HTML form.</p>
+
+        <pre>1st level: document
+2nd level: &lt;html&gt;
+3rd level:   &lt;head&gt;
+4th level:     &lt;title&gt;
+5th level:       Simple document
+               &lt;/title&gt;
+             &lt;/head&gt;
+3rd level:   &lt;body&gt;
+4th level:     &lt;div&gt;
+5th level:       &lt;p&gt;
+6th level:         There's not much to this.
+                 &lt;/p&gt;
+5th level:       &lt;p&gt;
+6th level:         Nor to this.
+                 &lt;/p&gt;
+               &lt;/div&gt;
+             &lt;/body&gt;
+           &lt;/html&gt;</pre>
+
+        <p>And in organization chart (minus any junk artifacts)...</p>
+
+        <!-- CHART 2: Complex with div + 2 paragraphs -->
+        <div class="org-chart">
+            <div class="level level-2">
+                <div class="node node-doc" data-info="Document Node - Top Level">document</div>
+            </div>
+            <div class="level">
+                <div class="node node-html" data-info="Element Node: <html>">&lt;html&gt;</div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-hb" data-info="Element Node: <head>">&lt;head&gt;</div>
+                    <div class="node node-hb" data-info="Element Node: <body>">&lt;body&gt;</div>
+                </div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-el" data-info="Element Node: <title>">&lt;title&gt;</div>
+                    <div class="node node-el" data-info="Element Node: <div>">&lt;div&gt;</div>
+                </div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-txt" data-info="Text Node">Simple document</div>
+                    <div class="node node-el" data-info="Element Node: <p>">&lt;p&gt;</div>
+                    <div class="node node-el" data-info="Element Node: <p>">&lt;p&gt;</div>
+                </div>
+            </div>
+            <div class="level">
+                <div class="children">
+                    <div class="node node-txt-2" data-info="Text Node">There's not much to this.</div>
+                    <div class="node node-txt-2" data-info="Text Node">Nor to this.</div>
+                </div>
+            </div>
+        </div>
+
+        <p>In a company organization chart, each box represents a person. In the DOM organization chart, each box represents a <strong>node</strong>. The HTML page represented above, in its cleaned-up DOM form, has 11 nodes: the document node, the html node, the head and body nodes, the title node, the div node, two paragraph nodes, and three text nodes, one for the title and one for each of the two paragraphs.</p>
+
+        <p>In this particular chart, there are three types of nodes: document, element, and text. The document node is the top level. Element nodes are <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;div&gt;</code>, and <code>&lt;p&gt;</code>. Text nodes are the strings that comprise the title and the two paragraphs.</p>
+
+        <div class="page-num">181 — 182</div>
+    </div>
+</body>
+</html>

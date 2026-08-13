@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is ECMAScript? - Complete Guide</title>
+<style>
+    :root {
+        --bg-color: #f4f7f6;
+        --card-bg: #ffffff;
+        --text-color: #2c3e50;
+        --primary-color: #f7df1e; /* JS yellow */
+        --secondary-color: #34495e;
+        --accent-color: #2980b9;
+        --code-bg: #eef2f5;
+        --border-radius: 8px;
+        --border: #dfe6e9;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.7;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    header {
+        background: var(--card-bg);
+        border-bottom: 4px solid var(--primary-color);
+        padding: 40px;
+        margin-bottom: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        text-align: center;
+    }
+
+    h1 {
+        color: var(--secondary-color);
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .lead-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--accent-color);
+    }
+
+    .lead-text a {
+        color: var(--accent-color);
+        text-decoration: underline;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        border-color: var(--primary-color);
+    }
+
+    h2 {
+        color: var(--secondary-color);
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        position: relative;
+    }
+
+    h3 {
+        color: var(--accent-color);
+        font-size: 1.1rem;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-size: 1.05rem;
+    }
+
+    ul {
+        list-style-type: none;
+        margin-bottom: 20px;
+    }
+
+    li {
+        background: #f9f9f9;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 5px solid var(--accent-color);
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        font-size: 1rem;
+    }
+
+    li strong {
+        color: var(--secondary-color);
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .analogy {
+        background: var(--code-bg);
+        border-left: 4px solid var(--primary-color);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        margin: 15px 0;
+        font-style: italic;
+    }
+
+    code {
+        background: var(--code-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.95rem;
+        font-weight: bold;
+        color: #c0392b;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    table th {
+        background: var(--primary-color);
+        color: var(--secondary-color);
+        padding: 12px;
+        text-align: left;
+        font-weight: 700;
+    }
+
+    table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .one-liner {
+        background: var(--primary-color);
+        color: var(--secondary-color);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        font-weight: 700;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px 20px;
+        color: var(--secondary-color);
+        margin-top: 40px;
+    }
+
+    /* Media Queries */
+    @media screen and (max-width: 768px) {
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            padding: 0;
+        }
+
+        header, .card {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+        }
+
+        .lead-text {
+            font-size: 1.1rem;
+        }
+
+        p, li {
+            font-size: 1rem;
+        }
+        
+        li {
+            padding: 12px;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        header {
+            padding: 20px 15px;
+        }
+        h1 {
+            font-size: 1.6rem;
+        }
+        table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- YOUR HEADER -->
+    <header>
+        <h1>What is ECMAScript?</h1>
+        <p class="lead-text">ECMAScript is a standardized scripting language specification that serves as the official <a href="./blueprint.html">blueprint</a> and rulebook for JavaScript.</p>
+    </header>
+
+    <!-- YOUR SECTION 1 -->
+    <div class="card">
+        <p>Managed by the <strong>ECMA International</strong> organization under the <strong>ECMA-262 standard</strong>, it dictates the rules, syntax, and core features that a programming language must include to stay <a href="./cross_browser_compatible.html">cross-browser compatible.</a></p>
+    </div>
+
+    <!-- MERGED: BLUEPRINT ANALOGY -->
+    <div class="card">
+        <h2>The Blueprint Analogy</h2>
+        <div class="analogy">
+            Imagine <code>ECMAScript</code> is the <strong>official recipe book</strong>.<br>
+            And <code>JavaScript</code> is the <strong>dish made from that recipe</strong> by different chefs.
+        </div>
+        <ul>
+            <li>
+                <strong>ECMAScript is the blueprint</strong>
+                It is a document that describes how the language should function theoretically. It defines core components like data types, keywords (such as <code>let</code> and <code>const</code>), loops, and error-handling mechanics.
+            </li>
+            <li>
+                <strong>JavaScript is the actual building</strong>
+                It is a functional, concrete implementation of that blueprint. JavaScript engines built into web browsers (like Google Chrome's V8 or Mozilla's SpiderMonkey) use the ECMAScript rulebook to run your code exactly the same way across different platforms.
+            </li>
+        </ul>
+    </div>
+
+    <!-- YOUR SECTION 2 -->
+    <div class="card">
+        <h2>Why Does It Exist?</h2>
+        <p>In the mid-1990s, Netscape created JavaScript, and Microsoft quickly retaliated by building a competing version called JScript. Because there were no universal rules, web pages frequently broke when loaded on different browsers.</p>
+        <p>To enforce consistency, Netscape submitted the language to Ecma International in 1996. Due to trademark restrictions surrounding the name "JavaScript" (which is owned by Oracle), the standard was formally named <strong>ECMAScript</strong>.</p>
+        <p>Without ECMAScript, Chrome might do <code>let</code> one way and Safari another way. Total mess.</p>
+    </div>
+
+    <!-- MERGED: VERSIONS TABLE -->
+    <div class="card">
+        <h2>Versions and Naming Conventions</h2>
+        <p>Updates to the blueprint are managed by a specialized committee named <strong>TC39</strong>. In the early days, updates were released infrequently and named numerically. However, since the revolutionary release of ES6 in 2015, the committee shifted to an annual release cycle named by the year.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Version</th>
+                    <th>What it means</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ES5 (2009)</strong></td>
+                    <td>Introduced crucial foundational features like strict mode, native JSON formatting, and robust array methods.</td>
+                </tr>
+                <tr>
+                    <td><strong>ES6 / ECMAScript 2015</strong></td>
+                    <td>A massive overhaul that radically modernized the language, introducing classes, arrow functions <code>=></code>, modules, and block-scoping variables.</td>
+                </tr>
+                <tr>
+                    <td><strong>ES2024 / ES2025</strong></td>
+                    <td>Newer updates every year. Added <code>Array.toSorted</code>, <code>Object.groupBy</code> etc</td>
+                </tr>
+                <tr>
+                    <td><strong>ESNext</strong></td>
+                    <td>A catch-all term developers use to reference upcoming ECMAScript features that are currently working their way through the TC39 proposal pipeline.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- MERGED: JS vs ECMASCRIPT -->
+    <div class="card">
+        <h2>JavaScript vs ECMAScript</h2>
+        <ul>
+            <li><strong>ECMAScript</strong> = The rules/standard</li>
+            <li><strong>JavaScript</strong> = The actual language in your browser that follows those rules</li>
+            <li><strong>TypeScript, Babel</strong> = Tools that help you write newer ECMAScript and run it in old browsers</li>
+        </ul>
+        <div class="one-liner">
+            ECMAScript is the official specification. JavaScript is the implementation of that specification.
+        </div>
+    </div>
+
+    <footer>
+        <p>Responsive ECMAScript Guide | Merged HTML + CSS</p>
+    </footer>
+</div>
+
+</body>
+</html>

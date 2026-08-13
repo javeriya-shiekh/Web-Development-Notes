@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript For Loops: Common Mistakes</title>
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+       .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+
+        /* Code Block Styling */
+        pre {
+            background-color: #2d3748;
+            color: #f7fafc;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        code.error-highlight {
+            color: #e53e3e;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        code.fix-highlight {
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        /* Grid Layout for Comparison */
+       .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+       .card {
+            background: #fcfcfc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+       .card h3 {
+            margin-top: 0;
+            color: #e53e3e;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Media Query for Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+           .container { padding: 15px; }
+           .grid-container { grid-template-columns: 1fr; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript For Loops: Common Mistakes Analysis</h1>
+
+        <div class="grid-container">
+            <!-- Code 1 Section -->
+            <div class="card">
+                <h3>Code Snippet 1: Wrong Initialization</h3>
+                <pre><code>for(i <span class="error-highlight">==</span> 0; i &lt; headings.length; i++) {
+    headings[i].style.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> You used a comparison operator (<code class="error-highlight">==</code>) instead of an assignment operator (<code class="error-highlight">=</code>) in the initialization step.</li>
+                    <li><strong>The Result:</strong>  JavaScript tries to check if i equals 0 instead of setting i to 0. Since i was never defined, this will throw a <code>ReferenceError: i is not defined.</code></li>
+                    <li><strong>The Fix:</strong>  Change <code class="fix-highlight">i == 0</code> to <code class="fix-highlight">let i = 0</code>.</li>
+                </ul>>
+            </div>
+
+            <!-- Code 2 Section -->
+            <div class="card">
+                <h3>Code Snippet 2: Wrong Condition</h3>
+                <pre><code>for(i = 0; i <span class="error-highlight">==</span> headings.length; i++) {
+    headings[i].style.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> You used a comparison operator (<code class="error-highlight">==</code>) in the condition step that will immediately evaluate to false.</li>
+                    <li><strong>The Result:</strong>  JavaScript checks if 0 is equal to the total number of headings (e.g., 0 == 5). Because they are not equal, the loop condition is <code>false</code> from the very start. The loop never runs, not even once.</li>
+                    <li><strong>The Fix:</strong> Change <code class="fix-highlight">i == headings.length</code> to <code class="fix-highlight">i < headings.length</code>.</li>
+                </ul>
+            </div>
+
+            <!-- Code 3 Section: NEW -->
+            <div class="card">
+                <h3>Code Snippet 3: Off By One Start</h3>
+                <pre><code>for(<span class="error-highlight">let i = 1</span>; i &lt; headings.length; i++) {
+    headings[i].style.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> Started at <code class="error-highlight">i = 1</code> instead of <code class="error-highlight">0</code></li>
+                    <li><strong>The Result:</strong> Skips the first element. With 5 items, you only process 4.</li>
+                    <li><strong>The Fix:</strong> <code class="fix-highlight">let i = 0</code></li>
+                </ul>
+            </div>
+
+            <!-- Code 4 Section: NEW -->
+            <div class="card">
+                <h3>Code Snippet 4: Infinite Loop</h3>
+                <pre><code>for(let i = 0; i &lt; headings.length; <span class="error-highlight">i--</span>) {
+    headings[i].style.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> Used decrement <code class="error-highlight">i--</code> instead of increment <code class="error-highlight">i++</code></li>
+                    <li><strong>The Result:</strong> Infinite loop. i becomes -1, -2, -3... never stops</li>
+                    <li><strong>The Fix:</strong> <code class="fix-highlight">i++</code></li>
+                </ul>
+            </div>
+
+            <!-- Code 5 Section: NEW -->
+            <div class="card">
+                <h3>Code Snippet 5: Wrong Operator</h3>
+                <pre><code>for(let i = 0; <span class="error-highlight">i &gt;</span> headings.length; i++) {
+    headings[i].style.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> Used greater than <code class="error-highlight">&gt;</code> instead of less than <code class="error-highlight">&lt;</code></li>
+                    <li><strong>The Result:</strong> Condition false immediately. Loop never runs.</li>
+                    <li><strong>The Fix:</strong> <code class="fix-highlight">i &lt; headings.length</code></li>
+                </ul>
+            </div>
+
+            <!-- Code 6 Section: NEW -->
+            <div class="card">
+                <h3>Code Snippet 6: Forgot [i]</h3>
+                <pre><code>for(let i = 0; i &lt; headings.length; i++) {
+    <span class="error-highlight">headings.style</span>.backgroundColor = "black";
+}</code></pre>
+                <ul>
+                    <li><strong>The Error:</strong> Forgot <code class="error-highlight">[i]</code> to access single element</li>
+                    <li><strong>The Result:</strong> <code>TypeError: Cannot set property 'backgroundColor' of undefined</code></li>
+                    <li><strong>The Fix:</strong> <code class="fix-highlight">headings[i].style</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Differences Section -->
+        <h2>Key Differences Between Mistakes</h2>
+        <ul>
+            <li><strong>Crashes:</strong> Code 1 and Code 6 → Throw errors immediately</li>
+            <li><strong>Does Nothing:</strong> Code 2 and Code 5 → Loop condition false from start</li>
+            <li><strong>Infinite Loop:</strong> Code 4 → Browser freezes</li>
+            <li><strong>Off By One:</strong> Code 3 → Skips first element</li>
+        </ul>
+
+        <!-- Corrected Code Section -->
+        <h2>The Correct Solution</h2>
+        <p>To fix all issues, use proper syntax and indexing:</p>
+        <pre><code>for(<span class="fix-highlight">let i = 0</span>; <span class="fix-highlight">i &lt;</span> headings.length; <span class="fix-highlight">i++</span>) {
+    <span class="fix-highlight">headings[i]</span>.style.backgroundColor = "black";
+}</code></pre>
+    </div>
+
+</body>
+</html>

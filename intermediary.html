@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Intermediaries in Web APIs</title>
+    <style>
+        /* Base Configuration */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --text-main: #2d3748;
+            --accent-purple: #6b46c1;
+            --card-light: #ffffff;
+            --radius-md: 12px;
+            --transition-smooth: all 0.3s ease;
+        }
+
+        /* Reset & Base Elements */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Headers */
+        h1 {
+            color: var(--accent-purple);
+            font-size: 2.6rem;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #1a202c;
+            margin: 35px 0 15px 0;
+            position: relative;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Layout Cards */
+        .intro-box {
+            background: var(--card-light);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent-purple);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .feature-card {
+            background: var(--card-light);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card h3 {
+            color: var(--accent-purple);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: #4a5568;
+        }
+
+        /* Inline Text Style */
+        strong {
+            color: #000;
+        }
+
+        /* ------------------------------------------- */
+        /* Media Queries for Responsive Control        */
+        /* ------------------------------------------- */
+
+        /* Desktop Breakpoint (Small Laptops/Tablets) */
+        @media (max-width: 900px) {
+            .grid-layout {
+                grid-template-columns: repeat(2, 1fr); /* Drop to 2 columns */
+            }
+        }
+
+        /* Mobile Breakpoint (Phones) */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .intro-box {
+                padding: 20px;
+            }
+
+            .grid-layout {
+                grid-template-columns: 1fr; /* Stack columns completely */
+                gap: 15px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <header>
+            <h1>What is an Intermediary?</h1>
+            <div class="intro-box">
+                <p>An <strong>intermediary</strong> is a middleman, go-between, or third party that connects two separate entities who cannot or do not communicate directly.</p>
+                <p style="margin-bottom: 0;">In everyday life, a <strong>real estate agent</strong> is an intermediary between a home buyer and a seller.</p>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <h2>Why Web APIs are Intermediaries</h2>
+                <p>In technology, a Web API acts as an intermediary because of three specific roles it plays:</p>
+                
+                <div class="grid-layout">
+                    <div class="feature-card">
+                        <h3>The Translator</h3>
+                        <p>The client application and the backend server often use different programming languages. The API standardizes how they speak to each other.</p>
+                        <br>
+                        <a href="./translator.html">learn more about translator</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>The Security Guard</h3>
+                        <p>The client is never allowed to look directly inside the server's private database. The API acts as a secure window, only handing out the exact data requested.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>The Messenger</h3>
+                        <p>It physically carries the data request out to the internet and brings the data response back to your device.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

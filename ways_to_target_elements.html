@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>62 - The DOM: More ways to target elements</title>
+    <style>
+        /* === RESET + BASE - MOBILE FIRST === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text: #1d1d1f;
+            --bg: #ffffff;
+            --border: #d2d2d7;
+            --code-bg: #f5f5f7;
+            --accent: #007aff;
+            --success: #34c759;
+            --warning: #ff9500;
+            --danger: #ff3b30;
+            --purple: #af52de;
+            --code-keyword: #af52de;
+            --code-method: #ff3b30;
+            --code-string: #08872b;
+            --code-number: #1c00cf;
+            --code-comment: #6e6e73;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 16px 12px;
+        }
+
+       .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+       .chapter-num {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 32px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        ul, ol {
+            margin: 12px 0 16px 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 2px 4px;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        pre {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 16px 0;
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+       .code-keyword { color: var(--code-keyword); font-weight: 600; }
+       .code-method { color: var(--code-method); }
+       .code-string { color: var(--code-string); }
+       .code-number { color: var(--code-number); }
+       .code-comment { color: var(--code-comment); font-style: italic; }
+       .code-highlight { background: #fff3cd; padding: 0 2px; border-radius: 2px; }
+
+        /* === BOXES === */
+       .info-box {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+       .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+        }
+
+       .danger-box {
+            background: #ffe5e5;
+            border-left: 4px solid var(--danger);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+       .method-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+       .method-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            background: #fafafa;
+        }
+
+       .method-name {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+       .method-desc {
+            font-size: 14px;
+            color: #3a3a3c;
+        }
+
+        /* === INTERACTIVE DEMO === */
+       .interactive-demo {
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+            background: #f0f8ff;
+        }
+
+       .demo-title {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+       .dom-structure {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            border: 1px solid var(--border);
+        }
+
+       .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+
+       .btn {
+            font-family: -apple-system, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: white;
+            background: var(--accent);
+        }
+
+       .btn:hover { transform: scale(1.05); }
+       .btn:active { transform: scale(0.98); }
+       .btn-success { background: var(--success); }
+       .btn-warning { background: var(--warning); }
+       .btn-purple { background: var(--purple); }
+       .btn-danger { background: var(--danger); }
+
+       .result {
+            text-align: center;
+            font-family: -apple-system, sans-serif;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 50px;
+            font-weight: 600;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+       .highlight-node {
+            background: #fff3cd!important;
+            outline: 2px solid var(--warning);
+        }
+
+       .page-num {
+            text-align: center;
+            margin-top: 32px;
+            color: #6e6e73;
+            font-size: 13px;
+        }
+
+        /* === TABLET 640px+ === */
+        @media screen and (min-width: 640px) {
+            body { padding: 24px 20px; font-size: 16px; }
+            h1 { font-size: 32px; }
+           .chapter-num { font-size: 24px; }
+            pre { font-size: 13px; }
+           .method-grid { grid-template-columns: 1fr 1fr; }
+           .btn { font-size: 13px; padding: 10px 14px; }
+           .dom-structure { font-size: 13px; }
+        }
+
+        /* === TABLET 768px+ === */
+        @media screen and (min-width: 768px) {
+            body { padding: 40px 32px; font-size: 17px; }
+            h1 { font-size: 36px; }
+            h2 { font-size: 24px; }
+            pre { font-size: 14px; }
+           .dom-structure { font-size: 14px; }
+        }
+
+        /* === DESKTOP 1024px+ === */
+        @media screen and (min-width: 1024px) {
+            body { padding: 60px 40px; }
+            p { text-align: justify; }
+           .method-grid { grid-template-columns: 1fr 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="chapter-num">62</div>
+        <h1>The DOM:<br>More ways to target elements</h1>
+
+        <p>So far you've learned to use the DOM's parent-child hierarchy to target a child node of a parent node by specifying its order in an array-like collection of children — <code>childNodes[0]</code>, <code>childNodes[1]</code>, <code>childNodes[2]</code>, and so on. But there are other ways to use the hierarchy for targeting.</p>
+
+        <h2>1. Accessing Child Nodes</h2>
+        <p>You can use different ways to access the child elements of a parent node.</p>
+
+        <h3>Examples:</h3>
+        <ul>
+            <li>Instead of writing <code>parentNode.childNodes[0]</code> (which targets the first child), you can simply use <code>parentNode.firstChild</code>.</li>
+            <li>To target the last child in the list, instead of <code>parentNode.childNodes[lastIndex]</code>, you can use <code>parentNode.lastChild</code>.</li>
+        </ul>
+
+        <h3>In practice:</h3>
+        <pre><span class="code-keyword">var</span> firstChild = parentNode.<span class="code-method">firstChild</span>; <span class="code-comment">// Gets the first child</span>
+<span class="code-keyword">var</span> lastChild = parentNode.<span class="code-method">lastChild</span>; <span class="code-comment">// Gets the last child</span></pre>
+
+        <div class="info-box">
+            <p><strong>Note:</strong> <code>firstChild</code> is the same as <code>childNodes[0]</code>. <code>lastChild</code> is the same as <code>childNodes[childNodes.length - 1]</code>.</p>
+        </div>
+
+        <h2>2. Finding the Parent of a Node</h2>
+        <p>If you know a child node, you can find its parent using the <code>.parentNode</code> property.</p>
+
+        <h3>Example:</h3>
+        <pre>&lt;div id="div1"&gt;
+  &lt;div id="div2"&gt;
+    &lt;p&gt;Text here&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+        <pre><span class="code-keyword">var</span> child = document.<span class="code-method">getElementById</span>(<span class="code-string">"div2"</span>); <span class="code-comment">// Find the child with id="div2"</span>
+<span class="code-keyword">var</span> parent = child.<span class="code-method">parentNode</span>; <span class="code-comment">// Get its parent (the div with id="div1")</span></pre>
+
+        <div class="info-box">
+            <p><code>parentNode</code> is safe — it never returns whitespace text nodes. It always returns an element or <code>null</code> if you're at the document level.</p>
+        </div>
+
+        <h2>3. Moving Between Sibling Nodes</h2>
+        <p><strong>Siblings</strong> are elements that share the same parent.</p>
+        <ul>
+            <li>Use <code>.nextSibling</code> to move to the next sibling or <code>.previousSibling</code> to move to the previous one.</li>
+        </ul>
+
+        <h3>Example:</h3>
+        <pre><span class="code-keyword">var</span> firstDiv = document.<span class="code-method">getElementById</span>(<span class="code-string">"div1"</span>);
+<span class="code-keyword">var</span> nextNode = firstDiv.<span class="code-method">nextSibling</span>; <span class="code-comment">// Finds the next sibling of the firstDiv</span>
+<span class="code-keyword">var</span> previousNode = firstDiv.<span class="code-method">previousSibling</span>; <span class="code-comment">// Finds the previous sibling (or null if none)</span></pre>
+
+        <div class="info-box">
+            <p>If there is no <code>nextSibling</code> or <code>previousSibling</code>, you get <code>null</code>.</p>
+        </div>
+
+        <h2>4. Handling Browser Behavior with Whitespace</h2>
+        <div class="danger-box">
+            <h3>The Whitespace Gotcha</h3>
+            <p>Some browsers treat spaces, tabs, or line breaks in HTML as "text nodes" even if they seem empty. This can cause <code>nextSibling</code> or <code>previousSibling</code> to select these empty nodes instead of real elements.</p>
+        </div>
+
+        <h3>Example Problem:</h3>
+        <pre>&lt;div id="div1"&gt;&lt;/div&gt;
+&lt;!-- A line break here creates a text node --&gt;
+&lt;div id="div2"&gt;&lt;/div&gt;</pre>
+
+        <p>Using <code>.nextSibling</code> from <code>div1</code> might point to the empty text node instead of <code>div2</code>.</p>
+
+        <h3>Solution:</h3>
+        <p>You can check the type of the node to ensure it's an element (not a text node):</p>
+        <pre><span class="code-keyword">var</span> nextNode = firstDiv.<span class="code-method">nextSibling</span>;
+<span class="code-keyword">while</span> (nextNode && nextNode.<span class="code-method">nodeType</span>!== <span class="code-number">1</span>) { <span class="code-comment">// nodeType 1 means an element node</span>
+  nextNode = nextNode.<span class="code-method">nextSibling</span>;
+}</pre>
+
+        <div class="warning-box">
+            <p><strong>Remember from Chapter 61:</strong> Element nodes have <code>nodeType === 1</code>. Text nodes have <code>nodeType === 3</code>. Always check if you're not sure your HTML is minified.</p>
+        </div>
+
+        <h2>5. Using IDs to Avoid Complexity</h2>
+        <p>Instead of relying on <code>.nextSibling</code> or <code>.previousSibling</code>, give your elements unique ids so you can directly target them with <code>document.getElementById</code>.</p>
+
+        <h3>Example:</h3>
+        <pre><span class="code-keyword">var</span> targetNode = document.<span class="code-method">getElementById</span>(<span class="code-string">"div2"</span>); <span class="code-comment">// Directly find the element by id</span></pre>
+
+        <div class="info-box">
+            <p>This method is simpler and avoids confusion caused by empty text nodes. When you can add an ID, it's usually the best choice.</p>
+        </div>
+
+        <h2>Method Summary</h2>
+        <div class="method-grid">
+            <div class="method-card">
+                <div class="method-name">firstChild</div>
+                <div class="method-desc">Same as childNodes[0]. Gets the first child node. Watch out for whitespace text nodes.</div>
+            </div>
+            <div class="method-card">
+                <div class="method-name">lastChild</div>
+                <div class="method-desc">Gets the last child node. Equivalent to childNodes[length-1].</div>
+            </div>
+            <div class="method-card">
+                <div class="method-name">parentNode</div>
+                <div class="method-desc">Goes up one level. Gets the parent of any node. Never returns whitespace.</div>
+            </div>
+            <div class="method-card">
+                <div class="method-name">nextSibling</div>
+                <div class="method-desc">Gets the next node at the same level. Returns null if last child. Whitespace counts!</div>
+            </div>
+            <div class="method-card">
+                <div class="method-name">previousSibling</div>
+                <div class="method-desc">Gets the previous node at same level. Returns null if first child. Whitespace counts!</div>
+            </div>
+            <div class="method-card">
+                <div class="method-name">getElementById</div>
+                <div class="method-desc">Still the safest bet. Skips all the DOM traversal headaches and whitespace issues.</div>
+            </div>
+        </div>
+
+        <h2>In summary:</h2>
+        <ul>
+            <li>Use <code>.firstChild</code> and <code>.lastChild</code> for easy access to the first and last child.</li>
+            <li>Use <code>.parentNode</code> to find a node's parent.</li>
+            <li>Use <code>.nextSibling</code> or <code>.previousSibling</code> to navigate siblings, but check for text nodes if necessary.</li>
+            <li>Assign unique ids to elements for direct and reliable targeting.</li>
+            <li>When in doubt, use <code>nodeType === 1</code> to filter for element nodes only.</li>
+        </ul>
+
+        <div class="page-num">Chapter 62 - Combined</div>
+    </div>
+</body>
+</html>

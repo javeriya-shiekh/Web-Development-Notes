@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding the if Statement in JavaScript</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --check: #16a34a;
+      --highlight: #fef3c7;
+      --pin: #ef4444;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p { margin-bottom: 12px; }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+      color: var(--accent-2);
+    }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .check-item::before {
+      content: "✓";
+      color: var(--check);
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    .note {
+      background: var(--highlight);
+      border-left: 4px solid #f59e0b;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    ul { margin: 12px 0 12px 20px; }
+    ul li { margin-bottom: 8px; }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.15rem; }
+      pre { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .section { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.1rem; }
+      p, li { font-size: 0.95rem; }
+      pre { font-size: 0.85rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📌 Understanding the if Statement in JavaScript</h1>
+      <p>The if statement allows JavaScript to execute a block of code <strong>only if a condition is true</strong>.</p>
+    </header>
+
+    <section class="section">
+      <h2>◆ Basic Example</h2>
+      <pre><code>var x = prompt("Where does the Pope live?");
+if (x === "Vatican") {
+  alert("Correct!");
+}</code></pre>
+      <div class="check-item">The <code>prompt()</code> asks the user a question and stores the response in <code>x</code>.</div>
+      <div class="check-item">The <code>if</code> statement checks if <code>x</code> is <strong>exactly equal</strong> (<code>===</code>) to "Vatican".</div>
+      <div class="check-item">If the condition is <strong>true</strong>, the alert "Correct!" is displayed.</div>
+      <div class="check-item">If the user enters anything else, <strong>nothing happens</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Understanding === vs ==</h2>
+      <ul>
+        <li><code>===</code> <strong>(Strict Equality)</strong> → Checks both <strong>value and data type</strong>.</li>
+        <li><code>==</code> <strong>(Loose Equality)</strong> → Converts data types if needed before comparison.</li>
+      </ul>
+      
+      <div class="note">
+        <strong>Example: == vs ===</strong>
+        <pre><code>console.log(5 == "5");  // true  - Loose equality converts "5" to number
+console.log(5 === "5"); // false - Strict equality checks type too</code></pre>
+      </div>
+      <div class="check-item">Using <code>===</code> prevents unintended <strong>type conversion</strong> bugs.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Using Variables in if Statements</h2>
+      <pre><code>var correctAnswer = "Vatican";
+if (x === correctAnswer) {
+  alert("Correct!");
+}</code></pre>
+      <div class="check-item">This makes the code <strong>easier to update and maintain</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Multiple Actions When Condition is True</h2>
+      <p>You can execute multiple statements inside the if block:</p>
+      <pre><code>var correctAnswer = "Vatican";
+if (x === correctAnswer) {
+  score++;           // Increase score
+  userIQ = "genius"; // Set IQ level
+  alert("Correct!");
+}</code></pre>
+      <div class="check-item"><strong>All statements inside the { }</strong> execute if the condition is met.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ if Without { } for One-Liners</h2>
+      <p>If there is only <strong>one statement</strong>, curly brackets <code>{ }</code> can be omitted:</p>
+      <pre><code>if (x === "Vatican") alert("Correct!");</code></pre>
+      <div class="check-item"><strong>Legal but not recommended</strong> for readability.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Handling Case Sensitivity</h2>
+      <p>If the user types "vatican" instead of "Vatican", the check <strong>fails</strong>.  
+      To make it case-insensitive:</p>
+      <pre><code>if (x.toLowerCase() === "vatican") {
+  alert("Correct!");
+}</code></pre>
+      <div class="check-item"><code>.toLowerCase()</code> converts user input to <strong>lowercase</strong> before checking.</div>
+    </section>
+
+    <section class="section">
+      <h2>◆ Handling Multiple Correct Answers</h2>
+      <pre><code>if (x === "Vatican" || x === "The Vatican") {
+  alert("Correct!");
+}</code></pre>
+      <div class="check-item"><code>||</code> <strong>(OR operator)</strong> allows multiple valid responses.</div>
+    </section>
+
+    <section class="section">
+      <h2>💡 Quick Summary</h2>
+      <div class="check-item"><code>if</code> executes code <strong>only if the condition is true</strong>.</div>
+      <div class="check-item">Use <code>===</code> instead of <code>==</code> for <strong>strict comparison</strong>.</div>
+      <div class="check-item">Curly brackets <code>{ }</code> <strong>can be omitted for one-liners</strong> - not recommended.</div>
+      <div class="check-item">Use <code>.toLowerCase()</code> for <strong>case-insensitive comparisons</strong>.</div>
+      <div class="check-item">Use <code>||</code> to allow <strong>multiple correct answers</strong>.</div>
+    </section>
+
+  </div>
+</body>
+</html>

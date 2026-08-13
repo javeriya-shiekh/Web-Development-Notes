@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>document.write() vs DOM - Why It's Old</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.7;
+        color: #1f2937;
+        background: linear-gradient(135deg, #fef2f2 0%, #eff6ff 100%);
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        padding: 45px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        text-align: center;
+        color: #dc2626;
+        margin-bottom: 10px;
+        font-size: 2.1rem;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 35px;
+        font-size: 1.1rem;
+    }
+
+    h2 {
+        color: #dc2626;
+        font-size: 1.35rem;
+        margin-top: 35px;
+        margin-bottom: 14px;
+        border-left: 4px solid #ef4444;
+        padding-left: 14px;
+    }
+
+    h3 {
+        color: #475569;
+        font-size: 1.1rem;
+        margin: 14px 0;
+    }
+
+    p {
+        margin-bottom: 14px;
+        font-size: 1rem;
+    }
+
+    strong {
+        font-weight: 700;
+        color: #000;
+    }
+
+    code {
+        background: #fee2e2;
+        padding: 3px 7px;
+        border-radius: 5px;
+        font-family: 'Courier New', Courier, monospace;
+        color: #b91c1c;
+        font-size: 0.95rem;
+    }
+
+    pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 18px;
+        border-radius: 10px;
+        overflow-x: auto;
+        margin: 16px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        border-left: 4px solid #ef4444;
+    }
+
+    ul {
+        margin-left: 24px;
+        margin-bottom: 16px;
+    }
+
+    li {
+        margin-bottom: 9px;
+    }
+
+    .warning {
+        background: #fef2f2;
+        border-left: 4px solid #ef4444;
+        padding: 16px 20px;
+        margin: 18px 0;
+        border-radius: 8px;
+    }
+
+    .success {
+        background: #f0fdf4;
+        border-left: 4px solid #22c55e;
+        padding: 16px 20px;
+        margin: 18px 0;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 0.95rem;
+    }
+
+    th, td {
+        border: 1px solid #e5e7eb;
+        padding: 12px 14px;
+        text-align: left;
+    }
+
+    th {
+        background: #fef2f2;
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+        background: #f9fafb;
+    }
+
+    .demo-section {
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .btn {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        margin: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .btn-danger {
+        background: #ef4444;
+    }
+
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+
+    .output-box {
+        margin-top: 15px;
+        padding: 16px;
+        background: white;
+        border: 2px dashed #cbd5e1;
+        border-radius: 8px;
+        min-height: 60px;
+        text-align: left;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #e5e7eb;
+        margin: 35px 0;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+        .container {
+            padding: 28px;
+        }
+        h1 {
+            font-size: 1.7rem;
+        }
+        h2 {
+            font-size: 1.2rem;
+        }
+        body {
+            padding: 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1 {
+            font-size: 1.5rem;
+        }
+        .btn {
+            width: 100%;
+            margin: 6px 0;
+        }
+        table {
+            font-size: 0.85rem;
+        }
+        pre {
+            font-size: 0.85rem;
+            padding: 14px;
+        }
+        body {
+            padding: 10px;
+            background: white;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Why <code>document.write()</code> is the "Old Way"</h1>
+        <p class="subtitle">And why we use DOM in 2026 instead 💛</p>
+
+        <h2>1. It only works while the page is loading</h2>
+        <p>If you use it after the page has finished loading, it <strong>erases the entire page</strong> and replaces it.</p>
+        
+        <pre><code>document.write("Hello"); // Works fine if run while page loads
+
+// But if you click a button 5 seconds later and run this:
+document.write("Bye"); // BOOM - whole page disappears, only "Bye" shows</code></pre>
+        <div class="warning">
+            <strong>👉 That’s why we stopped using it.</strong> Users would click something and lose everything.
+        </div>
+
+        <h2>2. It blocks page loading</h2>
+        <p>The browser has to stop and wait for <code>document.write()</code> to finish before it can keep loading images, CSS, JS.</p>
+        <p>This makes websites <strong>slow</strong>. Google PageSpeed actually penalizes sites that use it.</p>
+        <p>That’s why ad networks got banned from using it.</p>
+
+        <h2>3. No control</h2>
+        <p>With <code>document.write()</code> you can only dump raw text/HTML into the page.</p>
+        <p>You <strong>can’t pick where</strong> it goes. It just writes at that exact spot in the HTML.</p>
+
+        <h2>4. Modern way is way safer: DOM</h2>
+        <p>Instead of rewriting the whole document, we now target 1 element:</p>
+        
+        <pre><code>// OLD WAY
+document.write("&lt;p&gt;Hello&lt;/p&gt;");
+
+// NEW WAY - 2026
+document.getElementById("output").innerText = "Hello";</code></pre>
+
+        <div class="success">
+            <strong>With DOM you can:</strong>
+            <ul>
+                <li>Update just 1 div without touching the rest of the page</li>
+                <li>Add events, styles, animations</li>
+                <li>Not break the page if you run it late</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>When IS <code>document.write()</code> still used?</h2>
+        <p><strong>Almost never.</strong> The only legit use today is for old ads or legacy scripts that have to inject code during page load.</p>
+        <p>Even teachers avoid it now because it teaches bad habits.</p>
+
+        <hr>
+
+        <h2>Simple Rule to remember</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>If you want</th>
+                    <th>Use this</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Debug for yourself</td>
+                    <td><code>console.log()</code></td>
+                </tr>
+                <tr>
+                    <td>Show to user on page</td>
+                    <td><code>element.innerText</code> or <code>element.innerHTML</code></td>
+                </tr>
+                <tr>
+                    <td>Pop-up message</td>
+                    <td><code>alert()</code></td>
+                </tr>
+                <tr>
+                    <td>Never use unless 1999</td>
+                    <td><code>document.write()</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>Live Demo: See the difference</h2>
+        <div class="demo-section">
+            <h3>Click to test</h3>
+            <button class="btn btn-danger" onclick="dangerousWrite()">1. Try document.write() - DANGEROUS</button>
+            <button class="btn" onclick="safeDOM()">2. Try DOM innerText - SAFE</button>
+            
+            <div class="output-box" id="demoBox">
+                This is your page content. Click the buttons above to see what happens.
+            </div>
+            <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px;">
+                *Warning: First button will replace everything on this page*
+            </p>
+        </div>
+
+        <div class="success" style="margin-top: 30px;">
+            <strong>Summary:</strong><br>
+            "Old way" = <code>document.write()</code> = works, but dangerous and slow.<br>
+            "New way" = DOM = safe, fast, flexible.
+        </div>
+    </div>
+
+    <script>
+        function dangerousWrite() {
+            if(confirm("This will erase the whole page! Continue?")) {
+                document.write("<h1 style='text-align:center; color:red; padding:50px;'>Page was erased by document.write()</h1><p style='text-align:center;'>Refresh to get back</p>");
+                document.close();
+            }
+        }
+
+        function safeDOM() {
+            document.getElementById("demoBox").innerText = "Updated safely with DOM! The rest of the page is still here :)";
+            document.getElementById("demoBox").style.background = "#dcfce7";
+            document.getElementById("demoBox").style.borderColor = "#22c55e";
+        }
+    </script>
+</body>
+</html>

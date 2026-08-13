@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Array Methods - shift, unshift, splice, slice</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #7c3aed;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+    --highlight: #ede9fe;
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+
+ .container {
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+
+ .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+  }
+
+  p { margin-bottom: 12px; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Fira Code", Consolas, monospace;
+    font-size: 0.9rem;
+    margin: 14px 0;
+  }
+
+ .note {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+
+  ul { margin-left: 20px; }
+  li { margin: 6px 0; color: var(--muted); }
+
+  code {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    color: var(--text);
+  }
+
+ .array-state {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: monospace;
+    margin: 10px 0;
+    border: 1px dashed var(--border);
+  }
+
+  .summary-list {
+    counter-reset: item;
+  }
+  .summary-list li {
+    counter-increment: item;
+    list-style: none;
+    margin: 10px 0;
+  }
+  .summary-list li::before {
+    content: counter(item) ". ";
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+   .section { padding: 18px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+   .section { padding: 16px; }
+    pre { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Array Methods</h1>
+
+    <section class="section">
+      <h2>1. Using the <code>shift()</code> Method to Remove the First Element of an Array</h2>
+      <p>The <code>shift()</code> method removes the first element from an array and shifts all other elements one position to the left. It returns the element that was removed.</p>
+      
+      <p><strong>Example:</strong></p>
+      <pre><code>let pets = ["dog", "cat", "bird"];
+let removedPet = pets.shift(); // Removes the first element, "dog"
+console.log(pets); // ["cat", "bird"]
+console.log(removedPet); // "dog"</code></pre>
+
+      <ul>
+        <li><strong>Before:</strong> ["dog", "cat", "bird"]</li>
+        <li><strong>After:</strong> The first element "dog" is removed, leaving ["cat", "bird"]</li>
+        <li><code>shift()</code> modifies the original array by removing the first item.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>2. Using the <code>unshift()</code> Method to Add Elements to the Beginning of an Array</h2>
+      <p>The <code>unshift()</code> method adds one or more elements to the beginning of an array. It returns the new length of the array.</p>
+      
+      <p><strong>Example:</strong></p>
+      <pre><code>let pets = ["cat", "bird"];
+pets.unshift("fish", "ferret"); // Adds "fish" and "ferret" to the beginning
+console.log(pets); // ["fish", "ferret", "cat", "bird"]</code></pre>
+
+      <ul>
+        <li><strong>Before:</strong> ["cat", "bird"]</li>
+        <li><strong>After:</strong> ["fish", "ferret", "cat", "bird"]</li>
+        <li><code>unshift()</code> modifies the original array by adding new elements at the start.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>3. Using the <code>splice()</code> Method to Add or Remove Elements Anywhere in an Array</h2>
+      <p>The <code>splice()</code> method allows you to modify an array by inserting, deleting, or replacing elements. It takes three arguments:</p>
+      <ul>
+        <li><strong>The first argument</strong> is the index at which to start modifying the array.</li>
+        <li><strong>The second argument</strong> is the number of elements to remove starting from the index.</li>
+        <li><strong>The optional third argument</strong> is one or more elements to add at the specified position.</li>
+      </ul>
+
+      <h3>Example 1: Adding and Removing Elements</h3>
+      <pre><code>let pets = ["dog", "cat", "fly", "bug", "ox"];
+pets.splice(2, 2, "pig", "duck", "emu"); // Adds "pig", "duck", "emu" after "cat" and removes "fly" and "bug"
+console.log(pets); // ["dog", "cat", "pig", "duck", "emu", "ox"]</code></pre>
+      <ul>
+        <li><strong>Before:</strong> ["dog", "cat", "fly", "bug", "ox"]</li>
+        <li><strong>After:</strong> Starting at index 2, we remove two elements ("fly" and "bug") and insert "pig", "duck", and "emu". Result: ["dog", "cat", "pig", "duck", "emu", "ox"]</li>
+      </ul>
+
+      <h3>Example 2: Adding Elements Without Removing Any</h3>
+      <pre><code>let pets = ["dog", "cat", "fly", "bug", "ox"];
+pets.splice(2, 0, "pig", "duck", "emu"); // Adds "pig", "duck", "emu" without removing any elements
+console.log(pets); // ["dog", "cat", "pig", "duck", "emu", "fly", "bug", "ox"]</code></pre>
+      <ul>
+        <li><strong>Before:</strong> ["dog", "cat", "fly", "bug", "ox"]</li>
+        <li><strong>After:</strong> Starting at index 2, we add "pig", "duck", and "emu", but do not remove any elements. Result: ["dog", "cat", "pig", "duck", "emu", "fly", "bug", "ox"]</li>
+      </ul>
+
+      <h3>Example 3: Removing Elements Without Adding Any</h3>
+      <pre><code>let pets = ["dog", "cat", "fly", "bug", "ox"];
+pets.splice(2, 2); // Removes two elements starting at index 2 ("fly" and "bug")
+console.log(pets); // ["dog", "cat", "ox"]</code></pre>
+      <ul>
+        <li><strong>Before:</strong> ["dog", "cat", "fly", "bug", "ox"]</li>
+        <li><strong>After:</strong> Starting at index 2, we remove two elements ("fly" and "bug"), leaving the result ["dog", "cat", "ox"]</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>4. Using the <code>slice()</code> Method to Copy Elements from an Array</h2>
+      <p>The <code>slice()</code> method is used to create a shallow copy of a portion of an array without modifying the original array. It returns a new array with the selected elements.</p>
+      <p>The <code>slice()</code> method takes two arguments:</p>
+      <ul>
+        <li><strong>The first argument</strong> is the index of the first element to include in the new array (inclusive).</li>
+        <li><strong>The second argument</strong> is the index of the element after the last element to include (exclusive).</li>
+      </ul>
+
+      <p><strong>Example:</strong></p>
+      <pre><code>let pets = ["dog", "cat", "fly", "bug", "ox"];
+let noPets = pets.slice(2, 4); // Copies "fly" and "bug" to the new array
+console.log(noPets); // ["fly", "bug"]
+console.log(pets); // ["dog", "cat", "fly", "bug", "ox"]</code></pre>
+      <ul>
+        <li><strong>Before:</strong> ["dog", "cat", "fly", "bug", "ox"]</li>
+        <li><strong>After:</strong> The <code>slice()</code> method creates a new array <code>noPets</code> containing elements from index 2 (inclusive) to index 4 (exclusive). The result: ["fly", "bug"]. The original array pets is unchanged.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Key Points to Remember About slice():</strong>
+        <ul>
+          <li>The first index is <strong>inclusive</strong>, meaning it includes the element at that index.</li>
+          <li>The second index is <strong>exclusive</strong>, meaning it does not include the element at that index.</li>
+          <li>The <code>slice()</code> method does <strong>not modify</strong> the original array; it returns a new array.</li>
+          <li>If you omit the second argument, <code>slice()</code> will copy all elements from the starting index to the end of the array.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Summary of Array Methods:</h2>
+      <ol class="summary-list">
+        <li><strong>shift():</strong> Removes the first element from the array.</li>
+        <li><strong>unshift():</strong> Adds one or more elements to the beginning of the array.</li>
+        <li><strong>splice():</strong> Adds or removes elements from anywhere in the array, with the option to replace elements.
+          <br><code>splice(startIndex, numElementsToRemove, newElement1, newElement2 ...)</code>
+        </li>
+        <li><strong>slice():</strong> Creates a shallow copy of a portion of the array without modifying the original array.
+          <br><code>slice(startIndex, endIndex)</code>
+        </li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dev Concepts Explanations:</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #1a202c;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            list-style: none;
+        }
+
+        .nav-link {
+            display: block;
+            background-color: var(--card-bg);
+            padding: 18px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-left-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>The DOM Concepts:</h1>
+        
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a class="nav-link" href="./DOM_intro.html">Introduction To DOM</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./definiton_of_DOM.html">Definiton of DOM</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./DOM_with_realLife_example.html">What is DOM <br> With Real Life Example</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./dom-guide-interactive.html">DOM Guide Interactive Organization Chart</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./DOM_parent_&_children.html">The DOM: <br> Parents &amp; Children</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./DOM_manipulation.html">The DOM: <br> Manipulation Tutorial</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./DOM_finding_children.html">The DOM: <br> Finding Children</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./childNodes.html">The DOM: <br> Child Nodes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./junk_artifacts_&_nodeTypes.html">The DOM: <br> Junk Artifacts &amp; Node Types</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./ways_to_target_elements.html">The DOM: <br> More Ways to Target Elements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./children_vs_childNodes.html">The DOM: <br> children VS childNodes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./getting_a_target's_name.html">The DOM: <br> Getting a Target's Name</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./counting_elements.html">The DOM: <br> Counting Elements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./attributes.html">The DOM: <br> Attributes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./attribute_names_and_values.html">The DOM: <br> Attribute Names and Values</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./adding_nodes.html">The DOM: <br> Adding Nodes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./inserting_nodes.html">The DOM: <br> Inserting Nodes</a>
+            </li>
+        </ul>
+    </main>
+
+</body>
+</html>

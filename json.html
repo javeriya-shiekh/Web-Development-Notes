@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding JSON in JavaScript</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --primary-color: #007acc;
+            --accent-color: #f1c40f;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 30px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        code {
+            background-color: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                border-radius: 4px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Understanding JSON in JavaScript</h1>
+        <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight, text-based data format used to store and transport structured data. It is heavily used in JavaScript to send and receive data between a browser and a server via APIs.</p>
+
+        <h2>JSON vs. JavaScript Objects</h2>
+        <p>While JSON syntax is derived from the JavaScript object literal format, they are fundamentally different tools:</p>
+        <ul>
+            <li><strong>JSON:</strong> A plain <strong>text string</strong> format meant exclusively for data interchange. It contains no executable code.</li>
+            <li><strong>JavaScript Object:</strong> A live <strong>in-memory data structure</strong> used to write program logic and manipulate data inside a JavaScript application.</li>
+        </ul>
+
+        <h2>Strict Syntax Rules</h2>
+        <p>JSON enforces much stricter syntax formatting rules than a standard JavaScript object literal:</p>
+        <ul>
+            <li><strong>Double Quotes Only:</strong> Keys and string values must use double quotes (<code>"key"</code>), not single quotes (<code>'key'</code>).</li>
+            <li><strong>No Methods/Functions:</strong> JSON can only store static data values, not executable code.</li>
+            <li><strong>No Trailing Commas:</strong> The final item in an object or array cannot end with a comma.</li>
+            <li><strong>No Comments:</strong> Comments (<code>//</code> or <code>/* */</code>) are forbidden inside JSON text.</li>
+            <li><strong>Supported Data Types:</strong> JSON supports only six data types: string, number, boolean, array, object, and <code>null</code>. It does not support JavaScript types like <code>undefined</code> or <code>Symbol</code>.</li>
+        </ul>
+
+<pre><code>{
+  "name": "Alex",
+  "age": 28,
+  "isDeveloper": true,
+  "skills": ["JavaScript", "Python"],
+  "address": null
+}</code></pre>
+
+        <h2>Built-in JavaScript Methods</h2>
+        <p>JavaScript includes a global, built-in <code>JSON</code> object providing two static methods to easily convert data:</p>
+
+        <h3>1. <code>JSON.stringify()</code></h3>
+        <p>Converts a native JavaScript object into a JSON text string. Use this when preparing data to be sent across a network.</p>
+<pre><code>const userObj = { name: "Alex", age: 28 };
+const jsonString = JSON.stringify(userObj); 
+// Output: '{"name":"Alex","age":28}'</code></pre>
+
+        <h3>2. <code>JSON.parse()</code></h3>
+        <p>Converts a received JSON text string back into a functional JavaScript object. Use this to read data sent from a server.</p>
+<pre><code>const receivedData = '{"name":"Alex","age":28}';
+const parsedObj = JSON.parse(receivedData);
+console.log(parsedObj.name); 
+// Output: Alex</code></pre>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Web APIs</title>
+    <style>
+        /* Base Variables */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --accent-color: #0076d6;
+            --card-bg: #ffffff;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Reset and Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 1.8rem;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        /* Cards & Lists Layout */
+        .card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* Links */
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* -------------------------------------- */
+        /* Media Queries for Responsive Design   */
+        /* -------------------------------------- */
+        
+        /* Tablets and smaller screens */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr; /* Stack columns vertically */
+                gap: 15px;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            p, li {
+                font-size: 1rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>What are Web APIs?</h1>
+            <div class="card">
+                <p>A <strong>Web API</strong> (Application Programming Interface) is a software <a href="./intermediary.html">intermediary</a> that allows two different applications to interact and exchange data over the internet. It acts as a bridge, translating and transferring data between a client (like your mobile phone or web browser) and a server.</p>
+            </div>
+        </header>
+
+        <section>
+            <h2>The Restaurant Analogy</h2>
+            <div class="card" style="border-left: 5px solid var(--accent-color);">
+                <p>Think of a Web API like a <strong>waiter in a restaurant</strong>.</p>
+                <ul>
+                    <li><strong>The Client (You):</strong> You look at the menu and make a request.</li>
+                    <li><strong>The Web API (Waiter):</strong> The waiter takes your request to the kitchen.</li>
+                    <li><strong>The Server (Kitchen):</strong> The kitchen prepares your food.</li>
+                    <li><strong>The Web API (Waiter):</strong> The waiter delivers the food back to you.</li>
+                </ul>
+                <p>You do not need to know how the kitchen cooks the food, just like a software app does not need to know how a remote server processes data.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Core Categories of Web APIs</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Server-Side APIs</h3>
+                    <p style="margin-top: 10px;">These are endpoints exposed on the internet by companies so developers can use their data or services. For example, the <a href="https://stripe.com" target="_blank">Stripe API</a> handles credit card processing so online stores do not have to build payment infrastructure from scratch.</p>
+                </div>
+                <div class="card">
+                    <h3>Browser APIs</h3>
+                    <p style="margin-top: 10px;">These are built directly into web browsers to extend what a website can do. For instance, the <a href="https://mozilla.org" target="_blank">MDN Geolocation API</a> lets a browser request your physical GPS coordinates if you grant permission.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>How Web APIs Work (The Lifecycle)</h2>
+            <div class="card">
+                <ol>
+                    <li><strong>The Request:</strong> The client application initiates a communication loop by sending an HTTP request to a specific URL called an <strong>endpoint</strong>.</li>
+                    <li><strong>The Method:</strong> The request dictates an action using HTTP verbs like <code>GET</code> (fetch data), <code>POST</code> (create data), or <code>DELETE</code> (remove data).</li>
+                    <li><strong>The Response:</strong> The server validates the request, fetches the data from its database, and sends back an HTTP status code (like <code>200 OK</code> or <code>404 Not Found</code>) along with the requested files.</li>
+                    <li><strong>The Format:</strong> Data is highly structured and usually transmitted in <strong>JSON</strong> (JavaScript Object Notation) or <strong>XML</strong> formats so any programming language can read it.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <h2>Popular Types of Web API Architectures</h2>
+            <div class="card">
+                <ul>
+                    <li><strong>REST:</strong> Lightweight and stateless, relying completely on standard web protocols.</li>
+                    <li><strong>GraphQL:</strong> Highly flexible, allowing clients to request the exact data fields they need.</li>
+                    <li><strong>SOAP:</strong> Rigid, XML-based protocol known for top-tier security in enterprise banking systems.</li>
+                    <li><strong>WebSockets:</strong> Opens a continuous, persistent pipeline perfect for live chat applications.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

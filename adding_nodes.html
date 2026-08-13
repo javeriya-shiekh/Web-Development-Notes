@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 67 - The DOM: Adding Nodes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            background: #fdfdfd;
+            color: #2c2c2c;
+            padding: 25px 20px;
+        }
+
+        .book-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .page-header {
+            padding: 45px 50px 20px 50px;
+            border-bottom: 2px solid #1a1a1a;
+            text-align: center;
+        }
+
+        .chapter-num {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+        .content {
+            padding: 40px 50px 55px 50px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        code {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.88em;
+            color: #c7254e;
+        }
+
+        .code-snippet {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #0066cc;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #212529;
+        }
+
+        .method {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .string {
+            color: #032f62;
+        }
+
+        .key-point {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-left: 4px solid #2e7d32;
+            padding: 18px 22px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+        .key-point strong {
+            color: #1b5e20;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 12px;
+            }
+
+            .page-header {
+                padding: 35px 25px 18px 25px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 30px 25px 45px 25px;
+            }
+
+            p {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+            .code-snippet {
+                font-size: 0.85rem;
+                padding: 14px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px;
+            }
+
+            .page-header {
+                padding: 28px 18px 16px 18px;
+            }
+
+            .chapter-num {
+                font-size: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 25px 18px 35px 18px;
+            }
+
+            .code-snippet {
+                font-size: 0.78rem;
+                padding: 12px;
+                line-height: 1.6;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .book-page {
+                max-width: 900px;
+            }
+            .content {
+                padding: 50px 65px 65px 65px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .book-page {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-page">
+        <div class="page-header">
+            <div class="chapter-num">67</div>
+            <h1>The DOM:<br>Adding Nodes</h1>
+        </div>
+
+        <div class="content">
+            <p>Using the DOM hierarchy, you can add element, attribute, and text nodes anywhere in the head or body sections of a document. In this chapter you'll learn how to create a paragraph node, give it an attribute, and fill it with text content. In the next chapter, you'll learn how to insert the paragraph, along with its attributes and text content, into the page.</p>
+
+            <p>The first step is to create the paragraph node.</p>
+
+            <div class="code-snippet">var nodeToAdd = document.<span class="method">createElement</span>(<span class="string">"p"</span>);</div>
+
+            <p>The example creates a paragraph element. To create a div element, you'd put "div" in the parentheses. To create an image element, you'd put "img" there. To create a link, you'd put "a" there. And so on.</p>
+
+            <p>Here's a statement that creates an image element.</p>
+
+            <div class="code-snippet">var imgNodeToAdd = document.<span class="method">createElement</span>(<span class="string">"img"</span>);</div>
+
+            <p>In the last chapter, you learned how to add an attribute to an element that's already part of the web page, using <code>setAttribute</code>. You can do the same thing with an element that you've created but haven't yet placed in the document body.</p>
+
+            <div class="code-snippet">nodeToAdd.<span class="method">setAttribute</span>(<span class="string">"class"</span>, <span class="string">"regular"</span>);</div>
+
+            <p>The code above gives the new paragraph element that you just created the class "regular". If you wanted to, you could add, using separate statements for each, more attributes to the paragraph element—for example, a span, a style, even an id.</p>
+
+            <p>If the element were an <code>&lt;img&gt;</code> element, you could add a border or an alt as an attribute. If it were an <code>&lt;a&gt;</code> element, you could add the web address.</p>
+
+            <p>This statement adds a border attribute to an image element.</p>
+
+            <div class="code-snippet">imgNodeToAdd.<span class="method">setAttribute</span>(<span class="string">"border"</span>, <span class="string">"1"</span>);</div>
+
+            <p>The code above gives the image a 1-pixel border.</p>
+
+            <div class="key-point">
+                <strong>Remember</strong>
+                At this point, we're just creating nodes. The new attribute node has been connected to the new element node, but we haven't added the nodes to the page yet.
+            </div>
+
+            <p>Getting back to the paragraph element, we've created it and added a class attribute to it. Now let's give it some text content. Again, we begin by creating the node we want.</p>
+
+            <div class="code-snippet">var newTxt = document.<span class="method">createTextNode</span>(<span class="string">"Hello!"</span>);</div>
+
+            <p>The statement above creates a text node with the content "Hello!"</p>
+
+            <p>Next, we place the text into the paragraph element.</p>
+
+            <div class="code-snippet">nodeToAdd.<span class="method">appendChild</span>(newTxt);</div>
+
+            <p>The statement above adds the new text node, whose content is "Hello!", to the new paragraph node.</p>
+
+            <p>Now we have a new paragraph node with a class attribute and some text content. We're ready to insert it into the page.</p>
+
+            <div class="page-footer">213</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Object Methods - Complete Guide</title>
+<style>
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --code-bg: #0b1224;
+        --border: #334155;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px 20px;
+        border-bottom: 2px solid var(--border);
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+        color: var(--accent);
+        margin-bottom: 10px;
+    }
+
+    header p {
+        color: var(--muted);
+        font-size: 1.1rem;
+    }
+
+   .container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+   .method-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+   .method-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+    }
+
+   .method-title {
+        font-size: 1.4rem;
+        color: var(--accent);
+        margin-bottom: 12px;
+        font-weight: 700;
+    }
+
+   .section-label {
+        font-weight: 600;
+        color: var(--accent);
+        margin-top: 15px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+   .description {
+        color: var(--text);
+        margin-bottom: 10px;
+    }
+
+   .example {
+        color: var(--muted);
+        font-style: italic;
+        margin-bottom: 10px;
+    }
+
+    pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 15px;
+        overflow-x: auto;
+        margin: 12px 0;
+    }
+
+    code {
+        font-family: "Fira Code", "Consolas", "Monaco", monospace;
+        font-size: 0.9rem;
+        color: #7dd3fc;
+    }
+
+   .output {
+        color: #4ade80;
+        font-weight: 500;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        body {
+            padding: 12px;
+        }
+        header h1 {
+            font-size: 1.6rem;
+        }
+        header p {
+            font-size: 1rem;
+        }
+       .method-card {
+            padding: 18px;
+        }
+       .method-title {
+            font-size: 1.2rem;
+        }
+        pre {
+            padding: 12px;
+        }
+        code {
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header {
+            padding: 20px 10px;
+        }
+        header h1 {
+            font-size: 1.4rem;
+        }
+       .method-card {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>JavaScript Object Methods</h1>
+    <p>Essential Object Methods with Examples</p>
+</header>
+
+<div class="container">
+
+    <div class="method-card">
+        <h2 class="method-title">#1. Object.assign()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Copies the values of all enumerable own properties from one or more source objects to a target object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you have s default settings object for a game, and you want to override some of those settings with user provided values.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const defaultSettings = {
+                    difficulty: 'easy',
+                    sound: true,
+                    music: true    
+                   };
+
+                   const userSettings = {
+                    difficulty: 'hard',
+                    sound: false,
+                   };
+
+                   const mergedSettings = Object.assign({}, defaultSettings, userSettings);
+
+                   console.log(mergedSettings);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">{difficulty: 'hard', sound: false, music: true}</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#2. Object.create()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Creates a new object, using an existing object as the prototype of the newly created object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to create a new employee object that inherits properties from a base object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const baseEmployee = {
+                    name: "",
+                    age: 0,
+                    department: ""
+                   };
+                   
+                   const newEmployee = Object.create(baseEmployee);
+                   newEmployee.name = 'John Doe';
+                   newEmployee.age = 30;
+                   newEmployee.department = 'Sales';
+
+                   console.log(newEmployee);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">{name: 'John Doe', age: 30, department: 'Sales'}</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#3. Object.defineProperty()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Defines a new property directly on an object, or modifies an existing property on an object, and returns the object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to add a new property to an object that represents a person's address, and you want to make sure that property is read-only.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'Johm Doe',
+                    age: 30,
+                   };
+
+                   Object.defineProperty(person, 'address',{
+                    value: '123 Main St',
+                    writable: false,
+                    enumerable: true,
+                    configurable: false
+                   });
+
+                   console.log(person.address);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'123 Main St'</code></pre>
+        <pre><code>person.address = '456 Elm St',
+                   console.log(person.address);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'123 Main St' (because the property is read-only)</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#4. Object.defineProperties()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Defines new or modifies existing properties directly on an object, rreturning the object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to add multiple new properties to an object that represents a person's contact information.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'Jhon Doe',
+                    age: 30
+                   };
+
+                   Object.defineProperties(person,{
+                    phone: {
+                      value: '123-456-7890',
+                      writable: true,
+                      enumerable: true,
+                      configurable: true  
+                    },
+                    email:{
+                      value: 'johndoe@example.com',
+                      writable: true,
+                      enumerable: true,
+                      configurable: true  
+                    }
+                   });
+
+                   console.log(person.phone);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'123-456-7890'</code></pre>
+        <pre><code>
+                   console.log(person.email);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'johndoe@example.com'</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#5. Object.entries()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an array of all a given object's own enumerable string-keyed property[key,value] pairs.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to iterate over an object's properties and values.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30,
+                    occupation: 'Developer'
+                   };
+
+                   const entries = Object.entries(person);
+
+                   console.log(entries);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">
+                   [
+                   ['name', 'John Doe'],
+                   ['age', 30],
+                   ['occupation', 'Developer']
+                   ]             
+        </code></pre>
+    </div>
+
+        <div class="method-card">
+        <h2 class="method-title">#6. Object.freeze()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Freezes an object : other code cannot delete or change its properties.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to ensure that an object's properties cannot be modified accidentally.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30
+                   };
+
+                   Object.freeze(person);
+
+                   person.name = 'Jane Doe';
+                   console.log(person.name);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'John Doe' (because the object is frozen)</code></pre>
+        <pre><code>delete person.age;
+                   console.log(person.age);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">30 (because the object is frozen)</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#7. Object.fromEntries()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns a new object from an iterable of key-value pairs.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to create an object from an array of key-value pairs.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const entries = [
+                    ['name', 'John Doe'],
+                    ['age', 30],
+                    ['occuption', 'Developer']
+                   ];
+
+                   const person = Object.fromEntries(entries);
+
+                   console.log(person);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">{name:'John Doe', age: 30, occupation: 'Developer'}</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#8. Object.getOwnPropertyDescriptor()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns a property descriptor for an own property (that is, one directly present on an object, not present by dint of being along an object's prototype chain) of a given object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get the property descriptor of an object's property.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30,
+                   };
+                   
+                   const descriptor = Object.getOwnPropertyDescriptor(person, 'name');
+
+                   console.log(descriptor);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">{value: 'John Doe', writable: true, enumerable: true, configurable: true}</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#9. Object.getOwnPropertyDescriptors()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an object containing all own property descriptors of an object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get all the property descriptors of an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30        
+                   };
+
+                   const descriptors = Object.getOwnPropertyDescriptors(person);
+
+                   console.log(descriptors);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">
+                    {
+                     name: {value; 'John Doe', writable: true, enumerable: true, configurable: true},
+                     age: {value: 30, writable: true, enumerable: true, configurable: true}  
+                    }         
+        </code></pre>
+    </div>
+    <div class="method-card">
+        <h2 class="method-title">#10. Object.getOwnPropertyNames()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an array of all properties (including non-enumerable properties except for those which use Symbol) found directly in a given object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get all the property names of an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   };
+
+                   const propertyNames = Object.getOwnPropertyNames(person);
+
+                   console.log(propertyNames);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">['name', 'age']</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#11. Object.getOwnPropertySymbols()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an array of all symbol properties found directly on the object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get sll the symbol properties of an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    [Symbol('name')]: 'John Doe',
+                    [Symbol('age')]: 30        
+                    };
+
+                    const symbolProperties = Object.getOwnPropertySymbols(person);
+
+                    console.log(symbolProperties);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">[Symbol('name'), Symbol('age')]</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#12. Object.getPrototypeOf()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns the prototype (i.e. the value of the internal [[Prototype]] property of the specified object.)</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get the prototype of an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   };
+
+                   const prototype = Object.getPrototypeOf(person);
+
+                   console.log(prototype);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">{}</code></pre>
+    </div>
+    
+    <div class="method-card">
+        <h2 class="method-title">#13. Object.is()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Determines whether two values are the same value.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to check if two value are the same.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const value1 = 'hello';
+                   const value2 = 'hello';
+
+                   console.log(Object.is(value1,value2));
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">true</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#14. Object.isExtensible()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Determines if an object is extensible (weather it can have new properties added to it.)</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Checking if you can still add new properties to an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   };
+
+                   console.log(Object.isExtensible(person));
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">true</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#15. Object.isFrozen()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Determines if an object is frozen.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Checking if an object is completely locked and cannot be modified.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   };
+
+                   Object.freeze(person);
+
+                   console.log(Object.isFrozen(person));
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">true</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#16. Object.isSealed()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Determines if an object is sealed.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Checking if properties cannot be added or removed, but values can still be changed.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                    };
+
+                    Object.seal(person);
+
+                    console.log(Object.isSealed(person));
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">true</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#17. Object.keys()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an array of a given object's own enumerable property names.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you want to get all the property names of an object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30,
+                    occupation: 'Developer'    
+                   };
+
+                   const propertyNames = Object.keys(person);
+
+                   console.log(propertyNames);
+
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">['name', 'age', 'occupation']</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#18. Object.preventExtensions()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Prevents new properties from being added to an object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Locking an object so you cannot add new properties.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   };
+
+                   Object.preventExtensions(person);
+
+                   person.occupation = 'Developer';
+                   console.log(person.occupation);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">undefined</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#19. Object.seal()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Seals an object, preventing new properties from being added and marking all existing properties as non-configurable.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Locking an object but still allowing value changes. Imagine you want to seal an object to prevent new properties from being added and existing properties from being deleted or modified.</p>
+        <span class="section-label">Code:</span>
+        <pre><code>const person = {
+                    name: 'John Doe',
+                    age: 30    
+                   }; 
+
+                   Object.sea;(person);
+
+                   person.occupation = 'Developer';
+                   console.log(person.occupation);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">undefined</code></pre>
+        <pre><code>delete person.name;
+            console.log(person.name);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'John Doe'</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#20. Object.setPrototypeOf()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Sets the prototype of a specified object to another object.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Making one object inherit properties from another. Imagine you want to set the prototype of an objecr to another object.</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = { 
+                    name: 'John Doe',
+                    age: 30
+                   };
+
+                   const basePerson = {
+                    occupation: 'Developer'
+                    };
+
+                    Object.setPrototypeOf(person, basePerson);
+
+                    console.log(person.occupation);
+                </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">'Developer'</code></pre>
+    </div>
+
+    <div class="method-card">
+        <h2 class="method-title">#21. Object.values()</h2>
+        <span class="section-label">Description:</span>
+        <p class="description">Returns an array of a given object's own enumerable property values.</p>
+        <span class="section-label">Real-life Example:</span>
+        <p class="example">Imagine you have an object that represents a person's contact information, and you want to get an array of all the contact values (e.g. phone number, email address, etc.)</p>
+        <span class="section-label">Example Code:</span>
+        <pre><code>const person = {
+                    phoneNumber = '123-456-7890',
+                    emailAddress = 'johndoe@example.com',
+                    addres: '123 Main St'    
+                   };
+
+                   const contactValues = Object.values(person);
+
+                   console.log(contactValues);
+        </code></pre>
+        <span class="section-label">Output:</span>
+        <pre><code class="output">["123-456-7890", "johndoe@example.com", "123 Main St"]</code></pre>
+        <p>
+            In this example, the 'Object.values()' method returns an array of all the property values in the 'person' object.
+            <br>
+            Note that 'Object.values()' only returns enumerable properties, which means it will not include properties that are not enumerable (e.g. properties that are defined using 'Object.defineProperty()' with thr 'enumerable' attribute set to 'false').
+            <br>
+            Also, 'Object.values()' returns the property values in the same order as they are defined in the object. However, this order is not guaranteed to be the same across different JavaScript engines or environments.
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p>Responsive Object Methods Reference | Built with HTML + CSS</p>
+</footer>
+</body>
+</html>

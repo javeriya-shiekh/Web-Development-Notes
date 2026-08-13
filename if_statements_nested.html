@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Conditions vs Nested If in JavaScript</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #4f46e5;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --warning: #f59e0b;
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 16px 0 10px;
+    color: var(--text);
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  p { margin-bottom: 12px; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Consolas", "Fira Code", monospace;
+    font-size: 0.95rem;
+    margin: 14px 0;
+  }
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+  }
+
+  .pros, .cons {
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .pros {
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+  }
+
+  .cons {
+    background: #fff7ed;
+    border-left: 4px solid var(--warning);
+  }
+
+  .pros h3::before { content: "✓ "; color: var(--success); }
+  .cons h3::before { content: "✗ "; color: var(--warning); }
+
+  ul { margin-left: 20px; }
+  li { margin: 8px 0; color: var(--muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+  }
+
+  th {
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) { background: #f8fafc; }
+
+  .rule-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+
+  .rule-box strong { color: var(--accent); }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+    .section { padding: 18px; }
+    .pros-cons { grid-template-columns: 1fr; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    table { font-size: 0.85rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    .section { padding: 16px; }
+    pre { font-size: 0.85rem; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Multiple Conditions vs Nested If in JavaScript</h1>
+
+    <section class="section">
+      <h2>1. Understanding the Code</h2>
+      <p>Here's the first version of the code:</p>
+      <pre><code>if ((x === y || a === b) && c === d) {
+  g = h;
+} else {
+  e = f;
+}</code></pre>
+
+      <h3>✓ How it works?</h3>
+      <ul>
+        <li>If <strong>either</strong> <code>x === y</code> <strong>OR</strong> <code>a === b</code> <strong>AND</strong> <code>c === d</code>, then <code>g = h</code>.</li>
+        <li>If <code>c !== d</code>, then <code>e = f</code>.</li>
+        <li>Everything depends on <code>c === d</code>. If it's <strong>false</strong>, the else block executes immediately.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>2. Alternative: Using Nested If Statements</h2>
+      <p>The same logic can be written in a <strong>nested</strong> format.</p>
+      <pre><code>if (c === d) {
+  if (x === y) {
+    g = h;
+  } else if (a === b) {
+    g = h;
+  } else {
+    e = f;
+  }
+} else {
+  e = f;
+}</code></pre>
+
+      <h3>✓ How it works?</h3>
+      <ol>
+        <li><strong>First check:</strong> <code>if (c === d)</code>
+          <ul>
+            <li>If <strong>false</strong>, it directly goes to the <code>else { e = f; }</code> part.</li>
+          </ul>
+        </li>
+        <li><strong>If <code>c === d</code> is true</strong>, we then check:
+          <ul>
+            <li><code>if (x === y)</code> → <code>g = h</code>;</li>
+            <li>If <code>x !== y</code>, check <code>else if (a === b)</code> → <code>g = h</code>;</li>
+            <li>If both are false, execute <code>else</code> → <code>e = f</code>;</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>3. Which Version is Better?</h2>
+      
+      <h3>Concise Version (Multiple Conditions in One if)</h3>
+      <pre><code>if ((x === y || a === b) && c === d) {
+  g = h;
+} else {
+  e = f;
+}</code></pre>
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h3>Pros</h3>
+          <ul>
+            <li>Shorter & more readable for simple conditions.</li>
+            <li>Works well if you don't need step-by-step checks.</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h3>Cons</h3>
+          <ul>
+            <li>Hard to debug if you have many conditions.</li>
+            <li>Can become complex quickly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr>
+
+      <h3>Nested Version</h3>
+      <pre><code>if (c === d) {
+  if (x === y) {
+    g = h;
+  } else if (a === b) {
+    g = h;
+  } else {
+    e = f;
+  }
+} else {
+  e = f;
+}</code></pre>
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h3>Pros</h3>
+          <ul>
+            <li>Easier to follow step by step when debugging.</li>
+            <li>Makes it clear which condition is checked first.</li>
+            <li>Useful when handling many cases with different logic.</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h3>Cons</h3>
+          <ul>
+            <li>Slightly longer code.</li>
+            <li>More indentation required.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Best For</th>
+            <th>Pros</th>
+            <th>Cons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Multiple Conditions in One if</strong></td>
+            <td>Simple cases</td>
+            <td>Shorter, more readable</td>
+            <td>Hard to debug if complex</td>
+          </tr>
+          <tr>
+            <td><strong>Nested if Statements</strong></td>
+            <td>Complex cases</td>
+            <td>Easier to debug, clear condition flow</td>
+            <td>Longer code, more indentation</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-box">
+        <h3>♦ Rule of Thumb:</h3>
+        <ul>
+          <li>If there are <strong>few conditions</strong>, use <strong>one if with multiple conditions</strong>.</li>
+          <li>If conditions <strong>depend on each other</strong>, use <strong>nested ifs</strong> for clarity.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

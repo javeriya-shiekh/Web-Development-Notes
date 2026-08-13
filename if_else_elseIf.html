@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript if, else, else if - Complete Guide</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #4f46e5;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --error: #ef4444;
+    --note: #f59e0b;
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    color: var(--accent);
+  }
+  h2 .num {
+    background: var(--accent);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-right: 8px;
+  }
+
+  p { margin-bottom: 12px; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Consolas", "Fira Code", monospace;
+    font-size: 0.95rem;
+    margin: 14px 0;
+  }
+
+  .list-item {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .list-item.success::before { content: "✓"; color: var(--success); font-weight: bold; }
+  .list-item.error::before { content: "✗"; color: var(--error); font-weight: bold; }
+  .list-item.note::before { content: "◆"; color: var(--note); }
+
+  .highlight-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--note);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+
+  code {
+    background: #eef2ff;
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+    .section { padding: 20px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    pre { font-size: 0.9rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    .section { padding: 16px; border-radius: 10px; }
+    h1 { font-size: 1.4rem; }
+    pre { font-size: 0.85rem; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Conditional Statements</h1>
+
+    <section class="section">
+      <h2><span class="num">1</span>Basic if Statement</h2>
+      <p>An <strong>if statement</strong> runs <strong>only if the condition is true</strong>.</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+
+if (x === "Vatican") {
+  alert("Correct!");
+}</code></pre>
+      <div class="list-item note">If the user enters "Vatican", the <strong>alert appears</strong>.</div>
+      <div class="list-item note">If they enter anything else, <strong>nothing happens</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">2</span>Using else for Two Outcomes</h2>
+      <p>You often want <strong>something to happen in both cases</strong> (right or wrong answer).</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+
+if (x === "Vatican") {
+  alert("Correct!");
+} else {
+  alert("Wrong answer");
+}</code></pre>
+      <div class="list-item success">If the answer is "Vatican", it shows <strong>"Correct!"</strong></div>
+      <div class="list-item success">Otherwise, it shows <strong>"Wrong answer"</strong></div>
+      <div class="list-item note">This is <strong>shorter</strong> and <strong>easier to read</strong> than writing two separate if statements.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">3</span>Running Multiple Statements in else</h2>
+      <p>You can have <strong>more than one action</strong> inside the if or else block.</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+var score = 10;
+
+if (x === "Vatican") {
+  alert("Correct!");
+} else {
+  score--; // Decrease score by 1
+  alert("Incorrect. Your score is now " + score);
+}</code></pre>
+      <div class="list-item success">If the user is wrong, <strong>their score decreases</strong>.</div>
+      <div class="list-item success">You can also <strong>update variables inside if/else</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">4</span>else if for Multiple Conditions</h2>
+      <p>When you want to check <strong>more than one possible correct answer</strong>, use <code>else if</code>.</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+
+if (x === "Vatican") {
+  alert("Correct!");
+} else if (x === "Rome") {
+  alert("Incorrect, but close!");
+} else {
+  alert("Incorrect");
+}</code></pre>
+      <div class="list-item success">If the user enters "Vatican", it shows <strong>"Correct!"</strong></div>
+      <div class="list-item success">If they enter "Rome", it shows <strong>"Incorrect, but close!"</strong></div>
+      <div class="list-item success">For any other answer, it shows <strong>"Incorrect"</strong></div>
+      <div class="highlight-box">JavaScript <strong>stops checking</strong> as soon as it finds a true condition.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">5</span>Order Matters in else if</h2>
+      <p>Since JavaScript stops at the <strong>first true condition</strong>, order is important.</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+
+if (x !== "Vatican") {
+  alert("Wrong answer");
+} else if (x === "Rome") {
+  alert("Incorrect, but close!");
+} else {
+  // This else will only run if both above are false
+}</code></pre>
+      <div class="list-item error">This won't work correctly because:</div>
+      <div class="list-item">• The first condition <code>(x !== "Vatican")</code> is true for "Rome", so JavaScript runs that block and <strong>stops checking further</strong>.</div>
+      <div class="list-item">• The "Incorrect, but close!" alert <strong>never runs</strong>.</div>
+      <div class="highlight-box">✓ <strong>Correct way:</strong> Always put the most specific condition first.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">6</span>Nested if Statements</h2>
+      <p>You can put an <strong>if statement inside another</strong>.</p>
+      <pre><code>var x = prompt("Where does the Pope live?");
+var y = prompt("Are you sure? (yes/no)");
+
+if (x === "Vatican") {
+  if (y === "yes") {
+    alert("Great! You are confident.");
+  } else {
+    alert("You need more confidence!");
+  }
+} else {
+  alert("Wrong answer");
+}</code></pre>
+      <div class="list-item success">If the answer is "Vatican", it asks if the user is <strong>sure</strong>.</div>
+      <div class="list-item success">If "yes", it says <strong>"Great! You are confident."</strong></div>
+      <div class="list-item success">Otherwise, it says <strong>"You need more confidence!"</strong></div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">7</span>The Shorter if-else (Ternary Operator)</h2>
+      <p>For <strong>very simple if-else cases</strong>, you can use this shorter version:</p>
+      <h2>Syntax:</h2>
+      <pre><code>condition ? valueIfTrue : valueIfFalse</code></pre>
+      <h2>Example:</h2>
+      <pre><code>var x = prompt("Where does the Pope live?");
+alert(x === "Vatican" ? "Correct!" : "Wrong answer");</code></pre>
+      
+      <div class="list-item note">How it works?</div>
+      <div class="list-item success">If <code>x === "Vatican"</code>, it shows <strong>"Correct!"</strong></div>
+      <div class="list-item success">Otherwise, it shows <strong>"Wrong answer"</strong></div>
+      <div class="list-item note">Use this only for short cases to keep code readable.</div>
+    </section>
+
+    <section class="section">
+      <h2>Summary: if-else Best Practices</h2>
+      <div class="list-item success">Use <code>else</code> to handle the "wrong" case instead of writing two if statements.</div>
+      <div class="list-item success">Use <code>else if</code> for multiple conditions (e.g., "Vatican", "Rome", etc.).</div>
+      <div class="list-item success">Order matters in <code>else if</code> – more specific conditions should come first.</div>
+      <div class="list-item success">Use nested if only when necessary, to keep code readable.</div>
+      <div class="list-item success">For very short conditions, use the ternary operator <code>(?)</code>.</div>
+    </section>
+
+  </div>
+</body>
+</html>

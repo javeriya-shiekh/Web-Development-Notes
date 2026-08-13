@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="alert.css">
+    <title>Alert Box</title>
+    <style>
+        /* ===== Base Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    background: #f6f8fa;
+    color: #333;
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3 {
+    color: #1a73e8;
+    margin: 20px 0 10px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 10px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+b {
+    color: #d93025;
+}
+
+ul, ol, dl {
+    margin: 15px 0 15px 25px;
+}
+
+dt {
+    font-weight: bold;
+    margin-top: 8px;
+    color: #1a73e8;
+}
+
+dd {
+    margin-left: 20px;
+    margin-bottom: 8px;
+}
+
+/* ===== Code Blocks ===== */
+pre {
+    background: #272c34;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 0.95rem;
+}
+
+code {
+    font-family: "Fira Code", Consolas, monospace;
+    background: #e8f0fe;
+    color: #c5221f;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+/* ===== Buttons ===== */
+button {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #1557b0;
+    transform: translateY(-1px);
+}
+
+/* ===== Custom Alert Box CSS ===== */
+.alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 18px 25px;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    font-size: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Modal style for JS custom alert */
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #333;
+    padding: 25px;
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    z-index: 9999;
+    min-width: 300px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal p {
+    margin-bottom: 15px;
+}
+
+/* Overlay background for modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    .alert, .modal {
+        width: 90%;
+    }
+}
+    </style>
+</head>
+<body>
+   <h1>Alert Box:</h1>
+   <p>An <b>alert</b> is a small pop-up box that appears on the screen to show a message. It is commonly used in JavaScript to give users important information or ask for their attention. When an alert box pops up, the user will have to click <b>"OK"</b> to proceed.</p>
+    <div>
+    <h3>Syntax:</h3>
+    <pre>
+    <code>    
+        window.alert("sometext");
+    </code>    
+    </pre>
+    </div>
+    <div>
+    <h3>Example Code:</h3>
+    <pre>
+        alert("Thanks for you input!");
+    </pre>
+    </div>
+    <p>This code makes a pop-up box appear with the message <b>"Thanks for your input!"</b></p>    
+    <h2>Understanding the Code:</h2>
+    <ol>
+        <li><b>alert</b> is a built-in method (function).</li>
+        <li>The parenthesis () are needed because JavaScript requires them for functions (commands).</li>
+        <li>The message inside the parenthesis is a <b>string</b>, which means a piece of text.</li>
+        <li>The text is inside quotation marks " ", because JavaScript needs them to Understand that it's a text string.</li>
+        <li>The semicolon <b>;</b> at the end is optional in this case, but it's good practice to always use it.</li>
+    </ol>
+    <h2>important Notes:</h2>
+    <dl>
+        <dt>Case-sensitive:</dt>
+        <dd><b>alert</b> must be written in lowercase. writing <b>ALERT</b> or <b>Alert</b> will cause an error.</dd>
+        <dt>Spaces:</dt>
+        <dd>You can write <b>alert("Hello!");</b> or <b>alert ( "Hello!" );</b>, but the first style (without spaces) is preferred.</dd>
+        <dt>Semicolon:</dt>
+        <dd>Some coders skip the semicolon, but it's safer to always include it.</dd>
+        <dt>Using window.alert():</dt>
+        <dd>Instead of <b>alert()</b>, you can also write <b>window.alert()</b>. It works the same way but is longer.</dd>
+    </dl>
+    <h2>Single vs Double Quotes:</h2>
+    <ul>
+        <li>You can use <b>single('')</b> or <b>double("")</b> quotation marks, but they must match.</li>
+        <li>alert("Thanks for your input"); //This works</li>
+        <li>alert('Thanks for your input'); //This also works</li>
+        <li>In this training, it's recommended to use <b>double quotes("")</b>.</li>
+    </ul>
+    <h2>Summary:</h2>
+    <ul>
+        <li>alert() shows a message in a pop-up box.</li>
+        <li>The message must be inside " " or ' '.</li>
+        <li>JavaScript ignores spaces outside text, but use a clean style.</li>
+        <li>Always end statements with a semicolon(;).</li>
+        <li>alert is the short form of window.alert.
+         <br> 
+        The window.alert() method can be written without the window prefix.</li>
+    </ul>
+    <div>
+    <p>
+    To display line breaks inside a popup box, use a back-slash followed by the character n.
+    <pre>
+        alert("Hello\nHow are you?");
+    </pre>
+    </p> 
+    </div>
+    <h2>Difference Between <b>alert()</b> and <b>window.alert()</b></h2>
+    <ul>
+        <li>There is no functional difference between calling <b>alert()</b> and <b>window.alert()</b> in a web browser.</li>
+        <li>In a browser page, alert() and window.alert() call the same window method; there is no meaningful performance difference.</li>
+        <li>alert is a Web API on the Window interface, not a core ECMAScript feature.
+            <br>
+        <a href="./webApi_ECMAScript.html">learn more about Web API and ECMAScript</a>        
+        </li>
+        <li>The window object and its alert() method are Web APIs exclusive to browsers. If you run JavaScript in server-side environments like Node.js, neither option will work because window does not exist there.</li>
+        <li>window in JS is a global object, that means you can access it anywhere throughout your code.</li>
+        <li>So, <b>alert()</b> becomes a global method / function belonging to the global window object.</li>
+        <li>The browser environment automatically exposes the window object as the default global scope. This means any property or method of window can be called globally without explicitly writing the prefix window.</li>
+        <li>Because window is the global object, you can call an alert either by it's shorthand: alert( 'Hello!' ); or by referencing the global object specifically: window.alert( 'Hello!' );</li>
+    </ul>
+
+    <p>
+    I am new to Javascript and trying out this code from a book. It says the window object is to be displayed with a browser. I have Node.js installed. But when I run the code below (with F5), I get this message:
+    Process exited with code 1
+    Uncaught ReferenceError: alert is not defined
+    here is the code:
+    </p>
+    <div>
+        <pre>
+        <code>
+            var age = 29;
+            var sayAge = () => alert(this.age);
+            alert(window.age);
+            sayAge();
+            window.sayAge();
+        </code>
+        </pre>
+    </div>
+    <p>that code needs to be run in the browser, not in Node. alert and window aren't part of JS itself, they're provided by the browser environment.
+    (this.age will equal 29 when you call sayAge(), but only when done outside of "strict mode" (which you should always use).</p>
+    <p>Use console.log() instead. Alert is for a popup type alert in a browser.
+    console.log() can be used in either the browser or NodeJS. 
+    E.g. console.log(age)
+    It will either log to the NodeJS console that's running your application, or the browser console if you're using it in a browser environment
+    I thought Node.js is to provide the runtime like a browser it provides a runtime, but not like a browser. Node.js is intended for running server-side javascript, or command-line javascript.</p>
+    <p>That error means that your code has no idea where that alert method is from. In order to make use of that alert i use html.</p>
+    <div>
+        <pre>
+        <code>
+            &lt;!DOCTYPE html&gt;
+            &lt;html&gt;
+            &lt;body&gt;
+            
+            &lt;button onclick="myFunction()"&gt;Button Text!&lt;/button&gt;
+
+            &lt;script&gt;
+            function myFunction() {
+                alert("Alert!");
+            }
+            &lt;/script&gt;
+
+            &lt;/body&gt;
+            &lt;/html&gt;
+        </code>    
+        </pre>
+    </div>
+
+    <p>The window object is created by the browser, not the JavaScript engine. JavaScript engine interacts with the window object.
+    The window object is an integral part of the JavaScript ecosystem, representing a browser’s window or frame that displays the webpage. 
+    As a developer, you must know how to use the object when dealing with effectively manipulating DOMs, browsing events, and its interaction with the user environment. We are going to explore the window object, its properties, methods, and best practices for using the object in your web applications.</p>
+    <p>The window object is the global object that contains the information about the browser window. It acts as the bridge between the JavaScript code and the browser window.
+    The window object is the topmost object of the DOM hierarchy. In simple words, every javascript variable, function, or object created on the global level becomes the property of the window object. Generally, the window object is the context in which all JavaScript code executes.</p>
+    <p>
+    <pre><code>console.log(window);</code></pre> Logs the window object with all its properties and methods.
+    It’s important to note that in a Node.js environment, the window object does not exist because it is specific to browser-based JavaScript.
+    <h2>Properties of the window object:</h2>
+    We have numerous properties provided by the window object that provide information and functionality related to the user’s browser and the environment. Let’s have a look at them one by one:
+    <dl>
+        <dt>01: window.document:</dt>
+        <dd>It represents the DOM (Document object model) of the current web page.
+    console.log(window.document.title)  Logs the title of the current webpage.</dd>
+    </dl>
+    </p>    
+
+    <h2>Custom Alert Box using CSS</h2>
+    <pre>
+    <code>
+        &lt;!DOCTYPE html&gt;
+        &lt;html lang="en"&gt;
+
+        &lt;head&gt;
+            &lt;meta charset="UTF-8"&gt;
+            &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+            &lt;title&gt;Custom Alert Box using CSS&lt;/title&gt;
+        &lt;style&gt;
+            body {
+                display: flex;
+                justify-content: center;
+                width: 100vw;
+                margin-top: 20px;
+            }
+
+            .alert {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: #f8d7da;
+                color: #721c24;
+                padding: 15px 20px;
+                border: 1px solid #f5c6cb;
+                border-radius: 5px;
+            }
+        &lt;/style&gt;
+        &lt;/head&gt;
+
+        &lt;body&gt;
+
+        &lt;button onclick="showAlert()"&gt;Show Alert&lt;/button&gt;
+
+        &lt;script&gt;
+            function showAlert() {
+                const alertBox = document.createElement('div');
+                alertBox.className = 'alert';
+                alertBox.textContent = 'This is a custom alert box.';
+                document.body.appendChild(alertBox);
+            }
+        &lt;/script&gt;
+
+        &lt;/body&gt;
+
+        &lt;/html&gt;
+    </code>
+    </pre>
+    <h2>Custom Alert Box Using JS</h2>
+    <p>We can also create a custom Alert function for showing the alert box. The custom alert function that opens a modal dialog box in place of using JavaScript's default alert function. This gives you more options for how to style and arrange the alert box.</p>
+    <p>Example: This creates a custom alert box, appearing as a modal overlay with a message when the "Show Alert" button is clicked.</p>
+    <pre>
+    <code>
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+    &lt;title&gt;Custom Alert Box Using JS&lt;/title&gt;
+    &lt;style&gt;
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            color: #fff;
+        }
+    &lt;/style&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+
+    &lt;button onclick="customAlert()"&gt;Show Alert&lt;/button&gt;
+
+    &lt;div id="modal" class="modal"&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+        function customAlert() {
+            const modal = document.getElementById('modal');
+            modal.innerHTML = '&lt;p&gt;This is a custom alert box.&lt;/p&gt;';
+            modal.style.display = 'block';
+        }
+    &lt;/script&gt;
+
+    &lt;/body&gt;
+
+    &lt;/html&gt;
+    </code>
+    </pre>
+    <h2>Custom Alert Box using window.alert</h2>
+    <p>We can also create an Alert using window.alert method. using this method, you can override the alert function's default behavior and intercept it with your own custom implementation. This gives you the ability to modify the alert box's position and, if necessary, add new features.</p>
+    <p>Example: This code implements a custom alert box styled with CSS, appearing centered on the screen when triggered by the "Show Alert" button.</p>
+    <code>
+    <pre>
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+        &lt;title&gt;Custom Alert Box using Window.alert&lt;/title&gt;
+        &lt;style&gt;
+            .alert {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: #007bff;
+                color: #fff;
+                padding: 15px 20px;
+                border-radius: 5px;
+            }
+        &lt;/style&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+        &lt;button onclick="customAlert()"&gt;Show Alert&lt;/button&gt;
+
+        &lt;script&gt;
+            window.alert = function (message) {
+                const alertBox = document.createElement('div');
+                alertBox.className = 'alert';
+                alertBox.textContent = message;
+                document.body.appendChild(alertBox);
+            };
+            function customAlert() {
+                alert('This is a custom alert box.');
+            }
+        &lt;/script&gt;
+
+    &lt;/body&gt;
+
+    &lt;/html&gt;
+    </pre>
+    </code>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 63 - The DOM: Getting a Target's Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            background: #fdfdfd;
+            color: #2c2c2c;
+            padding: 25px 20px;
+        }
+
+        .book-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .page-header {
+            padding: 45px 50px 20px 50px;
+            border-bottom: 2px solid #1a1a1a;
+            text-align: center;
+        }
+
+        .chapter-num {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+        .content {
+            padding: 40px 50px 55px 50px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        code {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.88em;
+            color: #c7254e;
+        }
+
+        .code-snippet {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #0066cc;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #212529;
+        }
+
+        .code-snippet .ln {
+            color: #999;
+            margin-right: 16px;
+            user-select: none;
+        }
+
+        .prop {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .markup {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin: 16px 0;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        .markup .tag { color: #f92672; }
+        .markup .text { color: #a6e22e; }
+        .markup .highlight { 
+            background: #ffe066; 
+            color: #1a1a1a;
+            padding: 2px 0;
+            border-radius: 2px;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 28px auto;
+            border: 2px solid #1a1a1a;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border: 1px solid #1a1a1a;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+
+        ul {
+            margin: 20px 0 20px 30px;
+        }
+
+        li {
+            margin-bottom: 14px;
+            font-size: 1.02rem;
+        }
+
+        .best-practice {
+            background: #e8f4f8;
+            border: 1px solid #bee5eb;
+            border-left: 4px solid #0c5460;
+            padding: 18px 22px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+        .best-practice strong {
+            color: #0c5460;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 12px;
+            }
+
+            .page-header {
+                padding: 35px 25px 18px 25px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 30px 25px 45px 25px;
+            }
+
+            p {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+            .code-snippet {
+                font-size: 0.85rem;
+                padding: 14px 16px;
+            }
+
+            table {
+                width: 100%;
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px;
+            }
+
+            .page-header {
+                padding: 28px 18px 16px 18px;
+            }
+
+            .chapter-num {
+                font-size: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 25px 18px 35px 18px;
+            }
+
+            .code-snippet {
+                font-size: 0.78rem;
+                padding: 12px;
+                line-height: 1.6;
+            }
+
+            .markup {
+                font-size: 0.82rem;
+                padding: 12px;
+            }
+
+            table {
+                font-size: 0.82rem;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+
+            /* Stack table on mobile */
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 16px;
+                border: 2px solid #1a1a1a;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #ccc;
+                position: relative;
+                padding-left: 48%;
+                min-height: 42px;
+                display: flex;
+                align-items: center;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            td:before {
+                position: absolute;
+                left: 12px;
+                width: 42%;
+                font-weight: 700;
+                color: #1a1a1a;
+            }
+
+            td:nth-of-type(1):before { content: "Tag"; }
+            td:nth-of-type(2):before { content: "Node Name"; }
+        }
+
+        @media (min-width: 1200px) {
+            .book-page {
+                max-width: 900px;
+            }
+            .content {
+                padding: 50px 65px 65px 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-page">
+        <div class="page-header">
+            <div class="chapter-num">63</div>
+            <h1>The DOM:<br>Getting a target's name</h1>
+        </div>
+
+        <div class="content">
+            <p>In a previous chapter you learned how to get a node's node type with a statement like this.</p>
+            
+            <div class="code-snippet">var nType = targetNode.<span class="prop">nodeType</span>;</div>
+
+            <p>In the example above, if the node is an element, the variable <code>nType</code> will be assigned the number 1. If the node is text, it'll be assigned the number 3.</p>
+
+            <p>You can get additional information about a node by using <code>nodeName</code>. In the following example, the node name of the target node is assigned to the variable <code>nName</code>.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parent = document.getElementById("div1");
+<span class="ln">2</span>var target = parent.firstChild;
+<span class="ln">3</span>nName = target.<span class="prop">nodeName</span>;</div>
+
+            <p>Lines 1 and 2 target the first child of an element with the id "div1". Line 3 assigns the node name of the target to the variable <code>nName</code>.</p>
+
+            <p>In the example above, if the node is an element, the variable <code>nName</code> will be assigned a string, like P or DIV, that corresponds to the characters of the tag that are enclosed in the brackets. In HTML, the name is usually given in all-caps, even if the markup is in lowercase.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tag</th>
+                        <th>Node Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;p&gt;</code> or <code>&lt;P&gt;</code></td>
+                        <td>P</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div&gt;</code> or <code>&lt;DIV&gt;</code></td>
+                        <td>DIV</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;span&gt;</code> or <code>&lt;SPAN&gt;</code></td>
+                        <td>SPAN</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;img&gt;</code> or <code>&lt;IMG&gt;</code></td>
+                        <td>IMG</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a&gt;</code> or <code>&lt;A&gt;</code></td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;em&gt;</code> or <code>&lt;EM&gt;</code></td>
+                        <td>EM</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;table&gt;</code> or <code>&lt;TABLE&gt;</code></td>
+                        <td>TABLE</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;li&gt;</code> or <code>&lt;LI&gt;</code></td>
+                        <td>LI</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>On the other hand, if the node is a text node, the name of the node is always #text—in lower-case.</p>
+
+            <p>If it's a text node, you can find out its value—i.e. its content—this way.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parent = document.getElementById("div1");
+<span class="ln">2</span>var target = parent.firstChild;
+<span class="ln">3</span>var nTextContent = target.<span class="prop">nodeValue</span>;</div>
+
+            <p>Lines 1 and 2 target the first child of an element with the id "div1". Line 3 assigns the node value to the variable <code>nTextContent</code>.</p>
+
+            <p>So if this is the markup, with the first child of the H2 element a node with the name "#text"...</p>
+
+            <div class="markup">
+                <span class="tag">&lt;h2&gt;</span><span class="text">Do </span><span class="tag">&lt;em&gt;</span><span class="text">not</span><span class="tag">&lt;/em&gt;</span><span class="text"> hit!</span><span class="tag">&lt;/h2&gt;</span>
+            </div>
+
+            <p>...the node value is "Do ".</p>
+
+            <p>An element node like P or IMG has a name but no value. If you try to assign an element node value to a variable, the variable will be assigned null.</p>
+
+            <div class="markup">
+                <span class="tag">&lt;h2&gt;</span>Do <span class="tag">&lt;em&gt;</span>not<span class="tag">&lt;/em&gt;</span> hit!<span class="tag">&lt;/h2&gt;</span>
+            </div>
+
+            <p>In the above example, <code>&lt;em&gt;</code> is an element, which means its value is null.</p>
+
+            <p>It's possible to confuse the node value of a text node with the <code>innerHTML</code> property. There are two differences.</p>
+
+            <ul>
+                <li><code>innerHTML</code> is a property of the element node, <code>&lt;h2&gt;</code>, in the above example. The node value is a property of the text node itself, not the parent element.</li>
+                <li><code>innerHTML</code> includes <em>all</em> the descendants of the element, including any inner element nodes like <code>&lt;em&gt;</code> as well as text nodes. The node value includes only the characters that comprise the single text node.</li>
+            </ul>
+
+            <p>In the following code, the <code>innerHTML</code> of the H2 element is highlighted.</p>
+
+            <div class="markup">
+                &lt;h2&gt;<span class="highlight">Do &lt;em&gt;not&lt;/em&gt; hit!</span>&lt;/h2&gt;
+            </div>
+
+            <p>In the following code, the node value of the first child of the H2 element is highlighted.</p>
+
+            <div class="markup">
+                &lt;h2&gt;<span class="highlight">Do </span>&lt;em&gt;not&lt;/em&gt; hit!&lt;/h2&gt;
+            </div>
+
+            <div class="best-practice">
+                <strong>Best Practice</strong>
+                Since there are situations in which <code>nodeName</code> gets you, for example, a "p" instead of a "P" or an "href" instead of an "HREF," it's good practice to standardize the case when you're testing for names, like this.
+            </div>
+
+            <div class="code-snippet">if (targetNode.nodeName.<span class="prop">toLowerCase</span> === "img") {</div>
+
+            <p>If the node name was originally upper-case, the code changes it to lower-case. If it was lower-case to begin with, no harm done.</p>
+
+            <p>If you're checking a node name to see if a node is a text node, converting to lower-case isn't necessary, because the name of a text node is always "#text", never "#TEXT".</p>
+
+            <div class="page-footer">201</div>
+        </div>
+    </div>
+</body>
+</html>

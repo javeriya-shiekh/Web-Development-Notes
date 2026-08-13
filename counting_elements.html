@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 64 - The DOM: Counting Elements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            background: #fdfdfd;
+            color: #2c2c2c;
+            padding: 25px 20px;
+        }
+
+       .book-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+       .page-header {
+            padding: 45px 50px 20px 50px;
+            border-bottom: 2px solid #1a1a1a;
+            text-align: center;
+        }
+
+       .chapter-num {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+       .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+       .content {
+            padding: 40px 50px 55px 50px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        code {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.88em;
+            color: #c7254e;
+        }
+
+       .code-snippet {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #0066cc;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #212529;
+        }
+
+       .code-snippet.ln {
+            color: #999;
+            margin-right: 16px;
+            user-select: none;
+        }
+
+       .method {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+       .prop {
+            color: #d73a49;
+            font-weight: 600;
+        }
+
+       .breakdown {
+            background: #f0f7ff;
+            border: 1px solid #cce5ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px 25px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+       .breakdown h3 {
+            color: #004085;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+       .breakdown ol {
+            margin-left: 20px;
+        }
+
+       .breakdown li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+       .page-footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 12px;
+            }
+
+           .page-header {
+                padding: 35px 25px 18px 25px;
+            }
+
+           .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+           .content {
+                padding: 30px 25px 45px 25px;
+            }
+
+            p {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+           .code-snippet {
+                font-size: 0.85rem;
+                padding: 14px 16px;
+            }
+
+           .breakdown {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px;
+            }
+
+           .page-header {
+                padding: 28px 18px 16px 18px;
+            }
+
+           .chapter-num {
+                font-size: 1rem;
+            }
+
+           .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+           .content {
+                padding: 25px 18px 35px 18px;
+            }
+
+           .code-snippet {
+                font-size: 0.78rem;
+                padding: 12px;
+                line-height: 1.6;
+            }
+
+           .code-snippet.ln {
+                margin-right: 10px;
+            }
+
+           .breakdown {
+                padding: 16px 18px;
+            }
+
+           .breakdown ol {
+                margin-left: 15px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+           .book-page {
+                max-width: 900px;
+            }
+           .content {
+                padding: 50px 65px 65px 65px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+           .book-page {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-page">
+        <div class="page-header">
+            <div class="chapter-num">64</div>
+            <h1>The DOM:<br>Counting elements</h1>
+        </div>
+
+        <div class="content">
+            <p>In an earlier chapter you learned how to make an array-like collection of all the elements that share a particular tag name. For example, the following code makes a collection of all the <code>&lt;li&gt;</code> elements and assigns the collection to the variable <code>liElements</code>.</p>
+            
+            <div class="code-snippet">var liElements = <span class="method">getElementsByTagName</span>("li");</div>
+
+            <p>Once you have the collection of elements, you can find out how many of them there are. In the following code, the number of <code>&lt;li&gt;</code> elements in the collection represented by <code>liElements</code> is assigned to the variable <code>howManyLi</code>.</p>
+
+            <div class="code-snippet">var howManyLi = liElements.<span class="prop">length</span>;</div>
+
+            <p>Then you can, for example, cycle through the collection looking for <code>&lt;li&gt;</code> elements that have no text, and can enter some placeholder text.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>for (var i = 0; i < howManyLi; i++) {
+<span class="ln">2</span> if (liElements[i].innerHTML === "") {
+<span class="ln">3</span> liElements[i].innerHTML = "coming soon";
+<span class="ln">4</span> }
+<span class="ln">5</span>}</div>
+
+            <p>I've walked you through this to introduce you to an analagous move you can make using the DOM hierarchy rather than tag names. You can make a collection of all the child nodes of a targeted node.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parentNode = document.getElementById("d1");
+<span class="ln">2</span>var nodeList = parentNode.<span class="prop">childNodes</span>;</div>
+
+            <p>Line 1 assigns an element with the id "d1" to the variable <code>parentNode</code>. Line 2 assigns a collection of the child nodes of <code>parentNode</code> to <code>nodeList</code>.</p>
+
+            <p>You can get the number of items in the collection. The following statement assigns the number of items in the node collection to the variable <code>howManyKids</code>.</p>
+
+            <div class="code-snippet">var howManyKids = nodeList.<span class="prop">length</span>;</div>
+
+            <p>Then you can target any item in the collection. The following code counts the number of images within the div.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var numberPics = 0;
+<span class="ln">2</span>for (var i = 0; i < howManyKids; i++) {
+<span class="ln">3</span> if (nodeList[i].nodeName.<span class="method">toLowerCase</span>() === "img") {
+<span class="ln">4</span> numberPics++;
+<span class="ln">5</span> }
+<span class="ln">6</span>}</div>
+
+            <div class="breakdown">
+                <h3>Here's the breakdown:</h3>
+                <ol>
+                    <li>Declares the image-counter and sets it at 0</li>
+                    <li>Loops through all the children of the div</li>
+                    <li>If the node name, converted to lower-case, is "img", increments the image-counter</li>
+                </ol>
+            </div>
+
+            <div class="page-footer">204</div>
+        </div>
+    </div>
+</body>
+</html>

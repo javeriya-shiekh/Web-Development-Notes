@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Arrays - Declaring, Assigning, Methods</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #4f46e5;
+    --code-bg: #111827;
+    --code-text: #f1f5f9;
+    --border: #e2e8f0;
+    --note: #dbeafe;
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+
+ .container {
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin: 0 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+
+ .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+
+  p { margin-bottom: 12px; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Fira Code", Consolas, monospace;
+    font-size: 0.9rem;
+    margin: 14px 0;
+  }
+
+ .note {
+    background: var(--note);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+
+  ul { margin-left: 20px; }
+  li { margin: 6px 0; color: var(--muted); }
+
+  code {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    color: var(--text);
+  }
+
+ .array-output {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: monospace;
+    margin: 10px 0;
+    border: 1px dashed var(--border);
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+   .section { padding: 18px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+   .section { padding: 16px; }
+    pre { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Arrays Guide</h1>
+
+    <section class="section">
+      <h2>1. Declaring an Empty Array</h2>
+      <p>In JavaScript, you can declare an array, which is essentially a collection of data (can be of any type, like numbers, strings, objects, etc.). An empty array can be declared like this:</p>
+      <pre><code>var pets = [];</code></pre>
+      <p><strong>Here:</strong></p>
+      <ul>
+        <li><code>var</code> is a keyword used to declare a variable.</li>
+        <li><code>pets</code> is the name of the variable.</li>
+        <li><code>[]</code> is the syntax for an empty array. The square brackets [] represent an array literal.</li>
+      </ul>
+      <p>At this point, the <code>pets</code> array is empty, and it doesn't have any elements yet. It's just a placeholder to store future values.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. Assigning Values to an Array</h2>
+      <p>You can assign values to specific positions (or indices) in the array after it has been declared. Arrays in JavaScript are <strong>zero-indexed</strong>, meaning the first element is at index 0, the second element at index 1, and so on.</p>
+      <p><strong>Here’s how you can assign values to specific indices:</strong></p>
+      <pre><code>pets[0] = "dog"; // Assigns "dog" to the first position (index 0)
+pets[1] = "cat"; // Assigns "cat" to the second position (index 1)
+pets[2] = "bird"; // Assigns "bird" to the third position (index 2)</code></pre>
+      <p><strong>Now, the pets array looks like this:</strong></p>
+      <div class="array-output">["dog", "cat", "bird"]</div>
+      <ul>
+        <li><code>pets[0]</code> is "dog"</li>
+        <li><code>pets[1]</code> is "cat"</li>
+        <li><code>pets[2]</code> is "bird"</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>3. Leaving Gaps in an Array</h2>
+      <p>JavaScript allows you to skip over indices in an array, and this creates "gaps." If you don't assign a value to a certain index, JavaScript will leave it as <code>undefined</code>.</p>
+      <p><strong>For example:</strong></p>
+      <pre><code>pets[3] = "lizard"; // Assigns "lizard" to the 4th position (index 3)
+pets[6] = "snake"; // Assigns "snake" to the 7th position (index 6)</code></pre>
+      <p><strong>Now, the pets array looks like this:</strong></p>
+      <div class="array-output">["dog", "cat", "bird", "lizard", &lt;1 empty slot&gt;, &lt;1 empty slot&gt;, "snake"]</div>
+      <ul>
+        <li><code>pets[3]</code> is "lizard"</li>
+        <li><code>pets[6]</code> is "snake"</li>
+        <li><code>pets[4]</code> and <code>pets[5]</code> are undefined because no values were assigned to those indices.</li>
+      </ul>
+      <p>Although the array technically has 7 elements, it contains gaps (undefined values) in the positions where values were not assigned.</p>
+    </section>
+
+    <section class="section">
+      <h2>4. Adding More Values to an Array</h2>
+      <p>You can continue adding new elements to an array after it has already been initialized and populated with some values. This will increase the size of the array.</p>
+      <p><strong>For example, continuing from the previous example:</strong></p>
+      <pre><code>pets[4] = "fish"; // Adds "fish" at index 4
+pets[5] = "gerbil"; // Adds "gerbil" at index 5</code></pre>
+      <p><strong>Now, the array looks like this:</strong></p>
+      <div class="array-output">["dog", "cat", "bird", "lizard", "fish", "gerbil", "snake"]</div>
+      <div class="note">Notice how we "filled in" the previous gaps by assigning values to indices 4 and 5. Now the array has 7 elements, each containing a value, and there are no undefined values.</div>
+    </section>
+
+    <section class="section">
+      <h2>5. Using <code>pop()</code> to Remove the Last Element of an Array</h2>
+      <p>The <code>pop()</code> method is used to remove the last element from an array. This method modifies the array in place and returns the value that was removed.</p>
+      <p><strong>For example:</strong></p>
+      <pre><code>let pets = ["dog", "cat", "bird", "lizard", "fish", "gerbil", "snake"];
+
+pets.pop(); // Removes the last element, "snake"</code></pre>
+      <p><strong>Now, the pets array looks like this:</strong></p>
+      <div class="array-output">["dog", "cat", "bird", "lizard", "fish", "gerbil"]</div>
+      <p>As you can see, "snake" was removed from the array, and the size of the array decreased by 1.</p>
+    </section>
+
+    <section class="section">
+      <h2>6. Using <code>push()</code> to Add One or More Elements to the End of an Array</h2>
+      <p>The <code>push()</code> method is used to add one or more elements to the end of an array. It also modifies the array in place and returns the new length of the array.</p>
+      <p><strong>For example:</strong></p>
+      <pre><code>let pets = ["dog", "cat", "bird"];
+pets.push("fish", "ferret"); // Adds "fish" and "ferret" to the end of the array</code></pre>
+      <p><strong>After calling push(), the pets array will look like this:</strong></p>
+      <div class="array-output">["dog", "cat", "bird", "fish", "ferret"]</div>
+      <p>Here, we added two new elements, "fish" and "ferret", to the end of the array. The size of the array is now 5.</p>
+    </section>
+
+    <section class="section">
+      <h2>Summary of Array Methods and Concepts</h2>
+      <ul>
+        <li><strong>Declaring an array:</strong> You can declare an empty array using <code>[]</code> or initialize it with values, e.g., <code>var pets = ["dog", "cat"];</code></li>
+        <li><strong>Assigning values:</strong> You can assign values to specific indices like <code>pets[0] = "dog"</code>.</li>
+        <li><strong>Leaving gaps:</strong> It's legal to leave gaps in an array by assigning values to non-contiguous indices, but this may result in <code>undefined</code> values in those positions.</li>
+        <li><strong><code>pop()</code>:</strong> This method removes the last element of the array and returns it.</li>
+        <li><strong><code>push()</code>:</strong> This method adds one or more elements to the end of the array.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>

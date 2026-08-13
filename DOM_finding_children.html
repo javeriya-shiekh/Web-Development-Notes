@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>60 - The DOM: Finding Children</title>
+    <style>
+        /* === RESET + BASE - Mobile First === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text: #1d1d1f;
+            --bg: #ffffff;
+            --border: #d2d2d7;
+            --code-bg: #f5f5f7;
+            --accent: #007aff;
+            --highlight: #ff375f;
+            --div-cal: #bf5af2;
+            --div-ny: #34c759;
+            --code-keyword: #af52de;
+            --code-var: #1d1d1f;
+            --code-method: #ff3b30;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 16px 12px;
+        }
+
+.page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* === TYPOGRAPHY - MOBILE FIRST === */
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+.chapter-num {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 24px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        strong { font-weight: 700; }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 2px 4px;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        pre {
+            font-family: 'Courier New', monospace;
+            background: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 16px 0;
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+       .code-line {
+            display: block;
+            margin: 2px 0;
+        }
+
+       .code-keyword { color: var(--code-keyword); font-weight: 600; }
+       .code-var { color: var(--code-var); }
+       .code-method { color: var(--code-method); }
+       .code-string { color: var(--div-ny); }
+       .code-highlight { background: #fff3cd; padding: 0 2px; }
+
+        /* === EXPLANATION BOXES === */
+       .highlight-box {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+       .note-box {
+            background: #fff3cd;
+            border-left: 4px solid #ff9500;
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+        }
+
+       .method-list {
+            margin: 16px 0;
+            padding-left: 20px;
+        }
+
+       .method-list li {
+            margin-bottom: 12px;
+        }
+
+        /* === INTERACTIVE DOM DEMO === */
+       .dom-demo {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+            background: #fafafa;
+        }
+
+       .dom-demo h3 {
+            margin-top: 0;
+            font-size: 16px;
+            text-align: center;
+        }
+
+       .dom-tree {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+       .dom-node {
+            margin: 4px 0;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+       .node-body { background: #e5e5ea; }
+       .node-cal { background: #f2e7fe; border-left: 3px solid var(--div-cal); }
+       .node-ny { background: #e8f5e9; border-left: 3px solid var(--div-ny); }
+       .node-p { background: var(--code-bg); margin-left: 20px; }
+       .node-target { background: #ffe0e0; border: 2px solid var(--highlight); font-weight: 700; }
+
+       .indent-1 { margin-left: 20px; }
+       .indent-2 { margin-left: 40px; }
+
+       .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+
+       .btn {
+            font-family: -apple-system, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: white;
+            background: var(--accent);
+        }
+
+       .btn:hover { transform: scale(1.05); }
+       .btn:active { transform: scale(0.98); }
+
+       .result {
+            text-align: center;
+            font-family: -apple-system, sans-serif;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 24px;
+            font-weight: 600;
+            color: var(--highlight);
+        }
+
+.page-num {
+            text-align: center;
+            margin-top: 32px;
+            color: #6e6e73;
+            font-size: 13px;
+        }
+
+        /* === TABLET 640px+ === */
+        @media screen and (min-width: 640px) {
+            body { padding: 24px 20px; font-size: 16px; }
+            h1 { font-size: 32px; }
+    .chapter-num { font-size: 24px; }
+     pre { font-size: 13px; }
+    .dom-tree { font-size: 13px; }
+    .btn { font-size: 14px; padding: 10px 16px; }
+        }
+
+        /* === TABLET 768px+ === */
+        @media screen and (min-width: 768px) {
+            body { padding: 40px 32px; font-size: 17px; }
+            h1 { font-size: 36px; }
+            h2 { font-size: 24px; }
+            pre { font-size: 14px; }
+    .dom-tree { font-size: 14px; }
+    .dom-demo { padding: 20px; }
+        }
+
+        /* === DESKTOP 1024px+ === */
+        @media screen and (min-width: 1024px) {
+            body { padding: 60px 40px; }
+            p { text-align: justify; }
+    .method-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="dom-demo">
+            <h3>Try it: Target "Rural NY is sparse." using childNodes</h3>
+            <div class="dom-tree" id="domTree">
+                <div class="dom-node node-body">&lt;body&gt;</div>
+                <div class="dom-node node-cal indent-1">&lt;div id="cal"&gt;</div>
+                <div class="dom-node node-p indent-2">&lt;p&gt;Southern Cal is sunny.&lt;/p&gt;</div>
+                <div class="dom-node node-p indent-2">&lt;p&gt;Northern Cal is rainy.&lt;/p&gt;</div>
+                <div class="dom-node node-p indent-2">&lt;p&gt;Eastern Cal is desert.&lt;/p&gt;</div>
+                <div class="dom-node node-cal indent-1">&lt;/div&gt;</div>
+                <div class="dom-node node-ny indent-1">&lt;div id="ny"&gt;</div>
+                <div class="dom-node node-p indent-2">&lt;p&gt;Urban NY is crowded.&lt;/p&gt;</div>
+                <div class="dom-node node-p indent-2" id="targetP">&lt;p&gt;Rural NY is sparse.&lt;/p&gt;</div>
+                <div class="dom-node node-ny indent-1">&lt;/div&gt;</div>
+                <div class="dom-node node-body">&lt;/body&gt;</div>
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="findByGetElement()">getElementById + childNodes[1]</button>
+                <button class="btn" onclick="findByFullPath()">Full childNodes path</button>
+                <button class="btn" onclick="resetDemo()">Reset</button>
+            </div>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function findByGetElement() {
+            // var d = document.getElementById("ny");
+            // var p = d.childNodes[1];
+            // var contents = p.innerHTML;
+            document.getElementById('targetP').classList.add('node-target');
+            document.getElementById('result').textContent = 'Found: "Rural NY is sparse." using getElementById("ny") + childNodes[1]';
+        }
+
+        function findByFullPath() {
+            // var p = document.childNodes[0].childNodes[1].childNodes[1].childNodes[1];
+            document.getElementById('targetP').classList.add('node-target');
+            document.getElementById('result').textContent = 'Found: "Rural NY is sparse." using document.childNodes[0].childNodes[1].childNodes[1].childNodes[1]';
+        }
+
+        function resetDemo() {
+            document.getElementById('targetP').classList.remove('node-target');
+            document.getElementById('result').textContent = '';
+        }
+    </script>
+</body>
+</html>

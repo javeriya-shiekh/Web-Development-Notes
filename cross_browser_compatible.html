@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is Cross-Browser Compatible?</title>
+<style>
+    :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #1e293b;
+        --muted: #475569;
+        --primary: #2563eb; /* blue */
+        --accent: #f59e0b; /* amber */
+        --border: #e2e8f0;
+        --code-bg: #f1f5f9;
+        --radius: 12px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    header {
+        text-align: center;
+        background: var(--card);
+        padding: 40px 30px;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        border-top: 5px solid var(--primary);
+        margin-bottom: 30px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+    }
+
+    header p {
+        font-size: 1.1rem;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .card {
+        background: var(--card);
+        padding: 30px;
+        border-radius: var(--radius);
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        border: 1px solid var(--border);
+        transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+    .card h2 {
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .analogy {
+        background: var(--code-bg);
+        border-left: 4px solid var(--accent);
+        padding: 18px;
+        border-radius: 8px;
+        font-style: italic;
+        margin: 15px 0;
+    }
+
+    .list {
+        margin-left: 0;
+        list-style: none;
+    }
+
+    .list li {
+        background: var(--code-bg);
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+    }
+
+    .list li strong {
+        color: var(--primary);
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    code {
+        background: var(--code-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+        color: #dc2626;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    table th {
+        background: var(--primary);
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    table td {
+        padding: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .one-liner {
+        background: var(--primary);
+        color: white;
+        padding: 18px;
+        border-radius: var(--radius);
+        font-weight: 700;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 1.1rem;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        color: var(--muted);
+        margin-top: 20px;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        body {
+            padding: 12px;
+        }
+        header {
+            padding: 25px 20px;
+        }
+        header h1 {
+            font-size: 1.7rem;
+        }
+        .card {
+            padding: 20px;
+        }
+        .card h2 {
+            font-size: 1.3rem;
+        }
+        table {
+            font-size: 0.9rem;
+        }
+        table th, table td {
+            padding: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header h1 {
+            font-size: 1.5rem;
+        }
+        .card {
+            padding: 16px;
+        }
+        table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .one-liner {
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    
+    <header>
+        <h1>Cross-browser compatible</h1>
+        <p>= "Works the same in all browsers"</p>
+    </header>
+
+    <!-- Analogy -->
+    <div class="card">
+        <h2>Simple Analogy</h2>
+        <div class="analogy">
+            Imagine you made a poster.<br>
+            <strong>Cross-browser compatible</strong> means that poster looks perfect whether someone views it in Chrome, Firefox, Safari, Edge, or even an old phone browser.
+        </div>
+        <p>If it's <em>not</em> compatible, it might look broken in Safari but fine in Chrome.</p>
+    </div>
+
+    <!-- What it means -->
+    <div class="card">
+        <h2>For Websites / Code</h2>
+        <p>When we say code is <strong>cross-browser compatible</strong>, it means:</p>
+        <ul class="list">
+            <li>
+                <strong>1. It looks the same</strong>
+                Layout, fonts, colors, spacing don't break in Chrome vs Safari vs Firefox
+            </li>
+            <li>
+                <strong>2. It works the same</strong>
+                Buttons click, animations run, <code>let</code>, <code>fetch</code>, arrow functions <code>=></code> all work everywhere
+            </li>
+            <li>
+                <strong>3. No errors</strong>
+                The site doesn't crash just because someone uses Edge instead of Chrome
+            </li>
+        </ul>
+    </div>
+
+    <!-- Why it was a problem -->
+    <div class="card">
+        <h2>Why was this a big problem?</h2>
+        <p>Back in the 90s: Netscape made JavaScript one way. Microsoft made JScript another way.</p>
+        <p>So a website built for Netscape would completely break in Internet Explorer.</p>
+        <p>That's exactly why <strong>ECMAScript</strong> was created → to give everyone the same "rulebook" so browsers behave the same.</p>
+    </div>
+
+    <!-- Examples Table -->
+    <div class="card">
+        <h2>3 Examples</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Without Compatibility</th>
+                    <th>With Compatibility</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CSS</strong></td>
+                    <td><code>grid</code> works in Chrome but breaks in old Safari</td>
+                    <td>Use fallbacks so it works everywhere</td>
+                </tr>
+                <tr>
+                    <td><strong>JS</strong></td>
+                    <td><code>Array.toSorted()</code> works in new Chrome, but crashes in old Firefox</td>
+                    <td>Use polyfills or older methods</td>
+                </tr>
+                <tr>
+                    <td><strong>Features</strong></td>
+                    <td><code>input type="date"</code> looks native in Chrome, looks ugly in Firefox</td>
+                    <td>Style it yourself so it looks consistent</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="one-liner">
+            Cross-browser compatible = Your website/app runs and looks correct no matter which browser or device the user has.
+        </div>
+    </div>
+
+    <footer>
+        <p>That's why developers test on Chrome, Safari, Firefox, and Edge before launching.</p>
+    </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript && and || Operators</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #4f46e5;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --error: #ef4444;
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .num {
+    background: var(--accent);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+
+  p { margin-bottom: 12px; color: var(--muted); }
+  p strong { color: var(--text); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Consolas", "Fira Code", monospace;
+    font-size: 0.95rem;
+    margin: 14px 0;
+  }
+
+  .list-item {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .list-item.success::before { content: "✓"; color: var(--success); font-weight: bold; }
+  .list-item.bullet::before { content: "•"; color: var(--accent); font-weight: bold; }
+
+  .highlight-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--warning);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+
+  .example-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-weight: 600;
+  }
+
+  code {
+    background: #eef2ff;
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+    .section { padding: 20px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    pre { font-size: 0.9rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    .section { padding: 16px; border-radius: 10px; }
+    h1 { font-size: 1.4rem; }
+    pre { font-size: 0.85rem; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Logical Operators</h1>
+
+    <section class="section">
+      <h2><span class="num">1</span>&& (AND Operator)</h2>
+      <p>The <code>&&</code> operator means <strong>both conditions must be true</strong> for the code to run.</p>
+      <pre><code>if (weight > 300 && time < 6) {
+  alert("Come to our tryout!");
+} else {
+  alert("Come to our cookout!");
+}</code></pre>
+      <div class="example-box">How it works?</div>
+      <div class="list-item bullet">If the person <strong>weighs more than 300 pounds AND runs under 6 seconds</strong>, they qualify for the tryout.</div>
+      <div class="list-item bullet">If <strong>either</strong> condition is false, they get invited to the <strong>cookout instead</strong>.</div>
+
+      <hr>
+      <p><strong>Example: Testing multiple conditions</strong></p>
+      <pre><code>if (weight > 300 && time < 6 && age > 17 && gender === "male") {
+  alert("Come to our tryout!");
+} else {
+  alert("Come to our cookout!");
+}</code></pre>
+      <div class="list-item success"><strong>All four conditions</strong> must be true for the person to get invited to the tryout.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">2</span>|| (OR Operator)</h2>
+      <p>The <code>||</code> operator means <strong>at least one condition must be true</strong> for the code to run.</p>
+      <pre><code>if (SAT > avg || GPA > 2.5 || sport === "football") {
+  alert("Welcome to Bubba State!");
+} else {
+  alert("Have you looked into appliance repair?");
+}</code></pre>
+      <div class="example-box">How it works?</div>
+      <div class="list-item bullet">If <strong>any one</strong> of these conditions is true (<code>SAT > avg</code>, <code>GPA > 2.5</code>, or <strong>plays football</strong>), the student is accepted.</div>
+      <div class="list-item bullet">If <strong>none</strong> of these are true, they get the <strong>appliance repair</strong> suggestion.</div>
+
+      <hr>
+      <p><strong>Example: Testing multiple conditions</strong></p>
+      <pre><code>if (age > 18 || hasID === true) {
+  alert("You can enter the club.");
+} else {
+  alert("Sorry, you are not allowed.");
+}</code></pre>
+      <div class="list-item success">If a person is <strong>older than 18 OR has an ID</strong>, they can enter.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">3</span>Mixing && and || Together</h2>
+      <p>You can <strong>combine AND (`&&`) and OR (`||`)</strong> in a single condition.</p>
+      <pre><code>if (age > 65 || age < 21 && res === "U.S.") {
+  alert("Eligible for special benefits");
+}</code></pre>
+      
+      <div class="highlight-box">
+        <strong>Ambiguity Issue</strong><br>
+        Does this mean:<br>
+        <code>(age > 65) OR (age < 21 AND res === "U.S.")</code> ?<br>
+        OR<br>
+        <code>((age > 65 OR age < 21) AND res === "U.S.")</code> ?
+      </div>
+      <p>To <strong>avoid confusion</strong>, use <strong>parentheses</strong>.</p>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">4</span>Using Parentheses for Clarity</h2>
+      
+      <p><strong>Corrected Version 1</strong></p>
+      <p>If the person is <strong>over 65 OR under 21 and a U.S. resident</strong>, they qualify.</p>
+      <pre><code>if ((age > 65 || age < 21) && res === "U.S.") {
+  alert("Eligible for special benefits");
+}</code></pre>
+      <div class="example-box">Passes if:</div>
+      <div class="list-item bullet">Over 65 AND a U.S. resident</div>
+      <div class="list-item bullet">Under 21 AND a U.S. resident</div>
+
+      <hr>
+      <p><strong>Corrected Version 2</strong></p>
+      <p>If the person is <strong>over 65 and lives anywhere</strong>, OR <strong>is under 21 and a U.S. resident</strong>, they qualify.</p>
+      <pre><code>if (age > 65 || (age < 21 && res === "U.S.")) {
+  alert("Eligible for special benefits");
+}</code></pre>
+      <div class="example-box">Passes if:</div>
+      <div class="list-item bullet">Over 65 (doesn't matter where they live)</div>
+      <div class="list-item bullet">Under 21 AND a U.S. resident</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">5</span>Summary</h2>
+      <div class="list-item success"><code>&&</code> (AND) → <strong>All</strong> conditions must be <strong>true</strong>.</div>
+      <div class="list-item success"><code>||</code> (OR) → <strong>At least one</strong> condition must be <strong>true</strong>.</div>
+      <div class="list-item success">Use <strong>parentheses <code>()</code></strong> when combining <code>&&</code> and <code>||</code> to <strong>avoid confusion</strong>.</div>
+    </section>
+
+  </div>
+</body>
+</html>

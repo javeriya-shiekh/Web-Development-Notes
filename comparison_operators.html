@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Comparison Operators - Complete Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --warning: #ef4444;
+      --tip: #16a34a;
+      --check: #16a34a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      font-size: 1.05rem;
+      color: #475569;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .desc {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .note {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .note.warning { background: #fef2f2; border-left: 4px solid var(--warning); color: #991b1b; }
+    .note.tip { background: #f0fdf4; border-left: 4px solid var(--tip); color: #14532d; }
+    .note.info { background: #eff6ff; border-left: 4px solid var(--accent); color: #1e3a8a; }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: "Fira Code", "Consolas", monospace;
+      color: var(--accent-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    table th {
+      background: var(--accent);
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    table tr:nth-child(even) { background: #f8fafc; }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .check-item::before {
+      content: "✓";
+      color: var(--check);
+      font-weight: bold;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      body { padding: 24px 16px; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.2rem; }
+      pre { font-size: 0.9rem; }
+      table { font-size: 0.85rem; }
+    }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      table thead { display: none; }
+      table td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+      }
+      table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        font-weight: bold;
+        color: var(--accent);
+      }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .section { padding: 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.1rem; }
+      p, .desc { font-size: 0.95rem; }
+      pre { font-size: 0.85rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>What are Comparison Operators?</h1>
+      <p class="intro">Comparison operators <strong>compare two values</strong> and return a <strong>true</strong> or <strong>false</strong> result. 
+      They are mostly used in <strong>if statements</strong> and <strong>loops</strong>.</p>
+    </header>
+
+    <section class="section">
+      <h2>1. === (Strict Equality)</h2>
+      <div class="desc">👉 Checks if <strong>both value and type</strong> are the same.</div>
+      <div class="note tip">✔ No type conversion happens.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(5 === 5);    // true (same value, same type)
+console.log(5 === "5");  // false (same value, different type)
+console.log(true === 1); // false (boolean vs number)</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>2. == (Loose Equality)</h2>
+      <div class="desc">👉 Checks if values are the same, but <strong>allows type conversion</strong>.</div>
+      <div class="note warning">❌ Not recommended because it can give unexpected results.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(5 == "5");          // true (string "5" is converted to number)
+console.log(0 == false);        // true (0 is treated as false)
+console.log(null == undefined); // true (special case)</code></pre>
+      <div class="note tip">● Avoid using == because it can cause confusion. Use === instead.</div>
+    </section>
+
+    <section class="section">
+      <h2>3. !== (Strict Inequality)</h2>
+      <div class="desc">👉 Checks if <strong>either value or type is different</strong>.</div>
+      <div class="note tip">✔ No type conversion happens.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(10 !== "10"); // true (different types)
+console.log(10 !== 10);   // false (same value, same type)</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>4. != (Loose Inequality)</h2>
+      <div class="desc">👉 Checks if values are <strong>not the same</strong>, but <strong>allows type conversion</strong>.</div>
+      <div class="note warning">❌ Not recommended because of unexpected type conversion.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(5 != "5"); // false (converted, so considered equal)
+console.log(false != 0); // false (converted, so considered equal)
+console.log(null != undefined); // false (special case)</code></pre>
+      <div class="note tip">● Use !== instead to avoid confusion.</div>
+    </section>
+
+    <section class="section">
+      <h2>5. > (Greater Than)</h2>
+      <div class="desc">👉 Checks if the <strong>left value is greater</strong> than the right value.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(10 > 5); // true
+console.log(5 > 10); // false
+console.log("b" > "a"); // true (based on <a href="./unicode.html">Unicode</a> values)</code></pre>
+      <div class="note info">📌 Strings are compared based on their <strong>Unicode values</strong>.</div>
+    </section>
+
+    <section class="section">
+      <h2>6. < (Less Than)</h2>
+      <div class="desc">👉 Checks if the <strong>left value is smaller</strong> than the right value.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(5 < 10); // true
+console.log(10 < 5); // false
+console.log("apple" < "banana"); // true (compares first letter)</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>7. >= (Greater Than or Equal To)</h2>
+      <div class="desc">👉 Checks if the <strong>left value is greater than or equal</strong> to the right value.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(10 >= 10); // true (equal)
+console.log(11 >= 10); // true (greater)
+console.log(5 >= 10);  // false</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>8. <= (Less Than or Equal To)</h2>
+      <div class="desc">👉 Checks if the <strong>left value is less than or equal</strong> to the right value.</div>
+      <h3>Example:</h3>
+      <pre><code>console.log(5 <= 10);  // true (less)
+console.log(10 <= 10); // true (equal)
+console.log(15 <= 10); // false</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Comparison Operators Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Meaning</th>
+            <th>Example Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Operator">===</td><td data-label="Meaning">Strict equality (checks type & value)</td><td data-label="Example">5 === "5" false</td></tr>
+          <tr><td data-label="Operator">==</td><td data-label="Meaning">Loose equality (allows type conversion)</td><td data-label="Example">5 == "5" true</td></tr>
+          <tr><td data-label="Operator">!==</td><td data-label="Meaning">Strict inequality (checks type & value)</td><td data-label="Example">10 !== "10" true</td></tr>
+          <tr><td data-label="Operator">!=</td><td data-label="Meaning">Loose inequality (allows type conversion)</td><td data-label="Example">10 != "10" false</td></tr>
+          <tr><td data-label="Operator">></td><td data-label="Meaning">Greater than</td><td data-label="Example">10 > 5 true</td></tr>
+          <tr><td data-label="Operator"><</td><td data-label="Meaning">Less than</td><td data-label="Example">5 < 10 true</td></tr>
+          <tr><td data-label="Operator">>=</td><td data-label="Meaning">Greater than or equal to</td><td data-label="Example">10 >= 10 true</td></tr>
+          <tr><td data-label="Operator"><=</td><td data-label="Meaning">Less than or equal to</td><td data-label="Example">5 <= 10 true</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Key Takeaways</h2>
+      <div class="check-item">Use <code>===</code> and <code>!==</code> instead of <code>==</code> and <code>!=</code> to avoid type conversion issues.</div>
+      <div class="check-item">String comparisons are case-sensitive (<code>"Apple" !== "apple"</code>).</div>
+      <div class="check-item">Avoid <code>==</code> and <code>!=</code> unless you know how type conversion works.</div>
+      <div class="check-item">Use <code>></code> and <code><</code> for number comparisons.</div>
+      <hr>
+    </section>
+
+  </div>
+</body>
+</html>

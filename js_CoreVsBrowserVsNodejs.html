@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Core vs Browser vs Node.js</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .card.core { border-top: 5px solid #4CAF50; }
+        .card.browser { border-top: 5px solid #2196F3; }
+        .card.node { border-top: 5px solid #68a063; }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .core h2 { color: #4CAF50; }
+        .browser h2 { color: #2196F3; }
+        .node h2 { color: #68a063; }
+
+        .analogy {
+            font-style: italic;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        pre {
+            background: #272c34;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        code {
+            font-family: "Fira Code", Consolas, monospace;
+        }
+
+        .table-wrapper {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        .table-wrapper h2 { text-align: center; margin-bottom: 20px; color: #764ba2; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #764ba2;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) { background: #f9f9f9; }
+
+        .rule-card {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .rule-card h2 { color: #856404; margin-bottom: 15px; }
+        .rule-card li { margin: 8px 0; }
+
+        /* ===== MEDIA QUERY FOR MOBILE ===== */
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 { font-size: 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 15px 10px; }
+            header h1 { font-size: 1.6rem; }
+            .card { padding: 18px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Environments Explained</h1>
+            <p>Core JS vs Browser APIs vs Node.js APIs</p>
+        </header>
+
+        <div class="grid">
+            <!-- CARD 1: CORE JS -->
+            <div class="card core">
+                <h2>💚 1. Core JavaScript</h2>
+                <p class="analogy">Think: "The grammar of English"</p>
+                <p><b>Works ANYWHERE:</b> Browser, Node.js, Deno, Bun</p>
+                <p>This is the actual ECMA language standard</p>
+                <pre><code>var, let, const
+if, else, for, while
+function, class, =>
+Object, Array, String
+Math, Date, JSON
+Promise, async, await
+console.log()</code></pre>
+            </div>
+
+            <!-- CARD 2: BROWSER -->
+            <div class="card browser">
+                <h2>💙 2. Browser Web APIs</h2>
+                <p class="analogy">Think: "Whiteboard & projector in classroom"</p>
+                <p><b>Works ONLY IN BROWSER:</b> Needs window/document</p>
+                <p>Provided by the browser to interact with webpage</p>
+                <pre><code>alert(), prompt(), confirm()
+window, document, location
+getElementById(), querySelector()
+addEventListener(), onclick
+fetch(), localStorage
+navigator, geolocation
+canvas, Audio, Video</code></pre>
+            </div>
+
+            <!-- CARD 3: NODE -->
+            <div class="card node">
+                <h2>💚 3. Node.js APIs</h2>
+                <p class="analogy">Think: "Tools in the office"</p>
+                <p><b>Works ONLY IN NODE.JS:</b> Server/Computer access</p>
+                <p>Provided by Node to interact with system</p>
+                <pre><code>require(), module.exports
+process, __dirname
+fs.readFile(), fs.writeFile()
+http.createServer()
+path.join()
+os, crypto</code></pre>
+            </div>
+        </div>
+
+        <!-- CHEAT TABLE -->
+        <div class="table-wrapper">
+            <h2>Quick Cheat Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Example</th>
+                        <th>Browser?</th>
+                        <th>Node?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Core JS</b></td>
+                        <td><code>let x = 5</code></td>
+                        <td>✅ Yes</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><b>Core JS</b></td>
+                        <td><code>JSON.parse()</code></td>
+                        <td>✅ Yes</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><b>Browser API</b></td>
+                        <td><code>alert()</code></td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><b>Browser API</b></td>
+                        <td><code>document.querySelector()</code></td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><b>Browser API</b></td>
+                        <td><code>localStorage</code></td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><b>Node API</b></td>
+                        <td><code>fs.readFile()</code></td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><b>Node API</b></td>
+                        <td><code>process.env</code></td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GOLDEN RULES -->
+        <div class="rule-card">
+            <h2>🏆 Golden Rule to Remember</h2>
+            <ol>
+                <li><b>If it touches the screen, webpage, or user popup</b> → Browser API</li>
+                <li><b>If it touches files, server, database</b> → Node.js API</li>
+                <li><b>If it’s just logic/data</b> → Core JavaScript</li>
+            </ol>
+            <p style="margin-top:15px;"><b>Note:</b> That's why <code>console.log()</code> works in both. Both environments decided to provide it.</p>
+        </div>
+    </div>
+</body>
+</html>

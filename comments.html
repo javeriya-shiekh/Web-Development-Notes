@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Use Comments in JavaScript</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+    --check: #16a34a;
+  }
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+
+ .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h1 span {
+    font-size: 1.5rem;
+  }
+
+ .intro {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+ .intro strong {
+    color: var(--text);
+  }
+
+ .benefits {
+    list-style: none;
+    margin: 15px 0 25px;
+    padding-left: 0;
+  }
+
+ .benefits li {
+    margin-bottom: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+ .benefits li::before {
+    content: "✓";
+    color: var(--check);
+    font-weight: bold;
+  }
+
+ .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  h2.num {
+    background: var(--accent);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-right: 8px;
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+ .example-label {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 12px 0 6px;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Consolas", "Fira Code", monospace;
+    font-size: 0.95rem;
+    margin: 10px 0 16px;
+  }
+
+ .note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 10px 0;
+  }
+
+ .note::before {
+    content: "◆";
+    color: var(--accent);
+  }
+
+ .best-practice {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: #f0fdf4;
+    border-left: 4px solid var(--check);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+
+ .best-practice::before {
+    content: "✓";
+    color: var(--check);
+    font-weight: bold;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95rem;
+  }
+
+  table th {
+    background: var(--accent);
+    color: white;
+    text-align: left;
+    padding: 12px;
+  }
+
+  table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+ .summary-title {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+ .summary-title::before {
+    content: "🚀 ";
+  }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    body { padding: 24px 16px; }
+   .section { padding: 18px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; }
+    pre { font-size: 0.9rem; }
+  }
+
+  @media (max-width: 600px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    table thead { display: none; }
+    table td {
+      border: none;
+      position: relative;
+      padding-left: 50%;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    table td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 12px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+   .section { padding: 16px; }
+    h1 { font-size: 1.4rem; }
+    pre { font-size: 0.85rem; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>How to Use Comments in JavaScript <span>📝</span></h1>
+      <p class="intro">Comments are <strong>ignored by the browser</strong> and are only for <strong>human readability</strong>. They help:</p>
+      <ul class="benefits">
+        <li>Explain what the code does</li>
+        <li>Debug by "commenting out" code</li>
+        <li>Make the code easier to understand for others</li>
+      </ul>
+    </header>
+
+    <section class="section">
+      <h2><span class="num">1</span>Single-Line Comments (//)</h2>
+      <p>Use <code>//</code> to comment out <strong>a single line</strong>.</p>
+
+      <p class="example-label">Example:</p>
+      <pre><code>// This is a single-line comment
+var animals = []; // Declare an empty array
+
+// Loop through an array
+for (var i = 0; i &lt; animals.length; i++) {
+    if (animals[i] === "bat") {
+        animals[i] = "cat"; // Replacing "bat" with "cat"
+    }
+}</code></pre>
+
+      <div class="note">Anything after // on that line is ignored by the browser.</div>
+      <div class="best-practice">Best Practice: Leave a space after // for readability.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">2</span>Multi-Line Comments (/*... */)</h2>
+      <p>Use <code>/*... */</code> for <strong>longer comments</strong> that span multiple lines.</p>
+
+      <p class="example-label">Example:</p>
+      <pre><code>/*
+This loop checks each element in the array.
+If an element is "bat", it is changed to "cat".
+*/
+for (var i = 0; i &lt; animals.length; i++) {
+    if (animals[i] === "bat") {
+        animals[i] = "cat";
+    }
+}</code></pre>
+
+      <div class="note">Everything between /* and */ is ignored by the browser.</div>
+      <div class="note">Same format as CSS comments.</div>
+      <div class="best-practice">Best Practice: Use multi-line comments for explaining complex logic.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">3</span>Commenting Out Code for Debugging</h2>
+      <p>If you're testing or debugging, you can <strong>disable a part of your code</strong> using comments.</p>
+
+      <p class="example-label">Example:</p>
+      <pre><code>var x = 10;
+var y = 20;
+// console.log(x + y); // Temporarily commented out</code></pre>
+
+      <div class="best-practice">This helps you check issues without deleting code.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">4</span>When to Use Comments?</h2>
+      <ul class="benefits">
+        <li><strong>For complex logic</strong> (explain why, not how).</li>
+        <li><strong>For functions and loops</strong> (briefly state their purpose).</li>
+        <li><strong>For code that might be changed later</strong> (note why it’s written that way).</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="summary-title">Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Syntax</th>
+            <th>Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Type"><strong>Single-Line</strong></td>
+            <td data-label="Syntax"><code>// This is a comment</code></td>
+            <td data-label="Use Case">Short comments or notes on a line</td>
+          </tr>
+          <tr>
+            <td data-label="Type"><strong>Multi-Line</strong></td>
+            <td data-label="Syntax"><code>/* This is a multi-line comment */</code></td>
+            <td data-label="Use Case">Explaining blocks of code</td>
+          </tr>
+          <tr>
+            <td data-label="Type"><strong>Commenting Out Code</strong></td>
+            <td data-label="Syntax"><code>// console.log("test");</code></td>
+            <td data-label="Use Case">Debugging or disabling code</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 68 - The DOM: Inserting Nodes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            background: #fdfdfd;
+            color: #2c2c2c;
+            padding: 25px 20px;
+        }
+
+       .book-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+       .page-header {
+            padding: 45px 50px 20px 50px;
+            border-bottom: 2px solid #1a1a1a;
+            text-align: center;
+        }
+
+       .chapter-num {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+       .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+       .content {
+            padding: 40px 50px 55px 50px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        code {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.88em;
+            color: #c7254e;
+        }
+
+       .code-snippet {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #0066cc;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #212529;
+        }
+
+       .code-snippet.ln {
+            color: #999;
+            margin-right: 16px;
+            user-select: none;
+        }
+
+       .method {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+       .prop {
+            color: #d73a49;
+            font-weight: 600;
+        }
+
+       .string {
+            color: #032f62;
+        }
+
+       .important {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #f39c12;
+            padding: 18px 22px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+       .important strong {
+            color: #b36b00;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+       .page-footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 12px;
+            }
+
+           .page-header {
+                padding: 35px 25px 18px 25px;
+            }
+
+           .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+           .content {
+                padding: 30px 25px 45px 25px;
+            }
+
+            p {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+           .code-snippet {
+                font-size: 0.85rem;
+                padding: 14px 16px;
+            }
+
+           .code-snippet.ln {
+                margin-right: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px;
+            }
+
+           .page-header {
+                padding: 28px 18px 16px 18px;
+            }
+
+           .chapter-num {
+                font-size: 1rem;
+            }
+
+           .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+           .content {
+                padding: 25px 18px 35px 18px;
+            }
+
+           .code-snippet {
+                font-size: 0.78rem;
+                padding: 12px;
+                line-height: 1.6;
+            }
+
+           .code-snippet.ln {
+                margin-right: 8px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+           .book-page {
+                max-width: 900px;
+            }
+           .content {
+                padding: 50px 65px 65px 65px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+           .book-page {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-page">
+        <div class="page-header">
+            <div class="chapter-num">68</div>
+            <h1>The DOM:<br>Inserting Nodes</h1>
+        </div>
+
+        <div class="content">
+            <p>In the last chapter you learned how to add text content to an element by first creating a text node and then appending the node to the element with <code>appendChild</code>. You can of course use the same method to append the paragraph element itself, filled with content or not, to a parent node, for example the body or a div. This set of statements targets a div (line 1), creates a new paragraph element (line 2), creates the text to go in it (line 3), places the text into the paragraph (line 4) and then appends the paragraph element along with its text content to the targeted div (line 5).</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parentDiv = document.<span class="method">getElementById</span>(<span class="string">"div1"</span>);
+<span class="ln">2</span>var newParagraph = document.<span class="method">createElement</span>(<span class="string">"p"</span>);
+<span class="ln">3</span>var t = document.<span class="method">createTextNode</span>(<span class="string">"Hello world!"</span>);
+<span class="ln">4</span>newParagraph.<span class="method">appendChild</span>(t);
+<span class="ln">5</span>parentDiv.<span class="method">appendChild</span>(newParagraph);</div>
+
+            <p>When you add a node to your web page by appending it as a child to a parent, as I did in the example above, the limitation is that you have no control over where the new element lands among the parent's children. JavaScript always places it at the end. So for example, if the div in the example above already has three paragraphs, the new paragraph will become the fourth one, even if you'd like to place it in a higher position.</p>
+
+            <p>The solution is <code>insertBefore</code>.</p>
+
+            <p>For example, suppose you want the paragraph to be the first one in the div, rather than the last.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parentDiv = document.<span class="method">getElementById</span>(<span class="string">"div1"</span>);
+<span class="ln">2</span>var newParagraph = document.<span class="method">createElement</span>(<span class="string">"p"</span>);
+<span class="ln">3</span>var t = document.<span class="method">createTextNode</span>(<span class="string">"Hello world!"</span>);
+<span class="ln">4</span>newParagraph.<span class="method">appendChild</span>(t);
+<span class="ln">5</span>var paragraph1 = parentDiv.<span class="prop">firstChild</span>;
+<span class="ln">6</span>parentDiv.<span class="method">insertBefore</span>(newParagraph, paragraph1);</div>
+
+            <p>The example above selects one of the children of the parent element as the target (line 5), and tells JavaScript to insert the new element and its text content before that element (line 6).</p>
+
+            <div class="important">
+                <strong>Important</strong>
+                There is no <code>insertAfter</code> method as such. But you can still do it. Simply <code>insertBefore</code> the target node's next sibling.
+            </div>
+
+            <div class="code-snippet"><span class="ln">1</span>var target = parentDiv.<span class="prop">childNodes</span>[1];
+<span class="ln">2</span>parentDiv.<span class="method">insertBefore</span>(new, target.<span class="prop">nextSibling</span>);</div>
+
+            <p>By inserting the new node before the next sibling of the second child, you insert the new node after the second child.</p>
+
+            <p>To remove a node, use <code>removeChild</code>.</p>
+
+            <div class="code-snippet"><span class="ln">1</span>var parentDiv = document.<span class="method">getElementById</span>(<span class="string">"div1"</span>);
+<span class="ln">2</span>var nodeToRemove = parentDiv.<span class="prop">childNodes</span>[2];
+<span class="ln">3</span>parentDiv.<span class="method">removeChild</span>(nodeToRemove);</div>
+
+            <div class="page-footer">216</div>
+        </div>
+    </div>
+</body>
+</html>

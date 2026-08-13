@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>57 - Target Some Elements by Tag Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.7;
+            background: #fafafa;
+            color: #2c2c2c;
+            padding: 30px 20px;
+        }
+
+       .wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+       .chapter-num {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #007ACC;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #007ACC;
+            margin: 30px 0 15px 0;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        code {
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+            color: #c7254e;
+        }
+
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+       .keyword { color: #c678dd; }
+       .method { color: #61afef; }
+       .string { color: #98c379; }
+       .var { color: #e06c75; }
+
+       .demo-box {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+            border: 1px solid #b6d7ff;
+        }
+
+       .btn {
+            display: inline-block;
+            background: #007ACC;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin: 10px 5px 10px 0;
+            cursor: pointer;
+        }
+
+       .btn:hover {
+            background: #005a9e;
+        }
+
+        #rules {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+
+        #rules p {
+            margin: 8px 0;
+            text-align: left;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            background: white;
+            transition: background-color 0.3s;
+        }
+
+        ol {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+       .page-num {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+       .note {
+            background: #fff3cd;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border: 1px solid #ffe69c;
+        }
+
+        /* CSS Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+           .wrapper {
+                padding: 25px 20px;
+            }
+
+           .chapter-num {
+                font-size: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            p {
+                font-size: 1rem;
+                text-align: left;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 14px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            td {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+           .wrapper {
+                padding: 20px 15px;
+                border-radius: 0;
+            }
+
+           .chapter-num {
+                font-size: 1.3rem;
+            }
+
+            h1 {
+                font-size: 1.15rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+                padding: 12px;
+            }
+
+           .btn {
+                width: 100%;
+                margin: 8px 0;
+            }
+
+            td {
+                padding: 6px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            body {
+                padding: 40px;
+            }
+
+           .wrapper {
+                padding: 50px 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="chapter-num">57</div>
+        <h1>Target some elements by tag name</h1>
+
+        <p>In the last chapter you learned how to make an array-like collection of all the elements in a document that have a particular tag name. For example, this statement makes a collection of all the paragraphs in the document and assigns the collection to the variable <code>pars</code>.</p>
+
+        <pre><code><span class="keyword">var</span> <span class="var">pars</span> = document.<span class="method">getElementsByTagName</span>(<span class="string">"p"</span>);</code></pre>
+
+        <p>You also learned to read or set the properties of any of the elements in a collection of elements by using array-like notation—a number in square brackets. For example, this statement "reads" the contents of the second element in the collection <code>pars</code> and assigns the string to the variable <code>textInMiddleParagraph</code>.</p>
+
+        <pre><code><span class="keyword">var</span> textInMiddleParagraph = pars[1].innerHTML;</code></pre>
+
+        <p>But suppose you don't want a collection of all the paragraphs in the document. Suppose you want just a collection of all the paragraphs within a particular div. No problem. Let's say the id of the div is "rules". Here's the code.</p>
+
+        <pre><code><span class="keyword">var</span> <span class="var">e</span> = document.<span class="method">getElementById</span>(<span class="string">"rules"</span>);
+<span class="keyword">var</span> <span class="var">paragraphs</span> = <span class="var">e</span>.<span class="method">getElementsByTagName</span>(<span class="string">"p"</span>);</code></pre>
+
+        <p>Line 1 assigns the div with the id "rules" to the variable <code>e</code>.</p>
+        <p>Line 2 makes a collection of all of the paragraphs in the div and assigns the collection to the variable <code>paragraphs</code>.</p>
+
+        <p>Once the id of the target div has been assigned to a variable, for example <code>e</code>, you can assemble a collection of all the paragraphs within that div. Instead of writing...</p>
+
+        <pre><code>document.<span class="method">getElementsByTagName</span>(<span class="string">"p"</span>);</code></pre>
+
+        <p>...which would make a collection of all the paragraphs in the document, you write...</p>
+
+        <pre><code><span class="var">e</span>.<span class="method">getElementsByTagName</span>(<span class="string">"p"</span>);</code></pre>
+
+        <p>...which makes a collection of all the paragraphs in the div.</p>
+
+        <div class="demo-box">
+            <h2>Demo: Target paragraphs inside a specific div</h2>
+            <div id="rules">
+                <p>This is paragraph 1 inside div#rules.</p>
+                <p>This is paragraph 2 inside div#rules.</p>
+                <p>This is paragraph 3 inside div#rules.</p>
+            </div>
+            <p>This paragraph is OUTSIDE the div and won't be affected.</p>
+            <button class="btn" onclick="styleRulesParas()">Style Only Div Paragraphs</button>
+        </div>
+
+        <p>Suppose you have a table with a white background. When the user clicks a button, the cells turn pink. Here's the code.</p>
+
+        <pre><code><span class="keyword">var</span> <span class="var">t</span> = document.<span class="method">getElementById</span>(<span class="string">"table9"</span>);
+<span class="keyword">var</span> <span class="var">cells</span> = <span class="var">t</span>.<span class="method">getElementsByTagName</span>(<span class="string">"td"</span>);
+<span class="keyword">for</span> (<span class="keyword">var</span> i = 0; i &lt; cells.length; i++) {
+  cells[i].style.backgroundColor = <span class="string">"pink"</span>;
+}</code></pre>
+
+        <div class="demo-box">
+            <h2>Demo: Target all td elements in a table</h2>
+            <table id="table9">
+                <tr>
+                    <td>Cell 1</td>
+                    <td>Cell 2</td>
+                    <td>Cell 3</td>
+                </tr>
+                <tr>
+                    <td>Cell 4</td>
+                    <td>Cell 5</td>
+                    <td>Cell 6</td>
+                </tr>
+            </table>
+            <button class="btn" onclick="pinkCells()">Turn Cells Pink</button>
+            <button class="btn" onclick="resetCells()">Reset</button>
+        </div>
+
+        <div class="page-num">177</div>
+
+        <h2>Here's the line-by-line breakdown.</h2>
+        <ol>
+            <li>Targets the table by its id</li>
+            <li>Assembles a collection of all the elements in the table with a <code>td</code> tag</li>
+            <li>Loops through all of them to change their background color</li>
+        </ol>
+
+        <div class="note">
+            <p><strong>Key concept:</strong> You can call <code>getElementsByTagName()</code> on any DOM element, not just <code>document</code>. This lets you narrow your search to just the children of that element.</p>
+        </div>
+
+        <div class="page-num">178/288</div>
+    </div>
+
+    <script>
+        function styleRulesParas() {
+            var e = document.getElementById("rules");
+            var paragraphs = e.getElementsByTagName("p");
+            for (var i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.fontFamily = "Verdana, Geneva, sans-serif";
+                paragraphs[i].style.color = "#007ACC";
+                paragraphs[i].style.fontWeight = "600";
+            }
+        }
+
+        function pinkCells() {
+            var t = document.getElementById("table9");
+            var cells = t.getElementsByTagName("td");
+            for (var i = 0; i < cells.length; i++) {
+                cells[i].style.backgroundColor = "pink";
+            }
+        }
+
+        function resetCells() {
+            var t = document.getElementById("table9");
+            var cells = t.getElementsByTagName("td");
+            for (var i = 0; i < cells.length; i++) {
+                cells[i].style.backgroundColor = "white";
+            }
+        }
+    </script>
+</body>
+</html>
