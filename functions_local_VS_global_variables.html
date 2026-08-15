@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Functions and Returning Values - Global vs Local</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --check: #16a34a;
+    --error: #dc2626;
+  }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 16px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; margin-bottom: 12px; color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  h3 { font-size: 1.1rem; margin: 16px 0 8px; }
+
+  .section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  code, pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 0.9rem;
+  }
+  pre { padding: 14px; overflow-x: auto; margin: 12px 0; white-space: pre-wrap; }
+
+  .note { font-style: italic; color: #475569; }
+  .error { color: var(--error); font-weight: 600; }
+  .check { color: var(--check); font-weight: 600; }
+
+  .demo-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: #eff6ff;
+    border-radius: 8px;
+    border: 1px dashed var(--accent);
+  }
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .input-group input {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn:hover { background: #1d4ed8; }
+
+  .output {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 6px;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    body { padding: 32px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .section { padding: 24px; }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    body { padding: 40px; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Functions and Returning Values</h1>
+    <div class="section">
+      <p>A function is like a small machine that does a specific task. You can give it input (data), and it will process that input and give you back a result.</p>
+      
+      <h3>Example 1: Function Without a Return</h3>
+      <p>Imagine you tell someone to add 2 and 2, and they just say the answer out loud but don’t write it down.</p>
+      <pre>function addNumbers() {
+  console.log(2 + 2);
+}</pre>
+      <p>If you run <code>addNumbers();</code>, it will <strong>show 4</strong>, but you <strong>can’t use the result</strong> elsewhere.</p>
+
+      <h3>Example 2: Function With a Return</h3>
+      <p>Now imagine they <strong>write down</strong> the answer on a paper and give it back to you. You can use it later.</p>
+      <pre>function addNumbers() {
+  return 2 + 2;
+}
+
+let result = addNumbers(); // result now holds 4
+console.log(result); // Output: 4</pre>
+      <p>This is useful because now <code>result</code> can be used elsewhere in your program.</p>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <button class="btn" onclick="runAddNoReturn()">Run Without Return</button>
+        <button class="btn" onclick="runAddWithReturn()">Run With Return</button>
+        <div class="output" id="addOutput"></div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Global vs Local Variables</h2>
+    <div class="section">
+      <h3>1. Global Variables (Available Everywhere)</h3>
+      <p>A <strong>global variable</strong> is like a celebrity. Everyone knows them.</p>
+      <pre>var globalVar = "I am global!";
+
+function showGlobal() {
+  console.log(globalVar); // Can use it inside the function
+}
+
+showGlobal();
+console.log(globalVar); // Can use it outside the function too</pre>
+
+      <h3>2. Local Variables (Only Inside a Function)</h3>
+      <p>A <strong>local variable</strong> is like a secret you tell inside a room. People outside the room won’t know it.</p>
+      <pre>function showLocal() {
+  var localVar = "I am local!";
+  console.log(localVar); // Can use it inside the function
+}
+
+showLocal();
+console.log(localVar); // <span class="error">X ERROR!</span> localVar is not defined outside the function</pre>
+
+      <h3>3. Same Name, Different Scope</h3>
+      <p>If you have a global variable and a local variable with the <strong>same name</strong>, the function only sees the local one.</p>
+      <pre>var myVar = "I am global!";
+
+function testScope() {
+  var myVar = "I am local!";
+  console.log(myVar); // Local version is used inside the function
+}
+
+testScope();
+console.log(myVar); // Global version is used outside the function
+// Output:
+// I am local!
+// I am global!
+// Even though they have the same name, they are different variables.</pre>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <button class="btn" onclick="runGlobal()">Test Global</button>
+        <button class="btn" onclick="runLocal()">Test Local</button>
+        <button class="btn" onclick="runScope()">Test Same Name</button>
+        <div class="output" id="scopeOutput"></div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Why Avoid Using Global Variables in Functions?</h2>
+    <div class="section">
+      <p>Using global variables in functions is <strong>not a good practice</strong> because:</p>
+      <ol>
+        <li>It makes debugging harder.</li>
+        <li>If multiple functions change the same global variable, unexpected bugs can happen.</li>
+        <li>It’s harder to reuse the function in another program.</li>
+      </ol>
+      <p>Instead, always <strong>pass values</strong> to a function and <strong>return results</strong>.</p>
+      <pre>function add(a, b) {
+  return a + b;
+}
+
+let sum = add(5, 3); // 5 + 3 = 8
+console.log(sum); // Output: 8</pre>
+      <p>This way, the function doesn’t rely on any outside variables. It just works with what you give it.</p>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="number" id="a" placeholder="First number">
+          <input type="number" id="b" placeholder="Second number">
+          <button class="btn" onclick="runAdd()">Add</button>
+        </div>
+        <div class="output" id="addResult"></div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Final Takeaways</h2>
+    <div class="section">
+      <ol>
+        <li><strong>Functions</strong> process data and can return results.</li>
+        <li><strong>Return values</strong> allow you to store and use results later.</li>
+        <li><strong>Global variables</strong> are accessible everywhere but can cause problems.</li>
+        <li><strong>Local variables</strong> exist only inside functions and are safer to use.</li>
+        <li><strong>Avoid using global variables inside functions</strong>—instead, pass data as arguments.</li>
+      </ol>
+    </div>
+  </div>
+
+<script>
+const addOutput = document.getElementById("addOutput");
+const scopeOutput = document.getElementById("scopeOutput");
+const addResult = document.getElementById("addResult");
+
+// Example 1 & 2
+function addNumbersNoReturn() {
+  console.log(2 + 2);
+}
+function addNumbersWithReturn() {
+  return 2 + 2;
+}
+function runAddNoReturn() {
+  addOutput.textContent = "Console: 4\nNote: You can't store this result in a variable";
+  addNumbersNoReturn();
+}
+function runAddWithReturn() {
+  let result = addNumbersWithReturn();
+  addOutput.textContent = `result = ${result}\nConsole: ${result}`;
+  console.log(result);
+}
+
+// Global vs Local
+var globalVar = "I am global!";
+function showGlobal() {
+  scopeOutput.textContent += "Inside function: " + globalVar + "\n";
+}
+function showLocal() {
+  var localVar = "I am local!";
+  scopeOutput.textContent += "Inside function: " + localVar + "\n";
+}
+var myVar = "I am global!";
+function testScope() {
+  var myVar = "I am local!";
+  scopeOutput.textContent += myVar + "\n";
+}
+function runGlobal() {
+  scopeOutput.textContent = "";
+  showGlobal();
+  scopeOutput.textContent += "Outside function: " + globalVar + "\n";
+  console.log(globalVar);
+}
+function runLocal() {
+  scopeOutput.textContent = "";
+  showLocal();
+  try {
+    scopeOutput.textContent += "Outside function: " + localVar + "\n";
+  } catch(e) {
+    scopeOutput.textContent += "Outside function: ERROR! localVar is not defined\n";
+  }
+}
+function runScope() {
+  scopeOutput.textContent = "";
+  testScope();
+  scopeOutput.textContent += myVar + "\n";
+  scopeOutput.textContent += "Even though they have the same name, they are different variables.";
+}
+
+// Avoid globals
+function add(a, b) {
+  return a + b;
+}
+function runAdd() {
+  const a = parseFloat(document.getElementById("a").value) || 5;
+  const b = parseFloat(document.getElementById("b").value) || 3;
+  let sum = add(a, b);
+  addResult.textContent = `${a} + ${b} = ${sum}`;
+  console.log(sum);
+}
+</script>
+</body>
+</html>

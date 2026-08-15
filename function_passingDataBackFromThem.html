@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Returning Values from Functions in JavaScript</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --check: #16a34a;
+  }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 16px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; margin-bottom: 12px; color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h3 { font-size: 1.1rem; margin-bottom: 8px; }
+
+  .section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  p { margin-bottom: 12px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  code, pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 0.9rem;
+  }
+  pre { padding: 14px; overflow-x: auto; margin: 12px 0; white-space: pre-wrap; }
+
+  .concept-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+  .concept-table th, .concept-table td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .concept-table th { background: #eff6ff; font-weight: 600; }
+
+  .check { color: var(--check); font-weight: 600; }
+  .diamond { color: var(--accent); }
+  .star { color: var(--accent); }
+
+  .demo-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: #eff6ff;
+    border-radius: 8px;
+    border: 1px dashed var(--accent);
+  }
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .input-group input {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    body { padding: 32px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .section { padding: 24px; }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    body { padding: 40px; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1><span class="star">✈</span> Returning Values from Functions in JavaScript</h1>
+    <div class="section">
+      <p>In the last section, we learned how functions <strong>accept arguments</strong> to perform tasks dynamically. Now, we'll explore how functions can <strong>return values</strong> to the calling code.</p>
+      <p>Returning a value allows a function to <strong>send data back</strong> to where it was called, making it even more powerful.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Example Without Return (No Output)</h2>
+    <div class="section">
+      <p>If a function <strong>only performs an action</strong> but does not return a value, we can't use the result elsewhere.</p>
+      <pre>function greetUser(name) {
+  alert("Hello, " + name + "!");
+}
+
+// Calling the function
+greetUser("Alice"); // Displays an alert but doesn't return anything</pre>
+      <p><span class="check">✓</span> The function <strong>displays an alert</strong>, but we <strong>cannot store</strong> or use its output in another variable.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Example With Return (Storing Output)</h2>
+    <div class="section">
+      <p>Let's modify the function to <strong>return</strong> a message instead of displaying an alert:</p>
+      <pre>function greetUser(name) {
+  return "Hello, " + name + "!";
+}
+
+// Calling the function and storing the result
+var message = greetUser("Alice");
+
+console.log(message); // Output: Hello, Alice!</pre>
+      <p><span class="check">✓</span> Now, instead of <strong>just displaying a message</strong>, the function <strong>returns it</strong>, so we can store it in a variable and use it later.</p>
+      
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="text" id="name1" placeholder="Enter name">
+          <button class="btn" onclick="runGreetReturn()">Run</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Example: Calculating Order Total with Shipping</h2>
+    <div class="section">
+      <p>Let's write a function that <strong>calculates the total cost</strong> of an order, including shipping:</p>
+      <pre>function calcTot(merchTot) {
+  var orderTot;
+
+  if (merchTot >= 100) {
+    orderTot = merchTot; // Free shipping for orders $100+
+  } else if (merchTot < 50.01) {
+    orderTot = merchTot + 5; // Flat $5 shipping for orders under $50
+  } else {
+    orderTot = merchTot + 5 + (0.03 * (merchTot - 50)); // $5 + 3% of amount over $50
+  }
+
+  return orderTot; // Return the final total
+}
+
+// Calling the function and storing the result
+var totalToCharge = calcTot(79.99);
+console.log("Total amount to charge: $" + totalToCharge);
+// Output: Total amount to charge: $75.60</pre>
+      <h3>How this works:</h3>
+      <ul>
+        <li>1. The order total is calculated inside the function.</li>
+        <li>2. The function <strong>returns the total amount</strong> based on shipping rules.</li>
+        <li>3. The calling code stores the returned value in <code>totalToCharge</code>.</li>
+        <li>4. We log the result to the console.</li>
+      </ul>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="number" id="merchInput" placeholder="Merchandise total" step="0.01">
+          <button class="btn" onclick="runCalcTot()">Calculate</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Understanding `return` in Functions</h2>
+    <div class="section">
+      <table class="concept-table">
+        <thead>
+          <tr><th>Concept</th><th>Explanation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>return</strong></td>
+            <td>Sends data back to the caller.</td>
+          </tr>
+          <tr>
+            <td><strong>Variable stores returned value</strong></td>
+            <td><code>var totalToCharge = calcTot(79.99);</code></td>
+          </tr>
+          <tr>
+            <td><strong>Function can return anything</strong></td>
+            <td>Strings, numbers, objects, or even other functions.</td>
+          </tr>
+          <tr>
+            <td><strong>Function execution stops at return</strong></td>
+            <td>Code after <code>return</code> won't run.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Example:</strong></p>
+      <pre>function testReturn() {
+  return "This will return.";
+  console.log("This won't run!"); // This line is ignored
+}
+
+console.log(testReturn()); // Output: This will return.</pre>
+      <p><span class="check">✓</span> <strong>Important:</strong> After <code>return</code>, the function <strong>immediately stops execution</strong>.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Using a Function Inside Another Function</h2>
+    <div class="section">
+      <p>A function can call another function and use its return value:</p>
+      <pre>function calcShipping(price) {
+  return price < 100 ? 5 : 0; // $5 shipping if price is under $100, otherwise free
+}
+
+function calcTotalPrice(price) {
+  return price + calcShipping(price); // Adds shipping to price
+}
+
+var total = calcTotalPrice(79.99);
+console.log("Total cost: $" + total); // Output: Total cost: $84.99</pre>
+      <p><strong>Why this is useful:</strong></p>
+      <ul>
+        <li><span class="check">✓</span> The <code>calcShip</code> function handles shipping costs separately.</li>
+        <li><span class="check">✓</span> The <code>calcTot</code> function reuses <code>calcShip</code> instead of repeating logic.</li>
+        <li><span class="check">✓</span> This keeps the code <strong>clean and modular</strong>.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Using a Function in an Expression</h2>
+    <div class="section">
+      <p>A function can be used inside other calculations:</p>
+      <pre>var orderTot = merchTot + calcTax(merchTot);</pre>
+      <p><span class="check">✓</span> Here, <code>calcTax(merchTot)</code> <strong>returns the tax</strong>, which is then added to <code>merchTot</code>.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Using a Function in Another Function Call</h2>
+    <div class="section">
+      <p>You can even pass a function as an argument to another function:</p>
+      <pre>var tot = calc(merchTot, calcTax(merchTot));</pre>
+      <p><strong>Here:</strong></p>
+      <ol>
+        <li><code>calcTax(merchTot)</code> returns tax value.</li>
+        <li>That tax value is passed as an argument to <code>calc()</code>.</li>
+        <li><code>calc()</code> receives two parameters: <code>merchTot</code> and the tax.</li>
+      </ol>
+    </div>
+
+    <hr>
+
+    <h2><span class="star">✨</span> Key Takeaways</h2>
+    <div class="section">
+      <ul>
+        <li><span class="check">✓</span> <code>return</code> sends data back from a function to the calling code.</li>
+        <li><span class="check">✓</span> You can store the returned value in a variable for later use.</li>
+        <li><span class="check">✓</span> Functions can call other functions inside them.</li>
+        <li><span class="check">✓</span> A function can be used in expressions, function calls, or even alerts.</li>
+        <li><span class="check">✓</span> A function always returns a single value (even if it's an object or array).</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+function greetUser(name) {
+  return "Hello, " + name + "!";
+}
+function runGreetReturn() {
+  const name = document.getElementById("name1").value || "Alice";
+  const msg = greetUser(name);
+  console.log(msg);
+  alert(msg);
+}
+
+function calcTot(merchTot) {
+  var orderTot;
+  if (merchTot >= 100) {
+    orderTot = merchTot;
+  } else if (merchTot < 50.01) {
+    orderTot = merchTot + 5;
+  } else {
+    orderTot = merchTot + 5 + (0.03 * (merchTot - 50));
+  }
+  return orderTot;
+}
+function runCalcTot() {
+  const merch = parseFloat(document.getElementById("merchInput").value) || 79.99;
+  const total = calcTot(merch);
+  console.log("Total amount to charge: $" + total.toFixed(2));
+  alert("Total amount to charge: $" + total.toFixed(2));
+}
+
+function calcShipping(price) {
+  return price < 100 ? 5 : 0;
+}
+function calcTotalPrice(price) {
+  return price + calcShipping(price);
+}
+</script>
+</body>
+</html>

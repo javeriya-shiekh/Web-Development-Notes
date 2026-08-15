@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Functions - Explained Simply</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+  }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1, h2, h3 {
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  h1 { font-size: 1.5rem; display: flex; align-items: center; gap: 8px; }
+  h2 { font-size: 1.25rem; display: flex; align-items: center; gap: 8px; margin-top: 24px; }
+
+  .section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  p { margin-bottom: 12px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  code, pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 0.9rem;
+  }
+
+  pre { padding: 14px; overflow-x: auto; margin: 12px 0; white-space: pre-wrap; }
+
+  .breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+  .breakdown-table th, .breakdown-table td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .breakdown-table th { background: #eff6ff; font-weight: 600; }
+  .check { color: #16a34a; font-weight: 600; }
+
+  /* Button + Input Styles */
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+  }
+  .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .input-group input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    body { padding: 32px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .section { padding: 24px; }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    body { padding: 40px; }
+    h1 { font-size: 2rem; }
+    .container { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>📌 JavaScript Functions - Explained Simply</h1>
+    <div class="section">
+      <p>A <strong>function</strong> in JavaScript is a reusable block of code that performs a specific task whenever you call it. Instead of writing the same code multiple times, you can put it inside a function and just <strong>call the function</strong> whenever needed.</p>
+    </div>
+
+    <hr>
+
+    <h2>◆ Example Without a Function (Repetitive Code)</h2>
+    <div class="section">
+      <p>Imagine you need to show an alert with the <strong>current time</strong> on multiple pages. You would have to <strong>repeat this code</strong> every time:</p>
+      <pre>var now = new Date();
+var theHr = now.getHours();
+var theMin = now.getMinutes();
+alert("Time: " + theHr + ":" + theMin);</pre>
+      <p>This works, but repeating the same code <strong>again and again</strong> is inefficient.</p>
+    </div>
+
+    <hr>
+
+    <h2>◆ Using a Function to Avoid Repetition</h2>
+    <div class="section">
+      <p>We can <strong>package this code into a function</strong> and reuse it <strong>anywhere</strong> with a <strong>single line</strong>:</p>
+      <pre>function tellTime() {
+  var now = new Date();
+  var theHr = now.getHours();
+  var theMin = now.getMinutes();
+  alert("Current time: " + theHr + ":" + theMin);
+}
+
+// Calling the function
+tellTime();</pre>
+      <p><span class="check">✓</span> Now, whenever we need to <strong>show the time</strong>, we just call:</p>
+      <pre>tellTime();</pre>
+      <p>Instead of repeating the full block of code! 🚀</p>
+      <button class="btn" onclick="tellTime()">Run tellTime()</button>
+    </div>
+
+    <hr>
+
+    <h2>◆ Breakdown of the Function</h2>
+    <div class="section">
+      <table class="breakdown-table">
+        <thead>
+          <tr><th>Code</th><th>Explanation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>function tellTime() {</code></td><td><span class="check">✓</span> Declares a function named <strong>tellTime</strong>. The function keyword defines it.</td></tr>
+          <tr><td><code>{ ... }</code></td><td><span class="check">✓</span> Curly braces {} <strong>enclose</strong> the function’s code.</td></tr>
+          <tr><td><code>var now = new Date();</code></td><td><span class="check">✓</span> Creates a new <strong>Date</strong> object to get the current date & time.</td></tr>
+          <tr><td><code>var theHr = now.getHours();</code></td><td><span class="check">✓</span> Extracts the <strong>current hour</strong> (0-23 format).</td></tr>
+          <tr><td><code>var theMin = now.getMinutes();</code></td><td><span class="check">✓</span> Extracts the <strong>current minutes</strong> (0-59).</td></tr>
+          <tr><td><code>alert("Current time: " + theHr + ":" + theMin);</code></td><td><span class="check">✓</span> Displays an <strong>alert</strong> with the current time.</td></tr>
+          <tr><td><code>tellTime();</code></td><td><span class="check">✓</span> Calls the function, executing all the above code in <strong>one line</strong>!</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <h2>📌 Function Naming Rules</h2>
+    <div class="section">
+      <ul>
+        <li>Function names <strong>follow variable naming rules</strong>.</li>
+        <li>They should be <strong>descriptive</strong> (e.g., tellTime, showAlert).</li>
+        <li>Use <strong>camelCase</strong> (showUserProfile) or <strong>underscore_case</strong> (show_user_profile).</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>◆ Where to Place Functions?</h2>
+    <div class="section">
+      <p>Functions can be placed:</p>
+      <ul>
+        <li><span class="check">✓</span> In an <strong>external JavaScript file</strong> (script.js).</li>
+        <li><span class="check">✓</span> At the <strong>end of the HTML &lt;body&gt;</strong> (before &lt;/body&gt;).</li>
+        <li><span class="check">✓</span> Inside the HTML <strong>&lt;head&gt;</strong> (but avoid this for better performance).</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>🎯 Key Takeaways</h2>
+    <div class="section">
+      <ul>
+        <li><span class="check">✓</span> Functions <strong>save time</strong> by avoiding code repetition.</li>
+        <li><span class="check">✓</span> Functions <strong>make your code easier to read and maintain</strong>.</li>
+        <li><span class="check">✓</span> You <strong>define</strong> a function once, and <strong>call</strong> it anytime.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>◆ Bonus: Functions with Parameters</h2>
+    <div class="section">
+      <p>Parameters let a function accept <strong>different values</strong> each time you call it.</p>
+      <pre>function greetUser(name) {
+  alert("Hello " + name + "! Welcome 👋");
+}
+
+// Calling with different values
+greetUser("Ali");
+greetUser("Sara");</pre>
+      <p><span class="check">✓</span> `name` is a parameter. When we call `greetUser("Ali")`, "Ali" becomes the value of `name`.</p>
+      
+      <div class="input-group">
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button class="btn" onclick="greetFromInput()">Greet Me</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// The actual function from your images
+function tellTime() {
+  var now = new Date();
+  var theHr = now.getHours();
+  var theMin = now.getMinutes();
+  alert("Current time: " + theHr + ":" + theMin);
+}
+
+// New function with parameter
+function greetUser(name) {
+  alert("Hello " + name + "! Welcome 👋");
+}
+
+function greetFromInput() {
+  var userName = document.getElementById("nameInput").value;
+  if(userName.trim() === "") {
+    alert("Please enter a name first!");
+  } else {
+    greetUser(userName);
+  }
+}
+</script>
+</body>
+</html>

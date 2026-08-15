@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Functions with Parameters</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --check: #16a34a;
+  }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 16px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; margin-bottom: 12px; color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h3 { font-size: 1.1rem; margin-bottom: 8px; }
+
+  .section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  code, pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 0.9rem;
+  }
+  pre { padding: 14px; overflow-x: auto; margin: 12px 0; white-space: pre-wrap; }
+
+  .concept-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+  .concept-table th, .concept-table td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .concept-table th { background: #eff6ff; font-weight: 600; }
+
+  .check { color: var(--check); font-weight: 600; }
+  .diamond { color: var(--accent); }
+  .icon { margin-right: 6px; }
+
+  .demo-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: #eff6ff;
+    border-radius: 8px;
+    border: 1px dashed var(--accent);
+  }
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .input-group input {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    body { padding: 32px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .section { padding: 24px; }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    body { padding: 40px; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1><span class="icon">📌</span> JavaScript Functions with Parameters - Explained</h1>
+    <div class="section">
+      <p>A <strong>function</strong> in JavaScript is a reusable block of code that performs a task <strong>whenever you call it</strong>.</p>
+      <p><span class="icon">⚡</span> <strong>Functions become more powerful when they accept arguments</strong>, allowing them to be more flexible instead of performing only one fixed task.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Example Without Parameters (Fixed Output)</h2>
+    <div class="section">
+      <p>This function always alerts <code>"Hello, there."</code> because the message is <strong>hardcoded</strong>:</p>
+      <pre>function greetUser() {
+  alert("Hello, there.");
+}
+
+// Calling the function
+greetUser();</pre>
+      <p><span class="check">✓</span> <strong>Problem:</strong> What if we want to <strong>change the greeting message</strong> without modifying the function?</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Function with Parameters (Flexible Output)</h2>
+    <div class="section">
+      <p>Now, let’s modify the function so it can accept <strong>custom messages</strong> as arguments:</p>
+      <pre>function greetUser(greeting) {
+  alert(greeting);
+}
+
+// Calling the function with different messages
+greetUser("Hello, there!"); // Shows: Hello, there!
+greetUser("Good morning!"); // Shows: Good morning!
+greetUser("Welcome to our site!"); // Shows: Welcome to our site!</pre>
+      <p><span class="check">✓</span> Now, the function <strong>does not have a fixed message</strong>. It displays <strong>whatever message</strong> is passed to it!</p>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="text" id="greetInput" placeholder="Enter a greeting">
+          <button class="btn" onclick="runGreetUser()">Run greetUser()</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> How Function Parameters Work</h2>
+    <div class="section">
+      <table class="concept-table">
+        <thead>
+          <tr><th>Concept</th><th>Explanation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Parameter</strong></td>
+            <td>A <strong>placeholder variable</strong> inside the function definition (e.g., <code>greeting</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Argument</strong></td>
+            <td>The actual <strong>value passed</strong> to the function (e.g., <code>"Hello, there!"</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Dynamic Behavior</strong></td>
+            <td>The function can now work with <strong>any greeting</strong> instead of just <code>"Hello, there."</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Key Rule:</h3>
+      <p><span class="icon">📌</span> The parameter <strong>catches the argument</strong> passed into the function.</p>
+      <p><strong>Example:</strong></p>
+      <pre>greetUser("Hello, World!");</pre>
+      <p>Here, <code>"Hello, World!"</code> is passed as an <strong>argument</strong>, and the parameter <code>greeting</code> stores this value inside the function.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Using Variables as Arguments</h2>
+    <div class="section">
+      <p>Instead of passing <strong>direct strings</strong>, we can use variables:</p>
+      <pre>var message = "Good afternoon!";
+greetUser(message);</pre>
+      <p><span class="check">✓</span> The variable <code>message</code> holds <code>"Good afternoon!"</code>, which is passed as an argument to <code>greetUser</code>.</p>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Function with Multiple Parameters</h2>
+    <div class="section">
+      <p>Functions can <strong>accept multiple arguments</strong>:</p>
+      <pre>function showMessage(name, message) {
+  alert(name + " says: " + message);
+}
+
+// Calling the function
+showMessage("Alice", "Hi, everyone!"); // Alice says: Hi, everyone!
+showMessage("Bob", "How are you?");    // Bob says: How are you?</pre>
+      <p><span class="check">✓</span> JavaScript matches arguments to parameters <strong>in order</strong> (first argument → first parameter, second argument → second parameter, etc.).</p>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="text" id="name1" placeholder="Name">
+          <input type="text" id="msg1" placeholder="Message">
+          <button class="btn" onclick="runShowMessage()">Run</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Using Numbers as Arguments</h2>
+    <div class="section">
+      <p>You can also <strong>pass numbers</strong> to functions:</p>
+      <pre>function showBigNum(num) {
+  alert("The big number is: " + num);
+}
+
+// Calling the function with a number
+showBigNum(999999);</pre>
+      <p><span class="check">✓</span> <strong>Works with variables too:</strong></p>
+      <pre>var bigNumber = 1000000;
+showBigNum(bigNumber);</pre>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="number" id="numInput" placeholder="Enter a number">
+          <button class="btn" onclick="runShowBigNum()">Run</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2><span class="diamond">◆</span> Passing Different Data Types as Arguments</h2>
+    <div class="section">
+      <p>A function can accept <strong>a mix of variables, strings, and numbers</strong>:</p>
+      <pre>function showWinner(month, message, number) {
+  alert(month + message + number);
+}
+
+// Calling the function
+showWinner("March", "'s winner number is ", 23);
+// Output: "March's winner number is 23"</pre>
+      <p><span class="check">✓</span> Here, the arguments are:</p>
+      <ol>
+        <li>"March" (String)</li>
+        <li>"'s winner number is " (String)</li>
+        <li>23 (Number)</li>
+      </ol>
+      <p>They are passed to the function <strong>in the same order</strong> as the parameters.</p>
+
+      <div class="demo-box">
+        <p><strong>Try it:</strong></p>
+        <div class="input-group">
+          <input type="text" id="monthInput" placeholder="Month">
+          <input type="text" id="msgInput" placeholder="Message part">
+          <input type="number" id="numberInput" placeholder="Number">
+          <button class="btn" onclick="runShowWinner()">Run</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>⭐ Key Takeaways</h2>
+    <div class="section">
+      <ul>
+        <li><span class="check">✓</span> Functions <strong>save time</strong> and <strong>avoid repetition</strong>.</li>
+        <li><span class="check">✓</span> <strong>Parameters</strong> allow functions to work <strong>dynamically</strong> instead of being fixed.</li>
+        <li><span class="check">✓</span> <strong>Arguments</strong> are values passed when calling a function, and <strong>parameters</strong> catch those values.</li>
+        <li><span class="check">✓</span> You can pass <strong>multiple arguments</strong> (Strings, Numbers, Variables, etc.).</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+// Image 1 Functions
+function greetUser(greeting) {
+  alert(greeting);
+}
+function runGreetUser() {
+  const val = document.getElementById("greetInput").value || "Hello, there!";
+  greetUser(val);
+}
+
+// Image 2 Functions
+function showMessage(name, message) {
+  alert(name + " says: " + message);
+}
+function runShowMessage() {
+  const name = document.getElementById("name1").value || "Alice";
+  const msg = document.getElementById("msg1").value || "Hi, everyone!";
+  showMessage(name, msg);
+}
+
+function showBigNum(num) {
+  alert("The big number is: " + num);
+}
+function runShowBigNum() {
+  const num = document.getElementById("numInput").value || 999;
+  showBigNum(Number(num));
+}
+
+function showWinner(month, message, number) {
+  alert(month + message + number);
+}
+function runShowWinner() {
+  const month = document.getElementById("monthInput").value || "March";
+  const msg = document.getElementById("msgInput").value || "'s winner number is ";
+  const num = document.getElementById("numberInput").value || 23;
+  showWinner(month, msg, Number(num));
+}
+</script>
+</body>
+</html>
